@@ -1,0 +1,32 @@
+/* Scoped to the landing-page video showcase. */
+#nexus-trailers .ng-trailers-grid {
+  display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas:"intro portrait" "security portrait";
+  gap:18px; align-items:start;
+}
+#nexus-trailers .ng-trailer-presentacion{grid-area:intro}
+#nexus-trailers .ng-trailer-seguridad{grid-area:security}
+#nexus-trailers .ng-trailer-vertical{grid-area:portrait;align-self:start}
+#nexus-trailers .ng-trailer-card {
+  min-width:0; padding:14px; border:1px solid #a3c0af29; border-radius:22px;
+  background:linear-gradient(155deg,#30433b66,#131a18eb 45%,#17201de0);
+  box-shadow:0 14px 35px #0003,inset 0 1px 0 #ffffff12;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+#nexus-trailers .ng-trailer-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;margin:0 3px 10px;flex-wrap:wrap}
+#nexus-trailers .ng-trailer-index{font-size:10px;font-weight:750;letter-spacing:.14em;color:#a9c4b4}
+#nexus-trailers .ng-trailer-meta{font-size:11px;white-space:nowrap;color:#c0cfc6;border:1px solid #ffffff19;background:#ffffff08;padding:4px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
+#nexus-trailers .ng-trailer-frame{aspect-ratio:16/9;overflow:hidden;border-radius:13px;border:1px solid #ffffff19;background:#080c0a;isolation:isolate}
+#nexus-trailers .ng-trailer-portrait{aspect-ratio:9/16}
+#nexus-trailers video{display:block;width:100%;height:100%;object-fit:contain;background:#080c0a}
+#nexus-trailers .ng-trailer-copy{padding:14px 4px 3px}
+#nexus-trailers .ng-trailer-copy h3{font-size:clamp(18px,2vw,22px);font-weight:680;color:var(--text,#f0f2f1);line-height:1.25}
+#nexus-trailers .ng-trailer-copy p{font-size:13px;line-height:1.55;margin:6px 0 10px;color:var(--muted,#a0aaa4)}
+#nexus-trailers .ng-trailer-open{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:#b8d8c4;min-height:28px;text-decoration:none}
+#nexus-trailers .ng-trailer-open:hover{text-decoration:underline}
+#nexus-trailers .ng-trailer-open:focus-visible,#nexus-trailers video:focus-visible{outline:2px solid #a9d7ba;outline-offset:3px}
+@media(max-width:780px){
+ #nexus-trailers .ng-trailers-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "security" "portrait";gap:14px}
+ #nexus-trailers .ng-trailer-vertical{width:100%;max-width:480px;justify-self:center}
+}
+@media(max-width:420px){#nexus-trailers .ng-trailer-card{padding:10px;border-radius:17px}#nexus-trailers .ng-trailer-frame{border-radius:10px}}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}NexusGuard · Payments Inbox{% endblock %}
+{% block content %}
+<main class="wrap ngp-page ngp-inbox" id="ngp-support">
+  <header class="ngp-inbox-head">
+    <div><div class="kicker">NEXUS / PRIVATE PAYMENTS</div><h1>Pagos y soporte<span> ✦</span></h1><p>Tu conversación privada con el equipo de pagos.</p></div>
+    <div class="ngp-head-actions"><span id="ngp-connection" class="ngp-connection" role="status">Conectando…</span>{% if is_bot_owner %}<a href="/dashboard/commerce" class="btn small">Commerce Control ↗</a>{% endif %}</div>
+  </header>
+  <div class="ngp-workspace" id="ngp-workspace">
+    <aside class="ngp-inbox-sidebar" aria-label="Conversaciones">
+      <div class="ngp-side-head"><div class="ngp-side-title"><h2>Bandeja de pagos</h2><span id="ngp-count">0</span></div><p id="ngp-role">Tus solicitudes</p><input id="ngp-search" type="search" placeholder="Buscar producto o pedido" aria-label="Buscar conversaciones"><div class="ngp-filter-row" aria-label="Filtrar pedidos"><button type="button" class="ngp-filter active" data-filter="all" aria-pressed="true">Todos</button><button type="button" class="ngp-filter" data-filter="pending" aria-pressed="false">Pendientes</button><button type="button" class="ngp-filter" data-filter="closed" aria-pressed="false">Cerrados</button><button id="ngp-archived-filter" type="button" class="ngp-filter" data-filter="archived" aria-pressed="false" hidden>Archivados</button></div></div>
+      <div id="ngp-list" aria-label="Lista de pedidos"></div>
+      <div class="ngp-side-foot"><button id="ngp-refresh" class="btn small" type="button">↻ Actualizar</button><button id="ngp-clear-all" type="button" class="btn small ngp-danger" hidden>Vaciar todos los chats</button></div>
+    </aside>
+    <section class="ngp-conversation" aria-label="Conversación de pago">
+      <div id="ngp-empty" class="ngp-empty"><div class="ngp-empty-icon">✦</div><h2>Tu centro de pagos</h2><p>Selecciona una solicitud para ver el pedido, los comprobantes y conversar con el equipo.</p><a href="/tienda" class="btn small">Explorar tienda ↗</a></div>
+      <div id="ngp-thread" class="ngp-thread" hidden>
+        <header class="ngp-thread-head"><button id="ngp-back" type="button" class="btn small ngp-mobile-back" aria-label="Volver a conversaciones">←</button><div id="ngp-detail"></div><div id="ngp-owner-actions" class="ngp-owner-actions" hidden><button id="ngp-clear" type="button" class="btn small ngp-danger">Vaciar chat</button><button id="ngp-thread-menu" type="button" class="btn small" aria-label="Opciones de conversación" aria-haspopup="true">⋯</button></div></header>
+        <details id="ngp-payment-info" class="ngp-payment-info"><summary>Detalles del pedido y métodos de pago</summary><div id="ngp-method-detail"></div></details>
+        <div id="ngp-chat" class="ngp-chat" role="region" aria-label="Mensajes de la conversación" tabindex="0"></div>
+        <button id="ngp-new" type="button" class="btn small ngp-new" hidden>↓ Ver mensajes recientes</button>
+        <div class="ngp-composer-area">
+          <div id="ngp-review" class="ngp-review"></div><p id="ngp-chat-status" class="ngp-chat-status" role="status" aria-live="polite"></p>
+          <form id="ngp-message" class="ngp-composer" hidden>
+            <label class="ngp-compose-label" for="ngp-text">Mensaje privado</label>
+            <textarea id="ngp-text" name="text" maxlength="2000" rows="2" placeholder="Escribe un mensaje…"></textarea>
+            <div class="ngp-compose-tools"><label class="ngp-attachment" for="ngp-image">＋ Captura<input id="ngp-image" name="image" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="ngp-link-toggle" type="button" class="btn small" aria-expanded="false" aria-controls="ngp-link-row">＋ Enlace</button><span id="ngp-file-name" class="ngp-file-name"></span><button id="ngp-file-remove" type="button" class="btn small" hidden>Quitar</button><button type="submit" class="btn primary ngp-send">Enviar ↗</button></div>
+            <label id="ngp-link-row" hidden>Enlace HTTPS del comprobante<input name="link" type="url" maxlength="500" placeholder="https://…"></label>
+            <small>Capturas privadas · PNG, JPG, WebP · máximo 1 MB. No compartas datos de tarjeta ni contraseñas.</small>
+          </form>
+          <p id="ngp-closed" class="ngp-closed" hidden>Este pedido está cerrado. Puedes consultar su historial.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p id="ngp-status" class="ngp-status" role="status" aria-live="polite"></p>
+  <div id="ngp-context" class="ngp-context" role="group" aria-label="Opciones de conversación" hidden><div class="ngp-context-heading">GESTIONAR CHAT</div><button type="button" id="ngp-context-archive">Archivar conversación</button><button type="button" id="ngp-context-restore" hidden>Restaurar a bandeja</button><button type="button" id="ngp-context-delete" class="ngp-context-danger">Eliminar conversación</button></div>
+  <dialog id="ngp-confirm" class="ngp-modal" aria-labelledby="ngp-confirm-title"><form method="dialog"><div class="ngp-modal-symbol" aria-hidden="true">!</div><h2 id="ngp-confirm-title">Confirmar acción</h2><p id="ngp-confirm-text"></p><div class="ngp-modal-actions"><button class="btn" value="cancel" autofocus>Cancelar</button><button id="ngp-confirm-ok" class="btn primary" value="ok">Confirmar</button></div></form></dialog>
+  <dialog id="ngp-image-dialog" class="ngp-image-dialog" aria-label="Vista del comprobante"><form method="dialog"><button class="btn small" aria-label="Cerrar imagen">✕ Cerrar</button></form><img id="ngp-image-preview" alt="Comprobante privado ampliado"></dialog>
+</main>
+{% endblock %}

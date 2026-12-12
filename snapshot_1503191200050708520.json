@@ -1,0 +1,637 @@
+{
+  "timestamp": "2026-11-26T19:37:38.271264+00:00",
+  "canales": [
+    {
+      "id": 1503191204156936296,
+      "name": "\ud83c\udfa5| Contenido",
+      "type": "category",
+      "position": 50
+    },
+    {
+      "id": 1503191204550934611,
+      "name": "\ud83c\udfae\u30fbgaming",
+      "type": "voice",
+      "position": 58
+    },
+    {
+      "id": 1503191203594633239,
+      "name": "\ud83d\udc55\u30fboutfits-enhanced",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1503191204156936301,
+      "name": "\ud83d\udcca\u2503logs",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1503191203816935541,
+      "name": "\ud83d\udcac\u30fbchat-elite",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1503191203594633241,
+      "name": "\ud83c\udfaf| Combat Master",
+      "type": "category",
+      "position": 31
+    },
+    {
+      "id": 1503191203594633237,
+      "name": "\ud83d\ude97\u30fbcars-enhanced",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1503191202734800999,
+      "name": "wick-logs",
+      "type": "text",
+      "position": 37
+    },
+    {
+      "id": 1503191203816935536,
+      "name": "\ud83d\udcbb\u30fbtech-windows",
+      "type": "forum",
+      "position": 24
+    },
+    {
+      "id": 1503191203397767195,
+      "name": "\ud83d\udce5\u30fbdescargas",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1503191203196305413,
+      "name": "\ud83d\udd35| Comunidad",
+      "type": "category",
+      "position": 11
+    },
+    {
+      "id": 1503191203816935537,
+      "name": "\ud83c\udfab| Tickets",
+      "type": "category",
+      "position": 37
+    },
+    {
+      "id": 1503191203816935538,
+      "name": "\ud83c\udfab| Tickets crimsn",
+      "type": "category",
+      "position": 38
+    },
+    {
+      "id": 1503191204156936293,
+      "name": "\ud83c\udfab\u30fbabrir-ticket",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1503191203196305416,
+      "name": "\ud83d\ude02\u30fbmemes",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1503191203397767189,
+      "name": "\ud83c\udfae\u30fbgaming",
+      "type": "forum",
+      "position": 9
+    },
+    {
+      "id": 1503191203816935542,
+      "name": "\u2699\ufe0f\u30fbconfigs-y-luas",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1503191204156936299,
+      "name": "\ud83d\udd27\u2503staff-chat",
+      "type": "text",
+      "position": 34
+    },
+    {
+      "id": 1503191203816935543,
+      "name": "\ud83c\udf81\u30fbsorteos-vip",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1503191203397767193,
+      "name": "\ud83d\udd79\ufe0f| Grand Theft Auto V (YimForceMenu)",
+      "type": "category",
+      "position": 21
+    },
+    {
+      "id": 1503191202734801000,
+      "name": "modlogs",
+      "type": "text",
+      "position": 38
+    },
+    {
+      "id": 1503191203594633245,
+      "name": "\ud83e\ude9f| Tech & Windows",
+      "type": "category",
+      "position": 35
+    },
+    {
+      "id": 1503191204550934610,
+      "name": "\ud83d\udd0a\u30fbgeneral",
+      "type": "voice",
+      "position": 57
+    },
+    {
+      "id": 1503206623265558660,
+      "name": "\ud83d\uded2\u30fbtienda",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1503191203196305415,
+      "name": "\ud83d\uddc2\ufe0f\u30fbcms",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1503191203816935540,
+      "name": "\ud83d\uded2\u30fbadquirir-vip",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1503191203397767194,
+      "name": "\u23f0\u30fbcooldowns",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1503191203594633244,
+      "name": "\ud83d\udce5\u30fbdescargas",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1503191204550934612,
+      "name": "\ud83d\ude34\u30fbafk",
+      "type": "voice",
+      "position": 59
+    },
+    {
+      "id": 1503191203196305411,
+      "name": "\ud83d\udc4b\u30fbbienvenida",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1503191203397767196,
+      "name": "\ud83e\udd88\u30fblauncher-standar-yimforce",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1503191203196305410,
+      "name": "\ud83d\udcdc\u30fbreglas",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1503191203397767192,
+      "name": "\ud83d\udcac\u30fbsocial",
+      "type": "forum",
+      "position": 12
+    },
+    {
+      "id": 1503191204156936295,
+      "name": "\ud83d\udd0a\u30fbsoporte-2",
+      "type": "voice",
+      "position": 49
+    },
+    {
+      "id": 1503191203816935545,
+      "name": "\ud83d\udc1e\u30fbreportes",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1503191204156936298,
+      "name": "\ud83d\udd12 Staff & Privado",
+      "type": "category",
+      "position": 52
+    },
+    {
+      "id": 1503191203594633243,
+      "name": "\ud83d\udca3| Counter Strike 2",
+      "type": "category",
+      "position": 33
+    },
+    {
+      "id": 1503191204550934609,
+      "name": "\ud83d\udd0a| Canales de voz",
+      "type": "category",
+      "position": 56
+    },
+    {
+      "id": 1503191203196305414,
+      "name": "\ud83d\udcac\u30fbgeneral",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1503191203196305409,
+      "name": "\u2705\u30fbverificaci\u00f3n",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1503191203397767191,
+      "name": "\ud83c\udf10\u30fbsoftware",
+      "type": "forum",
+      "position": 11
+    },
+    {
+      "id": 1503191203594633236,
+      "name": "\ud83d\ude97\u30fbcars-legacy",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1503191204156936297,
+      "name": "\ud83c\udfa5\u30fbvideos",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1503191204156936300,
+      "name": "\ud83d\udd27\u2503comandos-bot",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1503191203397767190,
+      "name": "\ud83d\udd2b\u30fbshooter",
+      "type": "forum",
+      "position": 10
+    },
+    {
+      "id": 1503191203397767188,
+      "name": "\ud83d\udfe1| Premium",
+      "type": "category",
+      "position": 16
+    },
+    {
+      "id": 1503191204156936294,
+      "name": "\ud83d\udd0a\u30fbsoporte-1",
+      "type": "voice",
+      "position": 48
+    },
+    {
+      "id": 1503191203594633240,
+      "name": "\ud83e\uddd1\u200d\ud83d\udcbb\u30fbscripts",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1503191203594633238,
+      "name": "\ud83d\udc55\u30fboutfits-legacy",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1503191203594633242,
+      "name": "\ud83d\udce5\u30fbdescargas",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1503191203196305412,
+      "name": "\ud83d\udce2\u30fbanuncios",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1503191203816935544,
+      "name": "\ud83c\udfa7 | Soporte",
+      "type": "category",
+      "position": 44
+    },
+    {
+      "id": 1503191203196305408,
+      "name": "\ud83d\udfe3| Inicio",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1503203281592389652,
+      "name": "\ud83d\udee1\ufe0f\u30fbnuestro-bot",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1503191203196305417,
+      "name": "\ud83c\udfad\u30fbroles",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1503191203816935539,
+      "name": "\ud83d\udc8e| Club VIP",
+      "type": "category",
+      "position": 39
+    },
+    {
+      "id": 1503191204156936292,
+      "name": "\ud83c\udd98\u30fbdudas-generales",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1503191203397767197,
+      "name": "\ud83d\udc89\u30fbinyectores",
+      "type": "text",
+      "position": 16
+    }
+  ],
+  "roles": [
+    {
+      "id": 1507048907685757121,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1506889301701427282,
+      "name": "CRIMSON COTIZA",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1503205925367058466,
+      "name": "YimForceDev\u00ae-2",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1503199385180307576,
+      "name": "XN PROTECT",
+      "color": 0,
+      "permissions": 35184372088823
+    },
+    {
+      "id": 1503193851223998467,
+      "name": "SlashBot",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1503191730311139381,
+      "name": "Koya",
+      "color": 0,
+      "permissions": 3124257994829047
+    },
+    {
+      "id": 1503191200050708521,
+      "name": "Muted",
+      "color": 6323595,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708522,
+      "name": "no veriicado",
+      "color": 11751803,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708523,
+      "name": "\ud83d\udc64 Miembro",
+      "color": 9240831,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708524,
+      "name": "Rep\u00fablica Dominicana",
+      "color": 13504806,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708525,
+      "name": "Cuba",
+      "color": 10895,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708526,
+      "name": "Brasil",
+      "color": 38713,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708527,
+      "name": "Estados Unidos",
+      "color": 3947374,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708528,
+      "name": "Espa\u00f1a",
+      "color": 11146523,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200050708529,
+      "name": "M\u00e9xico",
+      "color": 26695,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747358,
+      "name": "Ecuador",
+      "color": 16568598,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747359,
+      "name": "Venezuela",
+      "color": 9341,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747360,
+      "name": "Colombia",
+      "color": 16568598,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747361,
+      "name": "Paraguay",
+      "color": 13970206,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747362,
+      "name": "Bolivia",
+      "color": 31293,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747363,
+      "name": "Per\u00fa",
+      "color": 13111342,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747364,
+      "name": "Uruguay",
+      "color": 3831236,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747365,
+      "name": "Argentina",
+      "color": 7646431,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747366,
+      "name": "Chile",
+      "color": 13970206,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200075747367,
+      "name": "\u26a1 VIP",
+      "color": 65535,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200092393532,
+      "name": "Black",
+      "color": 789516,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200092393533,
+      "name": "Brown",
+      "color": 9329194,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200092393534,
+      "name": "White",
+      "color": 16777215,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200092393535,
+      "name": "light blue",
+      "color": 6139362,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200092393536,
+      "name": "Blue",
+      "color": 16639,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200092393537,
+      "name": "Dark purple",
+      "color": 7091331,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200092393538,
+      "name": "Purple",
+      "color": 10420479,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200092393539,
+      "name": "Pink",
+      "color": 16711885,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200092393540,
+      "name": "Green",
+      "color": 38738,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200092393541,
+      "name": "Lime green",
+      "color": 8244896,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200105238588,
+      "name": "Yellow",
+      "color": 16773120,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200105238589,
+      "name": "Orange",
+      "color": 16755200,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200105238590,
+      "name": "Red",
+      "color": 16711680,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1503191200105238591,
+      "name": "Bright red",
+      "color": 12597547,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200105238592,
+      "name": "Gold",
+      "color": 16044095,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200105238593,
+      "name": "\ud83e\udd16 Bot",
+      "color": 8421504,
+      "permissions": 0
+    },
+    {
+      "id": 1503192386837151755,
+      "name": "Wick",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1503192232331575441,
+      "name": "RB3 Guard",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1503191200105238594,
+      "name": "Quarantine",
+      "color": 11765828,
+      "permissions": 0
+    },
+    {
+      "id": 1503191200105238595,
+      "name": "\ud83d\udd27 Moderador",
+      "color": 16766720,
+      "permissions": 41197732621905
+    },
+    {
+      "id": 1503191200105238596,
+      "name": "\ud83d\udee1\ufe0f Administrador",
+      "color": 16729344,
+      "permissions": 634951053999191
+    },
+    {
+      "id": 1503191200105238597,
+      "name": "\ud83d\udc51 Fundador",
+      "color": 16711680,
+      "permissions": 8864262743130111
+    }
+  ]
+}

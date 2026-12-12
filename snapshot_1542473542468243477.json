@@ -1,0 +1,859 @@
+{
+  "timestamp": "2026-11-26T19:37:38.272995+00:00",
+  "canales": [
+    {
+      "id": 1542476752453115954,
+      "name": "\u257e\u27a4\u2503\ud835\ude86\ud835\ude92\ud835\ude97-\ud835\ude9d\ud835\ude98\ud835\ude99\ud835\ude98\ud835\ude97",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1542664366300602389,
+      "name": "\u257e\u27a4\u2503\ud835\ude70\ud835\ude99\ud835\ude98\ud835\ude8d\ud835\ude98\ud835\ude9c",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1543758422103564288,
+      "name": "\u00bb\u2503__\ud835\ude71\ud835\ude92\ud835\ude8e\ud835\ude97\ud835\ude9f\ud835\ude8e\ud835\ude97\ud835\ude92\ud835\ude8d\ud835\ude8a\ud835\ude9c",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1542475155811606629,
+      "name": "00",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1543037789912702976,
+      "name": "\ud835\udc28\ud835\udc1f\ud835\udc22\ud835\udc1c\ud835\udc22\ud835\udc27\ud835\udc1a",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1553885756144091257,
+      "name": "anti-raid",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1542481216417304647,
+      "name": "\u257e\u27a4\u2503\ud835\ude7c\ud835\ude9e\ud835\ude95\ud835\ude9d\ud835\ude92\ud835\ude96\ud835\ude8e\ud835\ude8d\ud835\ude92\ud835\ude8a",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1542473543336337522,
+      "name": "FRECUENCIA 1",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1543869579539910676,
+      "name": "\u00bb\u2503__\ud835\ude73\ud835\ude8e\ud835\ude9c\ud835\ude99\ud835\ude8e\ud835\ude8d\ud835\ude92\ud835\ude8d\ud835\ude8a\ud835\ude9c",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1547688979049222204,
+      "name": "\u257e\u27a4\u2503\ud835\udc2c\ud835\udc1e\ud835\udc2b\ud835\udc2f\ud835\udc22\ud835\udc1d\ud835\udc28\ud835\udc2b-\ud835\udc29\ud835\udc2b\ud835\udc22\ud835\udc2f\ud835\udc1a\ud835\udc1d\ud835\udc28",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1542482059216293979,
+      "name": "\u257e\u27a4\u2503\ud835\ude70\ud835\ude95\ud835\ude92\ud835\ude8a\ud835\ude97\ud835\udea3\ud835\ude8a\ud835\ude9c",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1542475453648998420,
+      "name": "\u257e\u27a4\u2503\ud835\ude70\ud835\ude97\ud835\ude9e\ud835\ude97\ud835\ude8c\ud835\ude92\ud835\ude98\ud835\ude9c",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1542484769772802068,
+      "name": "02",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1542476587776352336,
+      "name": "\u257e\u27a4\u2503\ud835\ude83\ud835\ude98\ud835\ude99\ud835\ude98\ud835\ude97\ud835\ude8e\ud835\ude9c",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1544606842749984768,
+      "name": "\u257e\u27a4\u2503\ud835\ude72\ud835\ude91\ud835\ude8a\ud835\ude9d",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1554243080364761128,
+      "name": "\ud835\udc09\ud835\udc2e\ud835\udc27\ud835\udc2d\ud835\udc1a",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1546746115641188494,
+      "name": "\u257e\u27a4\u2503\ud835\ude7f\ud835\ude95\ud835\ude8a\ud835\ude97\ud835\ude9d\ud835\ude92\ud835\ude95\ud835\ude95\ud835\ude8a",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1542481396877234256,
+      "name": "\u257e\u27a4\u2503\ud835\ude84\ud835\ude9c\ud835\ude8e\ud835\ude9b-\ud835\ude81\ud835\ude98\ud835\ude8b\ud835\ude95\ud835\ude98\ud835\udea1",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1545079055785791528,
+      "name": "05",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1542483631673446420,
+      "name": "\u257e\u27a4\u2503\ud835\ude70\ud835\ude8c\ud835\ude9d\ud835\ude92\ud835\ude9f\ud835\ude92\ud835\ude9d\ud835\udea2-\ud835\ude8c\ud835\ude91\ud835\ude8e\ud835\ude8c\ud835\ude94",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1547789857856823336,
+      "name": "\u257e\u27a4\u2503\ud835\ude81\ud835\ude8e\ud835\ude90\ud835\ude95\ud835\ude8a\ud835\ude9c",
+      "type": "news",
+      "position": 0
+    },
+    {
+      "id": 1542484981727625367,
+      "name": "\u257e\u27a4\u2503\ud835\ude70\ud835\ude8d\ud835\ude92\ud835\ude8e\ud835\ude9c\ud835\ude9d\ud835\ude9b\ud835\ude8a\ud835\ude96\ud835\ude92\ud835\ude8e\ud835\ude97\ud835\ude9d\ud835\ude98",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1542484857748193320,
+      "name": "\u257e\u27a4\u2503\ud835\ude7f\ud835\ude8a\ud835\ude9d\ud835\ude9b\ud835\ude9e\ud835\ude95\ud835\ude95\ud835\ude8a\ud835\ude93\ud835\ude8e",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1546264089117069347,
+      "name": "\ud835\udc11\ud835\udc28\ud835\udc1b\ud835\udc1a\ud835\udc2b-\ud835\udc2b\ud835\udc1a\ud835\udc33\ud835\udc1a",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1542476888658681896,
+      "name": "\u257e\u27a4\u2503\ud835\ude84\ud835\ude97\ud835\ude92\ud835\ude8f\ud835\ude98\ud835\ude9b\ud835\ude96\ud835\ude8e\ud835\ude9c",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1553941507738697778,
+      "name": "xn-antiraid",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1542481139950686269,
+      "name": "03",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1560863949396770827,
+      "name": "vantax-avisos",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1549253808381493323,
+      "name": "\u257e\u27a4\u2503fotos",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1542473543336337523,
+      "name": "FRECUENCIA 2",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1542473543336337521,
+      "name": "04",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1542473543336337518,
+      "name": "01",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1547790345667084348,
+      "name": "\u257e\u27a4\u2503\ud835\ude72\ud835\ude95\ud835\ude92\ud835\ude99\ud835\ude9c",
+      "type": "forum",
+      "position": 0
+    },
+    {
+      "id": 1550581285309784265,
+      "name": "\u257e\u27a4\u2503pagas-puebras",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1547342884079149266,
+      "name": "\u00bb\u2503__dispositivos",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1550005547133050991,
+      "name": "\u257e\u27a4\u2503facciones",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1560864870499487744,
+      "name": "\u30fbverificaci\u00f3n",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1545079265811505222,
+      "name": "\u257e\u2503\ud835\ude72\ud835\ude91\ud835\ude8a\ud835\ude9d-\ud835\ude8d\ud835\ude8e\ud835\ude9c\ud835\ude9f\ud835\ude8e\ud835\ude9b\ud835\ude92\ud835\ude8f\ud835\ude92\ud835\ude8c\ud835\ude8a\ud835\ude8d\ud835\ude98\ud835\ude9c",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1546314614353043489,
+      "name": "porno",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1548732228790526063,
+      "name": "\u00bb\u2503__quemados",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1545079174186926171,
+      "name": "\u257e\u2503\ud835\ude75\ud835\ude98\ud835\ude9b\ud835\ude96\ud835\ude8a\ud835\ude9d\ud835\ude98",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1543037463012974603,
+      "name": "\u2501\u2501\u2501\u2501\u01b6\u2501\u2501\u2501\u2501",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1554300669853442078,
+      "name": "\ud835\udc1f\ud835\udc2b\ud835\udc1e \ud835\udc1f\ud835\udc22\ud835\udc2b\ud835\udc1e",
+      "type": "voice",
+      "position": 4
+    },
+    {
+      "id": 1546314614353043486,
+      "name": "administradores",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1561243164734660668,
+      "name": "ticket-57",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1560864859376058530,
+      "name": "\u30fbregistros",
+      "type": "text",
+      "position": 34
+    }
+  ],
+  "roles": [
+    {
+      "id": 1560864877076025458,
+      "name": "Verificado",
+      "color": 3066993,
+      "permissions": 1024
+    },
+    {
+      "id": 1560864876367319150,
+      "name": "No Verificado",
+      "color": 9807270,
+      "permissions": 0
+    },
+    {
+      "id": 1560863944443170889,
+      "name": "Vantax",
+      "color": 0,
+      "permissions": 1118571195582
+    },
+    {
+      "id": 1553889181770711201,
+      "name": "XN PROTECT",
+      "color": 0,
+      "permissions": 35184372088831
+    },
+    {
+      "id": 1553690552447533137,
+      "name": "LynoBOT",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553690455567237123,
+      "name": "Giveaway Boat",
+      "color": 0,
+      "permissions": 64
+    },
+    {
+      "id": 1553689245833756754,
+      "name": "Melonly",
+      "color": 0,
+      "permissions": 64
+    },
+    {
+      "id": 1553688952207310950,
+      "name": "Fichame",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553687790556815443,
+      "name": "KeyCrusher",
+      "color": 0,
+      "permissions": 549755813888
+    },
+    {
+      "id": 1553687716808626229,
+      "name": ".fmbot",
+      "color": 0,
+      "permissions": 262208
+    },
+    {
+      "id": 1553687652392509483,
+      "name": "AutoPing",
+      "color": 0,
+      "permissions": 2251799813685320
+    },
+    {
+      "id": 1553687523299954769,
+      "name": "Xenon",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553687357440401409,
+      "name": "Shiba",
+      "color": 0,
+      "permissions": 18496
+    },
+    {
+      "id": 1553687214687522828,
+      "name": "Rythm Canary",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553687171863416893,
+      "name": "Rythm 8",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553687134311809055,
+      "name": "Rythm 6",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553687043106676788,
+      "name": "Green-Bot",
+      "color": 0,
+      "permissions": 4331667712
+    },
+    {
+      "id": 1553686883987357747,
+      "name": "eara",
+      "color": 0,
+      "permissions": 2097216
+    },
+    {
+      "id": 1553686284856332290,
+      "name": "Aki",
+      "color": 0,
+      "permissions": 2113600
+    },
+    {
+      "id": 1553686075321356420,
+      "name": "Security",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553684470442360852,
+      "name": "Bots:",
+      "color": 16777215,
+      "permissions": 0
+    },
+    {
+      "id": 1553683767854366803,
+      "name": "Noctaly",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553683491911376908,
+      "name": "ServerStats",
+      "color": 0,
+      "permissions": 1114112
+    },
+    {
+      "id": 1553683381357912196,
+      "name": "TempVoice",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553682910735896648,
+      "name": "AutoReacter",
+      "color": 0,
+      "permissions": 9209484012736
+    },
+    {
+      "id": 1553682829291028512,
+      "name": "Glue Stick",
+      "color": 0,
+      "permissions": 563382135024704
+    },
+    {
+      "id": 1553682781203333124,
+      "name": "Jockie Music (1)",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553682740010946713,
+      "name": "MEE6",
+      "color": 0,
+      "permissions": 364870364415
+    },
+    {
+      "id": 1553682644489871443,
+      "name": "KenaBot",
+      "color": 0,
+      "permissions": 2184572104
+    },
+    {
+      "id": 1553682515041198103,
+      "name": "Craig",
+      "color": 0,
+      "permissions": 68176896
+    },
+    {
+      "id": 1553681948394655877,
+      "name": "Invite Tracker",
+      "color": 0,
+      "permissions": 2252899325576264
+    },
+    {
+      "id": 1553681822871978059,
+      "name": "Musico",
+      "color": 0,
+      "permissions": 139590495505
+    },
+    {
+      "id": 1553681628205686855,
+      "name": "Rythm 5",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553681557754093638,
+      "name": "Rythm 3",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553681523935285271,
+      "name": "Rythm 2",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1553681483988738201,
+      "name": "Okaa",
+      "color": 0,
+      "permissions": 8866461766385663
+    },
+    {
+      "id": 1553681347133046876,
+      "name": "Confessions",
+      "color": 0,
+      "permissions": 397284863040
+    },
+    {
+      "id": 1553681027267039306,
+      "name": "TTS Bot",
+      "color": 0,
+      "permissions": 274914987072
+    },
+    {
+      "id": 1553680278441042013,
+      "name": "Scriptly",
+      "color": 0,
+      "permissions": 275548331328
+    },
+    {
+      "id": 1553680194584322080,
+      "name": "YouTube",
+      "color": 0,
+      "permissions": 537127937
+    },
+    {
+      "id": 1549798291607134429,
+      "name": "| Medall\u00f3n MataGolfos",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1549797606925017088,
+      "name": "---MEDALLONES---",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1549797552784932884,
+      "name": "| Sanguinario",
+      "color": 15158332,
+      "permissions": 0
+    },
+    {
+      "id": 1549797253135343656,
+      "name": "| Adiestrado",
+      "color": 674341,
+      "permissions": 0
+    },
+    {
+      "id": 1549797061376090192,
+      "name": "---OPERATIVO---",
+      "color": 4155649,
+      "permissions": 0
+    },
+    {
+      "id": 1549796936725434399,
+      "name": "| Jefe ricky",
+      "color": 6323595,
+      "permissions": 0
+    },
+    {
+      "id": 1549796766516510791,
+      "name": "-MATA GOLFOS-",
+      "color": 2515226,
+      "permissions": 0
+    },
+    {
+      "id": 1549796601474842624,
+      "name": "Op || Mata Golfos",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1549612275957243914,
+      "name": "| Traka",
+      "color": 1862959,
+      "permissions": 0
+    },
+    {
+      "id": 1549612179630596227,
+      "name": "| Sicario",
+      "color": 3066993,
+      "permissions": 0
+    },
+    {
+      "id": 1549611193340002454,
+      "name": "| EMPRESA KL",
+      "color": 9807270,
+      "permissions": 1720707884371521
+    },
+    {
+      "id": 1549611039069569136,
+      "name": "| Elite",
+      "color": 5701632,
+      "permissions": 1703115698327105
+    },
+    {
+      "id": 1542482326129483851,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1543547268253093891,
+      "name": "Jockie Music",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1547763630508998696,
+      "name": "| Operach0",
+      "color": 6323595,
+      "permissions": 1720707884371521
+    },
+    {
+      "id": 1546991477022924985,
+      "name": "carl-bot",
+      "color": 0,
+      "permissions": 573242440019152
+    },
+    {
+      "id": 1546983087915929663,
+      "name": "Wick",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1546974019549405227,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1546941713212375248,
+      "name": "Ticket King",
+      "color": 0,
+      "permissions": 534992383065
+    },
+    {
+      "id": 1546878682952638595,
+      "name": "| \u3010Bot\u3011",
+      "color": 2306620,
+      "permissions": 1721807559716807
+    },
+    {
+      "id": 1546310324070649907,
+      "name": "Muted",
+      "color": 9936031,
+      "permissions": 0
+    },
+    {
+      "id": 1546264088131141655,
+      "name": "FlaviBot",
+      "color": 0,
+      "permissions": 287804091672
+    },
+    {
+      "id": 1545266751586177064,
+      "name": "Fuerza Coahuila \ud83c\uddf2\ud83c\uddfd",
+      "color": 1146986,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1542799579429478431,
+      "name": "greed",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1543867969665236992,
+      "name": "bender",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1543698227797172388,
+      "name": "GenAi",
+      "color": 0,
+      "permissions": 378944
+    },
+    {
+      "id": 1543129454497497149,
+      "name": "Server Booster",
+      "color": 16711680,
+      "permissions": 2248473465835073
+    },
+    {
+      "id": 1547763451156238367,
+      "name": "| C.D.N",
+      "color": 2049304,
+      "permissions": 1720707884371521
+    },
+    {
+      "id": 1542785750020399114,
+      "name": "barderos",
+      "color": 1627191,
+      "permissions": 1024
+    },
+    {
+      "id": 1549797153189273682,
+      "name": "---ADIESTRAMIENTO---",
+      "color": 2308637,
+      "permissions": 0
+    },
+    {
+      "id": 1543454830876688514,
+      "name": "-Desverificado-",
+      "color": 11342871,
+      "permissions": 0
+    },
+    {
+      "id": 1544807927297220698,
+      "name": "\u2705\ufe0f [ Luz verde ]",
+      "color": 3066993,
+      "permissions": 1720707817262657
+    },
+    {
+      "id": 1546700561192058971,
+      "name": "| [Aliado]",
+      "color": 12320512,
+      "permissions": 0
+    },
+    {
+      "id": 1549612074722791424,
+      "name": "| Puntero",
+      "color": 2067276,
+      "permissions": 0
+    },
+    {
+      "id": 1542717427010510958,
+      "name": "Estacas",
+      "color": 1268503,
+      "permissions": 1720705669762625
+    },
+    {
+      "id": 1543369241229787186,
+      "name": "-Reclutador-",
+      "color": 10038562,
+      "permissions": 67256321
+    },
+    {
+      "id": 1549611975263391756,
+      "name": "| Entrenador",
+      "color": 942344,
+      "permissions": 0
+    },
+    {
+      "id": 1549797396664418454,
+      "name": "| Ex Militar",
+      "color": 669186,
+      "permissions": 0
+    },
+    {
+      "id": 1549610738543501432,
+      "name": "| Diestra kaibil",
+      "color": 1518348,
+      "permissions": 1720707884371521
+    },
+    {
+      "id": 1549610668448284793,
+      "name": "| Diestra ex gafe",
+      "color": 476449,
+      "permissions": 1720707884371521
+    },
+    {
+      "id": 1542719951130067104,
+      "name": "Mando de Unidad",
+      "color": 12386304,
+      "permissions": 1721807425499079
+    },
+    {
+      "id": 1545268334881411212,
+      "name": "\u2502 Medallones",
+      "color": 9136913,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1545264209640558673,
+      "name": "\u2502 Medallon C.D.N.",
+      "color": 11112735,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1549798064624107640,
+      "name": "| Medall\u00f3n MataGolfos",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1545264031936413716,
+      "name": "\u2502 Medallon Z",
+      "color": 15844367,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1542720700626894848,
+      "name": "Medallon de Lealtad",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1542719148415656057,
+      "name": "Medalla de honor Z",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1545265122375766046,
+      "name": "\u2502 Mando",
+      "color": 134162,
+      "permissions": 1713011303107136
+    },
+    {
+      "id": 1542717861640933526,
+      "name": "Mando Regional",
+      "color": 921102,
+      "permissions": 1711911753740096
+    },
+    {
+      "id": 1545264597529923645,
+      "name": "\u2502 Admin",
+      "color": 2123412,
+      "permissions": 2925237804332352
+    },
+    {
+      "id": 1543368641146257428,
+      "name": "{\ud835\ude8e\ud835\ude97\ud835\ude8c\ud835\ude8a\ud835\ude9b\ud835\ude90\ud835\ude8a\ud835\ude8d\ud835\ude98}",
+      "color": 731453,
+      "permissions": 634418213577792
+    },
+    {
+      "id": 1545268415764234261,
+      "name": "\u2502 Rangos Altos",
+      "color": 2502968,
+      "permissions": 1720709159579345
+    },
+    {
+      "id": 1543366940028964925,
+      "name": "[\ud835\udc40\ud835\udc4e\ud835\udc5b\ud835\udc5c \ud835\udc51\ud835\udc52\ud835\udc5f\ud835\udc52\ud835\udc50\u210e\ud835\udc4e]",
+      "color": 6753292,
+      "permissions": 8537320436782912
+    },
+    {
+      "id": 1542718161026027611,
+      "name": "fundadores",
+      "color": 6750208,
+      "permissions": 3225965756415830
+    },
+    {
+      "id": 1542474679913021470,
+      "name": "rol",
+      "color": 0,
+      "permissions": 1713024351599431
+    },
+    {
+      "id": 1543029458506752031,
+      "name": "Z",
+      "color": 529476,
+      "permissions": 8864262743130111
+    }
+  ]
+}

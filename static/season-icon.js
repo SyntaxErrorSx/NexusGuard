@@ -1,0 +1,1 @@
+(()=>{'use strict';const img=document.querySelector('.ng-season-promo-image');if(!img)return;const fail=()=>img.parentElement.classList.add('ng-season-image-error');img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();})();

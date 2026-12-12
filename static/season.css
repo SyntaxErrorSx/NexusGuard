@@ -1,0 +1,9 @@
+/* Presentation-only; no interaction or inline styles. */
+#ng-season-rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;opacity:.78}
+.ng-season-promo-mark{overflow:hidden;padding:4px;position:relative}
+.ng-season-promo-image{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px;grid-area:1/1;position:relative;z-index:1}
+.ng-season-promo-fallback{grid-area:1/1;z-index:0}.ng-season-promo-mark:not(.ng-season-image-error) .ng-season-promo-fallback{visibility:hidden}.ng-season-image-error .ng-season-promo-image{display:none}
+.ng-season-admin{margin-top:18px;margin-bottom:24px}.ng-season-admin h2{margin:8px 0 4px}.ng-season-admin .ngc-form{margin-top:18px}.ng-season-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 12px}.ng-season-samples>div{display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.ng-season-samples img{grid-row:span 2;width:48px;height:48px}.ng-season-samples small{color:var(--muted)}.ng-season-admin .ng-season-saved{color:#a6d6b8}.ng-season-admin small{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.ngc-promo .ng-season-promo-mark{display:grid;flex:0 0 29px;width:29px;height:29px;padding:3px;font-size:17px}}
+@media(max-width:420px){.ng-season-samples{grid-template-columns:1fr}.ngc-promo .ng-season-promo-mark{flex-basis:24px;width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){#ng-season-rain{display:none}}

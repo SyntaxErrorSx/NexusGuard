@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Ban global · NexusGuard{% endblock %}
+{% block content %}
+<main class="wrap panel" id="ng-global-bans">
+  <div class="ngb-head"><div><div class="kicker">NEXUS / GLOBAL SECURITY</div><h1>Ban global</h1><p>Gestiona el acceso a las comunidades protegidas desde un solo lugar.</p></div><a class="btn small" href="/dashboard/owner">← Owner Studio</a></div>
+  <div class="ngb-summary"><div class="card"><small>REGISTROS ACTIVOS</small><strong id="ng-global-count">—</strong></div><div class="card"><small>ALMACENAMIENTO</small><strong id="ngb-cloud">Comprobando…</strong></div><div class="card"><small>ACCESO</small><strong>Owner exclusivo</strong></div></div>
+  <div class="ngb-grid">
+    <section class="card ngb-form"><div class="kicker">NUEVA ACCIÓN</div><h2 id="ngb-form-title">Registrar bloqueos</h2><p>Introduce hasta 50 IDs de Discord, uno por línea o separados por comas. Un mismo motivo se aplica a todos.</p>
+      <form id="ng-global-form" class="v14-form">
+        <label>IDs de usuario<textarea name="ids" rows="5" required maxlength="1250" placeholder="123456789012345678"></textarea></label>
+        <label>Motivo<textarea name="reason" minlength="3" maxlength="500" required rows="4" placeholder="Motivo de moderación"></textarea></label>
+        <label>Formato del aviso<select name="mode"><option value="embed">Embed + GIF</option><option value="text">Texto + GIF</option></select></label>
+        <label class="ngb-check"><input type="checkbox" name="public" checked> Avisar en avisos-nexus o canal público (sin motivo privado)</label>
+        <button class="btn primary" type="submit" id="ngb-submit">Revisar bloqueos</button><button class="btn" type="button" id="ngb-cancel-edit" hidden>Cancelar edición</button>
+      </form><p class="v14-hint">Al retirar un registro no se desbanea automáticamente de los servidores. Los bloqueos existentes se conservan.</p>
+    </section>
+    <section class="card ngb-directory"><div class="ngb-toolbar"><div><div class="kicker">DIRECTORIO</div><h2>Usuarios bloqueados</h2></div><button class="btn small" id="ngb-refresh" type="button">Actualizar</button></div>
+      <label class="ngb-search">Buscar<input type="search" id="ngb-search" placeholder="Nombre, ID o motivo"></label>
+      <div class="ngb-toolbar ngb-actions"><label class="ngb-check"><input type="checkbox" id="ngb-select-all"> Seleccionar visibles</label><button type="button" class="btn small ngb-danger" id="ngb-remove-selected" disabled>Retirar seleccionados (0)</button></div>
+      <div id="ng-global-list" class="ngb-list" aria-live="polite"></div><div class="ngb-toolbar"><button type="button" class="btn small" id="ngb-prev">Anterior</button><small id="ngb-page"></small><button type="button" class="btn small" id="ngb-next">Siguiente</button></div>
+    </section>
+  </div><p id="ng-global-status" role="status" class="v14-result"></p>
+  <dialog id="ngb-confirm" class="ngb-dialog"><form method="dialog"><div class="kicker">NEXUS / CONFIRMACIÓN</div><h2 id="ngb-confirm-title"></h2><p id="ngb-confirm-body"></p><div class="ngb-dialog-actions"><button class="btn" value="cancel">Cancelar</button><button class="btn primary" value="confirm">Confirmar acción</button></div></form></dialog>
+</main>
+<link rel="stylesheet" href="/static/global-bans.css?v=2"><script src="/static/global-bans.js?v=2" defer></script>
+{% endblock %}

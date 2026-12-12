@@ -1,0 +1,481 @@
+{
+  "timestamp": "2026-11-26T19:37:38.270586+00:00",
+  "canales": [
+    {
+      "id": 1460953533041086484,
+      "name": "\u2753\u30fbfaq",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1498096848383115315,
+      "name": "\ud83c\udfad\u30fbfivem-store",
+      "type": "forum",
+      "position": 2
+    },
+    {
+      "id": 1460949775758397626,
+      "name": "\ud83d\udce2\u30fbanuncios",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1460939509653835817,
+      "name": "\ud83d\udcf8\u30fbpruebas",
+      "type": "text",
+      "position": 34
+    },
+    {
+      "id": 1507443760374612250,
+      "name": "\u2699\ufe0f\u30fbconfiguraciones",
+      "type": "forum",
+      "position": 32
+    },
+    {
+      "id": 1507947393696661545,
+      "name": "\ud83d\udeab\u30fbevitar-baneos",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1491257427461537842,
+      "name": "\ud83c\udfae\u30fbbuscando-grupo",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1507406045503295560,
+      "name": "\u300e \ud83d\udcca SERVER STATS \u300f",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1507406053401296896,
+      "name": "Members: 31",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1491257374919364649,
+      "name": "\ud83d\udcf8\u30fbzona-flex",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1463919379157745870,
+      "name": "\u2705\u30fbverificacion",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1507406056903413780,
+      "name": "Bots: 14",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1507406049873760477,
+      "name": "All Members: 45",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1460911368659144715,
+      "name": "\u300e\ud83d\uded2  TIENDA BREAKER \u300f",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1489839988659982447,
+      "name": "\u2699\ufe0f\u30fbcomandos",
+      "type": "text",
+      "position": 38
+    },
+    {
+      "id": 1495150915143864371,
+      "name": "\ud83d\uded2\u30fbmenus-gta-v",
+      "type": "forum",
+      "position": 1
+    },
+    {
+      "id": 1460939618529837198,
+      "name": "\ud83d\udcac\u30fbgeneral",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1507047622974767144,
+      "name": "\ud83d\udcf9\u30fbvideos",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1507441811898236949,
+      "name": "\ud83d\udecd\ufe0f\u30fbtienda",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1507047453965418506,
+      "name": "\u300e \ud83d\udcf9 VIDEOS \u300f",
+      "type": "category",
+      "position": 8
+    },
+    {
+      "id": 1507443047762497567,
+      "name": "\ud83d\udc89\u30fbinyectores",
+      "type": "forum",
+      "position": 24
+    },
+    {
+      "id": 1507442442981343322,
+      "name": "\u300e \ud83d\udd79\ufe0f GTA V YIMFORCE \u300f",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1497691984419356742,
+      "name": "\u2699\ufe0f\u30fboptimizadores",
+      "type": "forum",
+      "position": 6
+    },
+    {
+      "id": 1507443297843417099,
+      "name": "\ud83d\udcbb\u30fbscripts-le",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1507442943709941980,
+      "name": "\ud83d\udce5\u30fbdescargas-le",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1495286464467177632,
+      "name": "\ud83e\ude78\u30fbcm_hacks",
+      "type": "forum",
+      "position": 3
+    },
+    {
+      "id": 1507480082850254888,
+      "name": "\ud83d\udce5\u30fbdescargas-ee",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1495291200138248202,
+      "name": "\ud83c\udf10\u30fbdark-accounts",
+      "type": "forum",
+      "position": 4
+    },
+    {
+      "id": 1507942662563430421,
+      "name": "\ud83d\udc55\u30fboutfits-ee",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1460939583578574981,
+      "name": "\u300e \ud83d\udcac COMUNIDAD \u300f",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1507443339417616465,
+      "name": "\u300e \ud83c\udfaf MULTIGAMES \u300f",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1507068891283849276,
+      "name": "\ud83d\udcca\u30fblogss",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1498066309894766794,
+      "name": "\ud83d\udd2b\u30fbcs2-cheats",
+      "type": "forum",
+      "position": 7
+    },
+    {
+      "id": 1460939482525339805,
+      "name": "\u2b50\u30fbrese\u00f1as",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1496236407335813310,
+      "name": "\ud83d\udcc8\u30fbimpulso-viral",
+      "type": "forum",
+      "position": 5
+    },
+    {
+      "id": 1489798694378147871,
+      "name": "\ud83d\udd25\u30fbofertas-y-promos",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1470615631215857786,
+      "name": "\ud83d\ude80\u30fbboosters",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1507449499876982804,
+      "name": "\ud83d\udcbb\u30fbscripts-ee",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1507124064035274793,
+      "name": "a",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1507942474578919474,
+      "name": "\ud83d\ude97\u30fbcars-le",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1460910661990219857,
+      "name": "\ud83d\udcdc\u30fbreglas",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1507443412633125055,
+      "name": "\ud83d\udce5\u30fbcs2-descargas",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1507440816761737236,
+      "name": "\u300e \ud83d\udc8e CLUB VIP \u300f",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1507441625545183333,
+      "name": "\ud83d\uded2\u30fbadquirir-vip",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1460910448047296584,
+      "name": "\u300e \ud83d\udd12 CODE BREAKER \u300f",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1460911730363338826,
+      "name": "\u300e \u2b50 CONFIANZA \u300f",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1507055788131352626,
+      "name": "TICKETS",
+      "type": "category",
+      "position": 10
+    },
+    {
+      "id": 1461528524903940300,
+      "name": "\ud83d\udcb3\u30fbmetodos-de-pago",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1507442577169711236,
+      "name": "\u23f0\u30fbcooldowns",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1507942605055332362,
+      "name": "\ud83d\udc55\u30fboutfits-le",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1507942528970653806,
+      "name": "\ud83d\ude97\u30fbcars-ee",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1474735502027391007,
+      "name": "\ud83d\udd27\u30fbstaff-chat",
+      "type": "text",
+      "position": 37
+    },
+    {
+      "id": 1460911686163890299,
+      "name": "\ud83d\udce9\u30fbabrir-ticket",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1474734229945581722,
+      "name": "\u300e \u26d4 STAFF \u300f",
+      "type": "category",
+      "position": 9
+    }
+  ],
+  "roles": [
+    {
+      "id": 1507956125415378987,
+      "name": "Code Breaker | SHOP \u26a1",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1507433781017968866,
+      "name": "XN PROTECT",
+      "color": 0,
+      "permissions": 1098974756863
+    },
+    {
+      "id": 1507405900829167707,
+      "name": "ServerStats",
+      "color": 0,
+      "permissions": 1166352
+    },
+    {
+      "id": 1507398077932114154,
+      "name": "Koya",
+      "color": 0,
+      "permissions": 3124257994829047
+    },
+    {
+      "id": 1507049519018152030,
+      "name": "CRIMSON SHOP",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1507049482188095611,
+      "name": "CRIMSON COTIZA",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1474998650211012673,
+      "name": "Jockie Music (3)",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1470604276459114609,
+      "name": "KenaBot 3",
+      "color": 0,
+      "permissions": 2184572104
+    },
+    {
+      "id": 1470584050606543073,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1465180189683224678,
+      "name": "Ticket King",
+      "color": 0,
+      "permissions": 534992383065
+    },
+    {
+      "id": 1461538272512704582,
+      "name": "MEE6",
+      "color": 0,
+      "permissions": 6764560404442367
+    },
+    {
+      "id": 1461530709901447199,
+      "name": "carl-bot",
+      "color": 0,
+      "permissions": 10191898143990
+    },
+    {
+      "id": 1474733733046124615,
+      "name": "No verificado \u274c",
+      "color": 15277667,
+      "permissions": 0
+    },
+    {
+      "id": 1463579072037916863,
+      "name": "Verificado \u2705",
+      "color": 2219264,
+      "permissions": 0
+    },
+    {
+      "id": 1460970821844729900,
+      "name": "\ud83d\udc64 Miembro",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1460970783613522096,
+      "name": "\ud83d\udcb8 Cliente Verificado",
+      "color": 10181046,
+      "permissions": 0
+    },
+    {
+      "id": 1463568386452885619,
+      "name": "\ud83d\udd25 GTA Legacy",
+      "color": 15158332,
+      "permissions": 0
+    },
+    {
+      "id": 1461535049852649537,
+      "name": "Double Counter",
+      "color": 0,
+      "permissions": 8864262743130111
+    },
+    {
+      "id": 1460971171678781564,
+      "name": "\ud83d\udc64 Miembro",
+      "color": 13214247,
+      "permissions": 0
+    },
+    {
+      "id": 1463568270408945818,
+      "name": "\ud83d\udd2b GTA Enhanced",
+      "color": 3066993,
+      "permissions": 0
+    },
+    {
+      "id": 1460970723513204859,
+      "name": "\ud83d\udcbc Ayudante",
+      "color": 2067056,
+      "permissions": 0
+    },
+    {
+      "id": 1460970503136350362,
+      "name": "\ud83d\udee0\ufe0f Soporte / Staff",
+      "color": 60159,
+      "permissions": 8
+    },
+    {
+      "id": 1464725600345522287,
+      "name": "BOTS \ud83e\udd16",
+      "color": 14965641,
+      "permissions": 8864262743130111
+    },
+    {
+      "id": 1507049443633926146,
+      "name": "CRIMSON GUARD",
+      "color": 15277667,
+      "permissions": 8
+    },
+    {
+      "id": 1460969801156526191,
+      "name": "\ud83d\udc51 CEO / Fundador",
+      "color": 9109504,
+      "permissions": 8864262743130111
+    }
+  ]
+}

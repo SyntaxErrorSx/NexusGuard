@@ -1,0 +1,67 @@
+{
+  "roles": [
+    {
+      "id": 1570471624078135457,
+      "name": "🧪 Revisor DisHub",
+      "color": 9133302,
+      "permissions": 2248473465843427
+    },
+    {
+      "id": 1570471261232959581,
+      "name": "DisHub",
+      "color": 9393876,
+      "permissions": 8
+    }
+  ],
+  "canales": [
+    {
+      "id": 1570471625110069321,
+      "name": "📋 INFO",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1570471625944596583,
+      "name": "📖・cómo-probar",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1570471626791981293,
+      "name": "📝・registro",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1570471627664265317,
+      "name": "🧪 PRUEBAS",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1570471628725555200,
+      "name": "🧪・comandos",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1570471629564412047,
+      "name": "🛡️・moderación",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1570471630247825570,
+      "name": "🎉・bienvenidas",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1570471630839357440,
+      "name": "🔊 Música y voz",
+      "type": "voice",
+      "position": 1
+    }
+  ],
+  "timestamp": "2026-11-26T22:49:41.314529+00:00"
+}

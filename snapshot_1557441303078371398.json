@@ -1,0 +1,163 @@
+{
+  "roles": [
+    {
+      "id": 1559433274445791232,
+      "name": "PartnerFlow",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1557458668012970156,
+      "name": "No verificado",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1557446740389662790,
+      "name": "Usuario",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1557445919644065862,
+      "name": "Server Dev",
+      "color": 15277667,
+      "permissions": 8
+    },
+    {
+      "id": 1557459607302176908,
+      "name": "Nexus+ /  Usuario Vip",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1557446743723868170,
+      "name": "Bots",
+      "color": 16711680,
+      "permissions": 8
+    },
+    {
+      "id": 1557445889113460876,
+      "name": "owner",
+      "color": 16777215,
+      "permissions": 8
+    },
+    {
+      "id": 1557446298284851355,
+      "name": "Nexus Studios ©",
+      "color": 16714764,
+      "permissions": 8
+    }
+  ],
+  "canales": [
+    {
+      "id": 1557441305880039524,
+      "name": "Lobby",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1557441305880039525,
+      "name": "vc",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1557441305880039526,
+      "name": "general",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1557441305880039527,
+      "name": "General",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1557457183489400912,
+      "name": "Support",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1557457295770918913,
+      "name": "ayuda-y-reportes",
+      "type": "forum",
+      "position": 2
+    },
+    {
+      "id": 1557457483818340392,
+      "name": "Support",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1557457552956989440,
+      "name": "tickets",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1557457598049943554,
+      "name": "bug-reports",
+      "type": "forum",
+      "position": 5
+    },
+    {
+      "id": 1557457621655490631,
+      "name": "support-premium",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1557458829934067753,
+      "name": "addment",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1557458860271206491,
+      "name": "verification",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1559433973887668254,
+      "name": "PartnerFlow",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1559433974583922769,
+      "name": "Partner Tickets",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1559433975183843408,
+      "name": "pedir-partner",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1559433975485698091,
+      "name": "partners",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1559433976542658630,
+      "name": "partner-revisiones",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1559433977004040293,
+      "name": "partner-logs",
+      "type": "text",
+      "position": 8
+    }
+  ],
+  "timestamp": "2026-11-27T02:14:36.835759+00:00"
+}

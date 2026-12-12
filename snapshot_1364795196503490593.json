@@ -1,0 +1,403 @@
+{
+  "timestamp": "2026-11-26T19:37:38.269990+00:00",
+  "canales": [
+    {
+      "id": 1365049730165510276,
+      "name": "\ud83d\udcc1-\u300bdocumentos\u300a",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1500951653824598217,
+      "name": "\ud83d\udc4b-\u300bpresentaci\u00f3n\u300a",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1365050018901528646,
+      "name": "\ud83d\udd14-\u300bbump\u300a",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1364795197095149601,
+      "name": "\ud83d\udd0a \u300bGeneral Voz\u300a",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1492736146072014878,
+      "name": "\u300a\u300aOtros\u300b\u300b",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1539283088838893600,
+      "name": "for-bot-use",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1495234184594329661,
+      "name": "\ud83c\udfb5 \u300bM\u00fasica\u300a",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1365821896712786031,
+      "name": "\ud83c\udfa7-\u300baudios\u300a",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1366219661162840199,
+      "name": "\u300a\u300aproyectos en desarrollo\u300b\u300b",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1495236296325464184,
+      "name": "___hidden___",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1493300827970994327,
+      "name": "\u300bproyectos\u300a",
+      "type": "forum",
+      "position": 11
+    },
+    {
+      "id": 1365069406010478754,
+      "name": "\u300a\u300aInformacion\u300b\u300b",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1493297362427314279,
+      "name": "rules",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1365049439013568572,
+      "name": "\ud83c\udf00-\u300btexturas\u300a",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1365070424094015498,
+      "name": "\ud83d\udce2-\u300banuncios\u300a",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1364795197095149598,
+      "name": "\u300a\u300aSocial\u300b\u300b",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1365048273471275018,
+      "name": "\ud83d\udcdc-\u300bmateriales\u300a",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1493297362427314282,
+      "name": "___hidden___",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1495203621447667782,
+      "name": "\ud83d\udcec-\u300bsugerencias\u300a",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1365048653622022299,
+      "name": "\u300a\u300aApoyo\u300b\u300b",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1365488213086572545,
+      "name": "\ud83d\udca1-\u300bsprites\u300a",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1493302353091104848,
+      "name": "\u300baporte-opini\u00f3n\u300a",
+      "type": "forum",
+      "position": 13
+    },
+    {
+      "id": 1492736380412104898,
+      "name": "\ud83d\udc7e-\u300bproyectos\u300a",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1493300376852758740,
+      "name": "\u300a\u300aForos\u300b\u300b",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1495236097842745524,
+      "name": "___hidden___",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1507891239343751258,
+      "name": "pruebas",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1495233153705705512,
+      "name": "\ud83d\udd08 \u300b Voz 3\u300a",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1366219863533551636,
+      "name": "\u300blastdefender-shootergame2d\u300a",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1507588776963080252,
+      "name": "spam",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1493478311912013895,
+      "name": "\u300bdeep-in-the-darkness\u300a",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1515011377016868996,
+      "name": "alianzas",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1493302025755164763,
+      "name": "\u300bpreguntas\u300a",
+      "type": "forum",
+      "position": 12
+    },
+    {
+      "id": 1507861385974120508,
+      "name": "logs",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1366073020703182941,
+      "name": "\ud83e\uddca-\u300bmodelos\u300a",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1495236957662478558,
+      "name": "\ud83c\udfa8-\u300broles\u300a",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1364795197095149600,
+      "name": "\ud83d\udcac-\u300bgeneral\u300a",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1569090889094004736,
+      "name": "\ud83d\ude02off-topic",
+      "type": "text",
+      "position": 24
+    },
+    {
+      "id": 1569091327805755653,
+      "name": "\ud83c\udfb5music",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1364795197095149599,
+      "name": "\u300a\u300aCanales de voz\u300b\u300b",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1495232892115353721,
+      "name": "\ud83d\udd09 \u300bVoz 2\u300a",
+      "type": "voice",
+      "position": 1
+    }
+  ],
+  "roles": [
+    {
+      "id": 1539124788071768107,
+      "name": "CopyPaste",
+      "color": 0,
+      "permissions": 68608
+    },
+    {
+      "id": 1507861030355599430,
+      "name": "privado",
+      "color": 262954,
+      "permissions": 0
+    },
+    {
+      "id": 1507585233170464901,
+      "name": "AegisSpam",
+      "color": 0,
+      "permissions": 10240
+    },
+    {
+      "id": 1495251452363276488,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 382087843057
+    },
+    {
+      "id": 1495242444646649906,
+      "name": "nuevo rol",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1494918611012292779,
+      "name": "guionista",
+      "color": 16776062,
+      "permissions": 0
+    },
+    {
+      "id": 1494918054495125656,
+      "name": "artista/ilustrador",
+      "color": 1146986,
+      "permissions": 0
+    },
+    {
+      "id": 1494917936782245959,
+      "name": "modelador",
+      "color": 2123412,
+      "permissions": 0
+    },
+    {
+      "id": 1494917826933162044,
+      "name": "compositor",
+      "color": 11892041,
+      "permissions": 0
+    },
+    {
+      "id": 1494917345641234513,
+      "name": "programador",
+      "color": 4148341,
+      "permissions": 0
+    },
+    {
+      "id": 1366477724574552084,
+      "name": "espectadores",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1366476645086789652,
+      "name": "aprendiz",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1366477252581392545,
+      "name": "intermedio",
+      "color": 1752220,
+      "permissions": 0
+    },
+    {
+      "id": 1366477059697807470,
+      "name": "maestro",
+      "color": 15158332,
+      "permissions": 0
+    },
+    {
+      "id": 1412111704439001189,
+      "name": "admin",
+      "color": 9742247,
+      "permissions": 8798039868593
+    },
+    {
+      "id": 1495238085859086376,
+      "name": "azul",
+      "color": 1605057,
+      "permissions": 0
+    },
+    {
+      "id": 1415878015115726951,
+      "name": "Fibo",
+      "color": 0,
+      "permissions": 2416143600
+    },
+    {
+      "id": 1495238408220708935,
+      "name": "caf\u00e9",
+      "color": 6434058,
+      "permissions": 0
+    },
+    {
+      "id": 1495238799804862594,
+      "name": "morado",
+      "color": 6166396,
+      "permissions": 0
+    },
+    {
+      "id": 1495238292839596163,
+      "name": "verde",
+      "color": 1616684,
+      "permissions": 0
+    },
+    {
+      "id": 1495238162694275092,
+      "name": "naranja",
+      "color": 14895629,
+      "permissions": 0
+    },
+    {
+      "id": 1495237903205531770,
+      "name": "rojo",
+      "color": 14356242,
+      "permissions": 0
+    },
+    {
+      "id": 1495237692454207609,
+      "name": "amarillo",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1495246306250194976,
+      "name": "carl-bot",
+      "color": 0,
+      "permissions": 9075068095729
+    },
+    {
+      "id": 1366130571805200451,
+      "name": "Musico",
+      "color": 5533306,
+      "permissions": 139590495505
+    },
+    {
+      "id": 1365035360161370116,
+      "name": "DISBOARD.org",
+      "color": 5533306,
+      "permissions": 19473
+    }
+  ]
+}

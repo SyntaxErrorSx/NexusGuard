@@ -1,0 +1,487 @@
+{
+  "timestamp": "2026-11-28T02:12:34.317990+00:00",
+  "canales": [
+    {
+      "id": 1575712960792371313,
+      "name": "\u2753\u30fbhelp-en",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1575712919377944788,
+      "name": "\ud83c\udf10\u30fbidiomas",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1575712969310863370,
+      "name": "\ud83d\uded2\u30fbsolicitar-premium",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1575712910439747625,
+      "name": "\ud83d\udcdc\u30fbreglas",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1575713004761129042,
+      "name": "\ud83c\udfab\u30fbgestion-soporte",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1575712952424857612,
+      "name": "\ud83e\udd16\u30fbbot-commands",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1575712956690206800,
+      "name": "\u2726 NEXUS | SUPPORT",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1575713016480006294,
+      "name": "\ud83d\udd12 NEXUS | AUDIT CENTER",
+      "type": "category",
+      "position": 11
+    },
+    {
+      "id": 1575713013950976030,
+      "name": "\ud83d\udce1\u30fbbot-joins",
+      "type": "text",
+      "position": 40
+    },
+    {
+      "id": 1575712981688254594,
+      "name": "\ud83d\udcdd\u30fbbeta-feedback",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1575713025040711722,
+      "name": "\ud83d\udccb\u30fblogs-generales",
+      "type": "text",
+      "position": 42
+    },
+    {
+      "id": 1575712955385774143,
+      "name": "\ud83c\udfb5\u30fbMusic",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1575712968304234707,
+      "name": "\u2728\u30fbbeneficios",
+      "type": "text",
+      "position": 24
+    },
+    {
+      "id": 1575712941758619739,
+      "name": "\ud83d\udcda\u30fbdocumentacion",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1575712984037068971,
+      "name": "\u2728\u30fbnexusforms",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1575712994732802108,
+      "name": "\u2139\ufe0f\u30fbnexus-info",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1575712943062917140,
+      "name": "\ud83d\udea7\u30fbmantenimiento",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1575712905284821013,
+      "name": "\u2726 NEXUS | START HERE",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1575712913509847052,
+      "name": "\ud83d\udce2\u30fbanuncios",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1575713006774517780,
+      "name": "\u2696\ufe0f\u30fbapelaciones",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1575713010960306176,
+      "name": "\ud83d\udcbb\u30fbdesarrollo",
+      "type": "text",
+      "position": 38
+    },
+    {
+      "id": 1575712947760533587,
+      "name": "\ud83d\udc64\u30fbpresentaciones",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1575712957592113162,
+      "name": "\ud83c\udfab\u30fbabrir-ticket",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1575712978995773472,
+      "name": "\u2726 NEXUS | BETA LAB",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1575712971425059059,
+      "name": "\u265b NEXUS | VIP LOUNGE",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1575712939015409685,
+      "name": "\ud83d\udcdd\u30fbactualizaciones",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1575713035119759432,
+      "name": "\ud83d\udee1\ufe0f\u30fblogs-staff",
+      "type": "text",
+      "position": 46
+    },
+    {
+      "id": 1575712954727530597,
+      "name": "\ud83d\udd0a\u30fbLounge",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1575754837348323428,
+      "name": "\ud83c\udfab TICKETS",
+      "type": "category",
+      "position": 12
+    },
+    {
+      "id": 1575712906702495754,
+      "name": "\ud83d\udc4b\u30fbbienvenida",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1575712963938091220,
+      "name": "\ud83d\udcd6\u30fbfaq",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1575712948775555102,
+      "name": "\ud83d\udcf8\u30fbmultimedia",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1575713015385296947,
+      "name": "\ud83d\udee0\ufe0f\u30fbincidentes",
+      "type": "text",
+      "position": 41
+    },
+    {
+      "id": 1575713007764377781,
+      "name": "\ud83d\udccb\u30fbreportes-internos",
+      "type": "text",
+      "position": 37
+    },
+    {
+      "id": 1575712991524028589,
+      "name": "\ud83c\udfa7\u30fbnexusmusic",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1575712949614411880,
+      "name": "\ud83d\udca1\u30fbsugerencias",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1575712944040321126,
+      "name": "\u2726 NEXUS | COMMUNITY",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1575712997794648126,
+      "name": "\u25b6\ufe0f\u30fbyoutube",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1575712959697653783,
+      "name": "\u2753\u30fbayuda-es",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1575712962646249563,
+      "name": "\ud83d\udc1e\u30fbreportar-bugs",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1575713012017406014,
+      "name": "\ud83d\udc51\u30fbsuscripciones",
+      "type": "text",
+      "position": 39
+    },
+    {
+      "id": 1575712964898717706,
+      "name": "\u265b NEXUS | PREMIUM CLUB",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1575712983005266001,
+      "name": "\u2726 NEXUS | ECOSYSTEM",
+      "type": "category",
+      "position": 8
+    },
+    {
+      "id": 1575713030728187974,
+      "name": "\ud83d\udd0a\u30fblogs-voz",
+      "type": "text",
+      "position": 45
+    },
+    {
+      "id": 1575712918031568998,
+      "name": "\ud83d\udee1\ufe0f\u30fbinvitar-bot",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1575719578498236426,
+      "name": "\u2623\ufe0f\u30fbcanal-trampa",
+      "type": "text",
+      "position": 47
+    },
+    {
+      "id": 1575712980438487102,
+      "name": "\ud83e\uddea\u30fbbeta-testing",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1575712937480298576,
+      "name": "\ud83d\udce1\u30fbestado-del-bot",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1575713008791851101,
+      "name": "\ud83d\udd0a\u30fbStaff Room",
+      "type": "voice",
+      "position": 4
+    },
+    {
+      "id": 1575712965963939992,
+      "name": "\ud83d\udc8e\u30fbplanes",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1575713000864882764,
+      "name": "\ud83d\udd12 NEXUS | STAFF",
+      "type": "category",
+      "position": 9
+    },
+    {
+      "id": 1575713028652011721,
+      "name": "\ud83d\uddd1\ufe0f\u30fblogs-borrados",
+      "type": "text",
+      "position": 44
+    },
+    {
+      "id": 1575712920602419331,
+      "name": "\u2726 NEXUS | CONTROL CENTER",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1575713009849081916,
+      "name": "\ud83d\udd12 NEXUS | OPERATIONS",
+      "type": "category",
+      "position": 10
+    },
+    {
+      "id": 1575712940089151591,
+      "name": "\u2318\u30fbcomandos",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1575712945780826122,
+      "name": "\ud83d\udcac\u30fbgeneral-es",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1575712946393456672,
+      "name": "\ud83d\udcac\u30fbgeneral-en",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1575712975392735294,
+      "name": "\ud83d\udd0a\u30fbVIP Lounge",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1575712914902351892,
+      "name": "\ud83d\udd17\u30fbenlaces",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1575713026059927697,
+      "name": "\u270f\ufe0f\u30fblogs-edicion",
+      "type": "text",
+      "position": 43
+    },
+    {
+      "id": 1575713002836070461,
+      "name": "\ud83d\udcac\u30fbstaff-chat",
+      "type": "text",
+      "position": 34
+    },
+    {
+      "id": 1575712973257703465,
+      "name": "\ud83d\udc51\u30fbvip-chat",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1575712973941379083,
+      "name": "\u26a1\u30fbsoporte-prioritario",
+      "type": "text",
+      "position": 27
+    }
+  ],
+  "roles": [
+    {
+      "id": 1575718244977877142,
+      "name": "owner",
+      "color": 16777215,
+      "permissions": 8
+    },
+    {
+      "id": 1575717154223956081,
+      "name": "NexusGuard \u00a9",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1575712904219459625,
+      "name": "Nexus Team",
+      "color": 13938487,
+      "permissions": 0
+    },
+    {
+      "id": 1575712903300907080,
+      "name": "Developer",
+      "color": 13213951,
+      "permissions": 0
+    },
+    {
+      "id": 1575712902051274755,
+      "name": "Moderator",
+      "color": 15047266,
+      "permissions": 0
+    },
+    {
+      "id": 1575712901484904528,
+      "name": "Support",
+      "color": 6600168,
+      "permissions": 0
+    },
+    {
+      "id": 1575712900474085526,
+      "name": "Nexus Eternity",
+      "color": 16767381,
+      "permissions": 0
+    },
+    {
+      "id": 1575712899303997482,
+      "name": "Nexus Ascendant",
+      "color": 11968767,
+      "permissions": 0
+    },
+    {
+      "id": 1575712898645491712,
+      "name": "Nexus Sovereign",
+      "color": 15188845,
+      "permissions": 0
+    },
+    {
+      "id": 1575712897642921986,
+      "name": "Nexus Aegis",
+      "color": 12044765,
+      "permissions": 0
+    },
+    {
+      "id": 1575712897051525220,
+      "name": "Nexus VIP",
+      "color": 13938487,
+      "permissions": 0
+    },
+    {
+      "id": 1575712896007143546,
+      "name": "Beta Tester",
+      "color": 7849651,
+      "permissions": 0
+    },
+    {
+      "id": 1575712894891462746,
+      "name": "Member",
+      "color": 10197915,
+      "permissions": 0
+    },
+    {
+      "id": 1575712894060986460,
+      "name": "Espa\u00f1ol",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1575712893062750270,
+      "name": "English",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1575712115837370411,
+      "name": "plantilla",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1575718152598458399,
+      "name": "Bot",
+      "color": 15277667,
+      "permissions": 8
+    }
+  ]
+}

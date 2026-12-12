@@ -1,0 +1,637 @@
+{
+  "timestamp": "2026-11-28T02:12:34.316924+00:00",
+  "canales": [
+    {
+      "id": 1527419668271464518,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 VOICE STAFF",
+      "type": "category",
+      "position": 11
+    },
+    {
+      "id": 1557443947985371279,
+      "name": "\u2570\u30fb\ud83d\udc7f\u30fbnekotina",
+      "type": "text",
+      "position": 19
+    },
+    {
+      "id": 1522642225069293778,
+      "name": "Miembros: 141",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1539826984673087508,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 ZONA INDISER",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1527415499644993587,
+      "name": "\u2570\u30fb\u2696\ufe0f\u30fbappeals",
+      "type": "text",
+      "position": 39
+    },
+    {
+      "id": 1518751887669592114,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 INICIO",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1538349957025628190,
+      "name": "\u251c\u30fb\u26a0\ufe0f\u30fbcanal-trampa",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1518751706949619785,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 VOICE",
+      "type": "category",
+      "position": 10
+    },
+    {
+      "id": 1575702770428682360,
+      "name": "\u251c\u30fb\ud83d\udea8\u30fblogs",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1522643528214384660,
+      "name": "\u251c\u30fb\ud83c\udfab\u30fbcreate-ticket",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1575681685541101588,
+      "name": "\u251c\u30fb\ud83d\udc7d\u30fbbot-unido-en",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1557443591893155920,
+      "name": "\u251c\u30fb\ud83d\uddbc\ufe0f\u30fbmemes",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1522643157966389462,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 PRINCIPAL",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1527415470074892379,
+      "name": "\u251c\u30fb\ud83d\udcad\u30fbquestions",
+      "type": "text",
+      "position": 38
+    },
+    {
+      "id": 1571007402562555914,
+      "name": "michaelbennett0112",
+      "type": "text",
+      "position": 41
+    },
+    {
+      "id": 1522649219842703420,
+      "name": "\u251c\u30fb\ud83d\udd34\u30fbPrivado",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1522660698772078864,
+      "name": "\u251c\u30fb\u274c\u30fbverification-failed",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1527419742883807432,
+      "name": "\ud83d\udca4\u30fbAFK",
+      "type": "voice",
+      "position": 13
+    },
+    {
+      "id": 1531393218413859018,
+      "name": "\u2764\ufe0f\u30fbGames",
+      "type": "voice",
+      "position": 6
+    },
+    {
+      "id": 1539027725686280202,
+      "name": "\u2764\ufe0f\u30fbmusica",
+      "type": "text",
+      "position": 42
+    },
+    {
+      "id": 1575940963174453388,
+      "name": "\u2570\u30fb\ud83d\udc8e\u30fbUsers",
+      "type": "voice",
+      "position": 4
+    },
+    {
+      "id": 1518752074538422422,
+      "name": "\u251c\u30fb\ud83c\udf39\u30fbbienvenidos",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1527416067021078688,
+      "name": "\u2570\u30fb\u2764\ufe0f\u30fbstatus",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1518752167551566035,
+      "name": "\u251c\u30fb\ud83d\udca1\u30fbia",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1539827798506475560,
+      "name": "\u2570\u30fb\u2764\ufe0f\u30fbno-mas-insider",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1522649063609204907,
+      "name": "\u251c\u30fb\ud83d\udea8\u30fbvaucher",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1539001993778044938,
+      "name": "\u251c\u30fb\ud83d\udc40\u30fbautoroles",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1518751706949619787,
+      "name": "\u2764\ufe0f\u30fbGeneral",
+      "type": "voice",
+      "position": 5
+    },
+    {
+      "id": 1522642251279241336,
+      "name": "\ud83d\udca4\u30fbAFK",
+      "type": "voice",
+      "position": 9
+    },
+    {
+      "id": 1540067080098021376,
+      "name": "\u251c\u30fb\ud83e\ude99\u30fbtienda",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1551016890477051964,
+      "name": "\u256d\u30fb\ud83d\udc7d\u30fbcomprobantes",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1518751942224904275,
+      "name": "\u251c\u30fb\ud83d\uddbc\ufe0f\u30fbmedia",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1559371777203765270,
+      "name": "partner-revisiones",
+      "type": "text",
+      "position": 47
+    },
+    {
+      "id": 1531393278765961276,
+      "name": "\u2764\ufe0f\u30fbGames 2",
+      "type": "voice",
+      "position": 7
+    },
+    {
+      "id": 1551016770373165217,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 SH0P NEXUS F0RGE",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1522659173786058752,
+      "name": "\u256d\u30fb\u2764\ufe0f\u30fbyimmenu-gta5",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1527415103073292390,
+      "name": "\u251c\u30fb\ud83d\udcc2\u30fbcommands",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1551028594271064104,
+      "name": "\u251c\u30fb\u26a0\ufe0f\u30fbreporte",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1527415424063639744,
+      "name": "\u251c\u30fb\u2b50\u30fbfeature-request",
+      "type": "text",
+      "position": 37
+    },
+    {
+      "id": 1522648873636724861,
+      "name": "\u256d\u30fb\ud83d\udc96\u30fbstaff-chat",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1559371775953997864,
+      "name": "partners",
+      "type": "text",
+      "position": 46
+    },
+    {
+      "id": 1518751706949619786,
+      "name": "\u256d\u30fb\ud83c\udf3a\u30fbgeneral",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1559371778583699486,
+      "name": "partner-logs",
+      "type": "text",
+      "position": 48
+    },
+    {
+      "id": 1522640778252517620,
+      "name": "\u256d\u30fb\ud83d\udcdc\u30fbrules",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1522646658339442809,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 TICKETS",
+      "type": "category",
+      "position": 9
+    },
+    {
+      "id": 1522640906463740115,
+      "name": "\u251c\u30fb\ud83d\udcdd\u30fbupdates",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1522648799787487362,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 STAFF",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1539828428977471498,
+      "name": "\u251c\u30fb\ud83d\udddd\ufe0f\u30fbpedir-mas-keys",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1531393395631853779,
+      "name": "\u2570\u30fb\u2764\ufe0f\u30fbroblox-hack",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1559373140042194944,
+      "name": "plantilla\ud83c\udf83",
+      "type": "text",
+      "position": 43
+    },
+    {
+      "id": 1559371773332688967,
+      "name": "Partner Tickets",
+      "type": "category",
+      "position": 13
+    },
+    {
+      "id": 1522649112921506053,
+      "name": "\u251c\u30fb\ud83d\udd28\u30fbmoderation",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1539827192702308463,
+      "name": "\u256d\u30fb\u2764\ufe0f\u30fbreporte",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1559371774796243007,
+      "name": "pedir-partner",
+      "type": "text",
+      "position": 45
+    },
+    {
+      "id": 1559437469404106792,
+      "name": "\ud83e\udd73alianzas",
+      "type": "text",
+      "position": 44
+    },
+    {
+      "id": 1539028840712503477,
+      "name": "\ud83c\udfa7\u30fbMusic",
+      "type": "voice",
+      "position": 12
+    },
+    {
+      "id": 1527415390978965644,
+      "name": "\u251c\u30fb\ud83d\udc1e\u30fbbug-report-chat",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1527418840777228488,
+      "name": "\ud83c\udfa7\u30fbMusic",
+      "type": "voice",
+      "position": 8
+    },
+    {
+      "id": 1539827362705969253,
+      "name": "\u251c\u30fb\ud83d\udca1\u30fbideas",
+      "type": "text",
+      "position": 24
+    },
+    {
+      "id": 1559371772871057468,
+      "name": "PartnerFlow",
+      "type": "category",
+      "position": 12
+    },
+    {
+      "id": 1527419504433434624,
+      "name": "\ud83d\udd34\u30fbStaff",
+      "type": "voice",
+      "position": 11
+    },
+    {
+      "id": 1551028844775874660,
+      "name": "\u2570\u30fb\ud83d\ude42\u200d\u2195\ufe0f\u30fbdudas",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1527419057815552191,
+      "name": "\u2570\u30fb\ud83d\udc8e\u30fbDevelopment",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1522641502369611887,
+      "name": "\u2570\u30fb\u2753\u30fbnuestros-servers",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1527413585737945098,
+      "name": "\u256d\u30fb\u2764\ufe0f\u30fbprecios-nexus",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1540059977929199676,
+      "name": "\u251c\u30fb\ud83e\udde8\u30fbniveles",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1518751706949619784,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 COMMUNITY",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1518751747978428416,
+      "name": "\u256d\u30fb\ud83c\udf38\u30fbsupport",
+      "type": "text",
+      "position": 34
+    },
+    {
+      "id": 1522650894934610061,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 NEXUS PROJECT",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1518752000496369765,
+      "name": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 SUPPORT",
+      "type": "category",
+      "position": 8
+    },
+    {
+      "id": 1518751809043169441,
+      "name": "\u251c\u30fb\ud83d\udce2\u30fbannouncements",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1527418079267651826,
+      "name": "\ud83d\udc8e\u30fbDevelopment",
+      "type": "voice",
+      "position": 10
+    },
+    {
+      "id": 1575963446581657781,
+      "name": "Miembros: 142",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1522659076021030913,
+      "name": "Descarga Hacks",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1518752036630434004,
+      "name": "\u256d\u30fb\ud83c\udf39\u30fbverification",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1539827616033275915,
+      "name": "\u251c\u30fb\ud83c\udfa5\u30fbfotos",
+      "type": "text",
+      "position": 25
+    }
+  ],
+  "roles": [
+    {
+      "id": 1575960960777326773,
+      "name": "Muted",
+      "color": 6323595,
+      "permissions": 0
+    },
+    {
+      "id": 1575684940761276477,
+      "name": "Nexus VIP",
+      "color": 13938487,
+      "permissions": 0
+    },
+    {
+      "id": 1575571357016526892,
+      "name": "En NexusMusic \u00a9",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1559371148637245442,
+      "name": "PartnerFlow",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1539825930950938705,
+      "name": "nuevo rol",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1539825824503570462,
+      "name": "Gay",
+      "color": 15158332,
+      "permissions": 0
+    },
+    {
+      "id": 1539825789715873944,
+      "name": "Mujer",
+      "color": 15277667,
+      "permissions": 0
+    },
+    {
+      "id": 1539825741498163260,
+      "name": "Hombre",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1539021452794400768,
+      "name": "DS.ME",
+      "color": 0,
+      "permissions": 268435457
+    },
+    {
+      "id": 1539019966916067380,
+      "name": "Top.gg",
+      "color": 0,
+      "permissions": 1
+    },
+    {
+      "id": 1536119558685855824,
+      "name": "Patreon",
+      "color": 0,
+      "permissions": 268435459
+    },
+    {
+      "id": 1533555195781451830,
+      "name": "Discadia",
+      "color": 0,
+      "permissions": 8796898330657
+    },
+    {
+      "id": 1522652130379431989,
+      "name": "MEE6",
+      "color": 0,
+      "permissions": 6764560404442367
+    },
+    {
+      "id": 1522645719708860478,
+      "name": "Ticket King",
+      "color": 0,
+      "permissions": 534992383065
+    },
+    {
+      "id": 1522643354507149322,
+      "name": "no verificados",
+      "color": 9372678,
+      "permissions": 0
+    },
+    {
+      "id": 1522639587019587758,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1522638053355819111,
+      "name": "Koya",
+      "color": 0,
+      "permissions": 3124257994829047
+    },
+    {
+      "id": 1551016160500392057,
+      "name": "Comprador",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1522080195190722641,
+      "name": "Members",
+      "color": 2123412,
+      "permissions": 0
+    },
+    {
+      "id": 1522080512930349228,
+      "name": "standar",
+      "color": 15158332,
+      "permissions": 0
+    },
+    {
+      "id": 1522080359230210079,
+      "name": "insiders",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1575678052996743219,
+      "name": "Nexus VIP \ud83d\udc51",
+      "color": 16770565,
+      "permissions": 0
+    },
+    {
+      "id": 1533562371476557914,
+      "name": "Nexus+",
+      "color": 16763904,
+      "permissions": 0
+    },
+    {
+      "id": 1522646057350070342,
+      "name": "soporte",
+      "color": 16711684,
+      "permissions": 0
+    },
+    {
+      "id": 1527126855172358204,
+      "name": "Developer",
+      "color": 14540253,
+      "permissions": 0
+    },
+    {
+      "id": 1522639400176189620,
+      "name": "bots",
+      "color": 1146986,
+      "permissions": 8
+    },
+    {
+      "id": 1522080243710689292,
+      "name": "Admins",
+      "color": 15844367,
+      "permissions": 8
+    },
+    {
+      "id": 1557139825969070100,
+      "name": "NexusGuard \u00a9",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1522080569079365722,
+      "name": "owner",
+      "color": 16777215,
+      "permissions": 8864262743130111
+    }
+  ]
+}

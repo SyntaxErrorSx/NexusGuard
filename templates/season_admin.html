@@ -1,0 +1,24 @@
+<section class="card ng-season-admin" id="ng-season-admin">
+  <div class="kicker">NEXUS / SEASON STUDIO</div>
+  <h2>Temporadas y decoración</h2>
+  <p>Solo el propietario del bot puede editar estos ajustes. Los efectos se muestran en las páginas públicas y también en el dashboard.</p>
+  {% if request.args.get('season_saved') == '1' %}<p class="ng-season-saved" role="status">Configuración estacional guardada.</p>{% endif %}
+  <div class="ng-season-samples">
+    <div><img src="/static/season/christmas.svg" alt="Icono de Navidad"><strong>Navidad</strong><small>30 nov. – 31 dic.</small></div>
+    <div><img src="/static/season/halloween.svg" alt="Icono de Halloween"><strong>Halloween</strong><small>1 oct. – 1 nov.</small></div>
+  </div>
+  <p>El icono de pestaña cambia automáticamente según la fecha de Colombia; fuera de temporada vuelve al original.</p>
+  <form class="ngc-form" method="post" action="/dashboard/commerce/season">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Efecto ambiental<select name="effect">
+      {% for key, text in [('off','Desactivado'),('auto','Automático por temporada'),('snow','Copos de nieve'),('pumpkins','Calabazas de Halloween')] %}<option value="{{ key }}" {% if seasonal_settings.effect == key %}selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select></label>
+    <label>Icono de la barra de descuentos<select name="promo_icon">
+      {% for key, text in [('auto','Automático por temporada'),('classic','Clásico · estrella'),('christmas','Navidad'),('halloween','Halloween'),('custom','Imagen personalizada por URL')] %}<option value="{{ key }}" {% if seasonal_settings.promo_icon == key %}selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select></label>
+    <label>URL HTTPS de imagen personalizada<input name="image_url" type="url" maxlength="2048" value="{{ seasonal_settings.image_url }}" placeholder="https://ejemplo.com/icono.png"></label>
+    <small>Solo se utiliza si eliges Imagen personalizada. Usa un enlace público directo de confianza; el navegador de los visitantes cargará la imagen desde ese dominio.</small>
+    <p>La decoración no activa promociones ni cambia sus precios. Los efectos respetan la preferencia de movimiento reducido.</p>
+    <button class="btn primary" type="submit">Guardar decoración</button>
+  </form>
+</section>

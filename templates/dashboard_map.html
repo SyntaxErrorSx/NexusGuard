@@ -1,0 +1,18 @@
+<section id="principal" class="ngmap" data-map="{{ guild.module_map|default({})|tojson|forceescape }}">
+  <div class="ngmap-hero">
+    <div class="ngmap-intro">
+      <div class="kicker">NEXUSGUARD / CONTROL CENTER</div>
+      <div class="ngmap-title">{% if guild.icon %}<img src="{{ guild.icon }}" alt="">{% endif %}<h1>{{ guild.name }}</h1></div>
+      <p class="ngmap-lead" id="ngmap-summary">Consulta los sistemas activos y configura tu comunidad desde un solo lugar.</p>
+      <div class="ngmap-meter" id="ngmap-meter" aria-hidden="true"></div>
+      <div class="ngmap-actions"><button class="btn primary" type="button" id="ngmap-pending">Revisar sistemas apagados</button><a class="btn" href="#ng-panel-guide">Guía del panel</a><button type="button" class="btn" id="ngmap-refresh">↻ Actualizar</button></div>
+      <p class="ngmap-meta"><span id="ngmap-status" role="status">Estado de la configuración guardada.</span>{% if guild.moderation %} <a href="#permission-audit">Revisar permisos del servidor ↗</a>{% endif %}</p>
+    </div>
+    <div class="ngmap-score" aria-label="Indicador de configuración de seguridad"><div class="ngmap-score-inner"><span class="kicker">COBERTURA</span><div><strong id="ngmap-score">—</strong><span>/100</span></div><small>Protecciones activadas</small></div></div>
+  </div>
+  <div class="ngmap-facts"><div><small>MIEMBROS</small><strong>{{ guild.members if guild.members is not none else '—' }}</strong></div><div><small>CANALES DISPONIBLES</small><strong>{{ guild.channels|length }}</strong></div><div><small>PLAN PERSONAL</small><strong>{{ guild.get('premium',{}).get('name','No VIP') }}</strong><a href="#premium-inline">Ver Premium ↗</a></div></div>
+  <div class="ngmap-heading"><div><span class="kicker">01 / SYSTEM MAP</span><h2>Mapa de sistemas</h2></div><p>Selecciona una tarjeta para abrir sus ajustes.</p></div>
+  <div id="ngmap-groups" class="ngmap-groups"></div>
+  <noscript><p>Activa JavaScript para consultar el mapa interactivo. Los ajustes siguen disponibles en el menú.</p></noscript>
+  <p class="ngmap-disclaimer">El indicador se calcula a partir de los interruptores de seguridad y AutoMod guardados. No certifica que el servidor sea seguro, ni confirma que Discord haya concedido todos los permisos o que el servicio esté funcionando.</p>
+</section>

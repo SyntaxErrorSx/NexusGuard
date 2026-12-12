@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-11-26T19:37:38.272437+00:00",
+  "canales": [
+    {
+      "id": 1508861869559910410,
+      "name": "texto",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1508861869559910412,
+      "name": "bienvenias",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1508862626816590027,
+      "name": "global\ud83c\udf10",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1508862722018770994,
+      "name": "chat-\ud83c\uddf2\ud83c\uddfd",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1508862859897999481,
+      "name": "chat-\ud83c\uddfa\ud83c\uddf2",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1508863166870851664,
+      "name": "chat-\ud83c\uddfb\ud83c\uddea",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1508863974978883654,
+      "name": "GR",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1508864017559715923,
+      "name": "lvl1",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1508864055350268028,
+      "name": "lvl2",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1508864093488943156,
+      "name": "lvl3",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1508864875877765211,
+      "name": "redes",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1508865427923533834,
+      "name": "frgr",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1508865492662882344,
+      "name": "telegram",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1508865857571262635,
+      "name": "importante",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1508866000819585074,
+      "name": "reglas",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1508867150620655839,
+      "name": "anuncios",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1508867793733292062,
+      "name": "aprovacion",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1508868468869697616,
+      "name": "verificasion",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1508868720733458644,
+      "name": "formato",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1509985078187659325,
+      "name": "administracion",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1509985226355380430,
+      "name": "logs",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1509985548939301084,
+      "name": "miembros",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1509988949807071272,
+      "name": "canales",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1509990665478471843,
+      "name": "roles",
+      "type": "text",
+      "position": 17
+    }
+  ],
+  "roles": [
+    {
+      "id": 1513967618518683711,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1509317566173155469,
+      "name": "Server Booster",
+      "color": 16023551,
+      "permissions": 2248473465835073
+    },
+    {
+      "id": 1508875435231154256,
+      "name": "Luz roja",
+      "color": 16711680,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508872904262291469,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1508872743146491947,
+      "name": "carl-bot",
+      "color": 0,
+      "permissions": 573242775563510
+    },
+    {
+      "id": 1508869478128156872,
+      "name": "fg \u00a6 miembro",
+      "color": 11027200,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508870494307352696,
+      "name": "Venezuela",
+      "color": 15844367,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508870358705635419,
+      "name": "United States",
+      "color": 10495,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508870222608863406,
+      "name": "M\u00e9xico",
+      "color": 33816,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508871522943766558,
+      "name": "fg \u00a6 admin",
+      "color": 986895,
+      "permissions": 1721826618638335
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="/static/home-trailers.css?v=1">
+<section class="wrap section ng-trailers" id="nexus-trailers" aria-labelledby="ng-trailers-title">
+  <div class="section-head">
+    <div class="kicker">NEXUSGUARD / MOTION STUDIO</div>
+    <h2 id="ng-trailers-title">{{ T('Descubre NexusGuard ','Discover NexusGuard ') }}<span>{{ T('en acción.','in action.') }}</span></h2>
+    <p>{{ T('Tres maneras de conocer nuestras herramientas, la protección de tu comunidad y todo lo que puedes personalizar.','Three ways to explore our tools, community protection and everything you can customize.') }}</p>
+  </div>
+  <div class="ng-trailers-grid">
+    {% for slug, number, title_es, title_en, desc_es, desc_en, duration, quality in [
+      ('presentacion','01','Lo que tu servidor necesita','What your server needs','Conoce el ecosistema de NexusGuard, su web y su centro de control.','Discover the NexusGuard ecosystem, website and control center.','1:00','1080p'),
+      ('seguridad','02','Protege lo que construyes','Protect what you build','Una demostración cinematográfica de detección, contención y recuperación ante un raid simulado.','A cinematic demonstration of detection, containment and recovery from a simulated raid.','0:44','720p'),
+      ('vertical','03','Una experiencia completa','The complete experience','Explora Inicio, Dashboard, Tienda y las mejoras opcionales de Premium.','Explore Home, Dashboard, Store and optional Premium upgrades.','1:19','720p')
+    ] %}
+    <article class="ng-trailer-card ng-trailer-{{ slug }}">
+      <header class="ng-trailer-header">
+        <span class="ng-trailer-index">{{ number }} / {{ T('TRÁILER OFICIAL','OFFICIAL TRAILER') }}</span>
+        <span class="ng-trailer-meta">{{ quality }} <span aria-hidden="true">·</span> {{ duration }}</span>
+      </header>
+      <div class="ng-trailer-frame{% if slug == 'vertical' %} ng-trailer-portrait{% endif %}">
+        <video controls playsinline preload="none" poster="/static/trailers/{{ slug }}.jpg" aria-label="{{ T(title_es,title_en) }}">
+          <source src="/static/trailers/{{ slug }}.mp4" type="video/mp4">
+          {{ T('Tu navegador no admite este reproductor.','Your browser does not support this player.') }}
+        </video>
+      </div>
+      <div class="ng-trailer-copy">
+        <h3>{{ T(title_es,title_en) }}</h3>
+        <p>{{ T(desc_es,desc_en) }}</p>
+        <a class="ng-trailer-open" href="/static/trailers/{{ slug }}.mp4" target="_blank" rel="noopener noreferrer">{{ T('Abrir vídeo','Open video') }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<script src="/static/home-trailers.js?v=1" defer></script>

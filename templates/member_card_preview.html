@@ -1,0 +1,13 @@
+<aside class="ng-card-preview" data-member-card-preview="{{ card_kind }}" aria-label="Vista previa de tarjeta">
+  <div class="ng-card-preview-head"><span class="kicker">MEMBER CARD STUDIO / LIVE</span><h3>Vista previa {{ 'del mensaje directo' if card_kind=='dmwelcome' else 'de bienvenida' if card_kind!='goodbye' else 'de despedida' }}</h3></div>
+  <label class="ng-card-preview-label" for="{{ card_kind }}-preview-state">Simular miembro</label>
+  <select id="{{ card_kind }}-preview-state" data-preview-state>
+    <option value="first">{{ 'Primera entrada · NUEVO' if card_kind!='goodbye' else 'Primera salida · BYE' }}</option>
+    <option value="repeat">{{ 'Regresa · DE REGRESO' if card_kind!='goodbye' else 'Segunda salida o más · ¿DE NUEVO?' }}</option>
+  </select>
+  {% if card_kind=='dmwelcome' %}<div class="ng-dm-preview" data-dm-preview data-server="{{ guild.name }}" data-count="{{ guild.members }}"><div class="ng-dm-preview-author"><img src="/static/favicon.png" alt=""><strong>NexusGuard</strong><span>APP</span></div><div data-dm-status></div><div class="ng-dm-preview-message" data-dm-message><strong data-dm-title></strong><p data-dm-body></p></div><small>Ejemplo con el nombre del miembro simulado; los mensajes reales utilizan los datos de quien entra.</small></div>{% endif %}
+  <div class="ng-card-preview-frame"><img data-preview-image alt="Tarjeta PNG generada por NexusGuard" hidden><img data-preview-sample alt="Ejemplo provisional de la plantilla" hidden><p data-preview-placeholder>Selecciona una plantilla PNG para ver los cambios.</p></div>
+  <p class="ng-card-preview-status" data-preview-status role="status" aria-live="polite">La vista previa utiliza tu avatar y el nombre de este servidor.</p>
+  <button class="btn small" type="button" data-preview-retry>Actualizar vista previa</button>
+  <small>No se publica en Discord ni se guarda nada hasta pulsar Guardar cambios.</small>
+</aside>

@@ -1,0 +1,1 @@
+{"name":"nexusguard-verification-activity","private":true,"type":"module","scripts":{"build":"esbuild main.js --bundle --minify --format=esm --outfile=../static/verification-activity.bundle.js"},"dependencies":{"@discord/embedded-app-sdk":"2.5.0"},"devDependencies":{"esbuild":"^0.25.0"}}

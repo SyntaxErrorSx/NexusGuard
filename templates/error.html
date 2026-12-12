@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<main class="wrap panel">
+{% if code == 503 %}
+<div class="kicker">NEXUSGUARD / DISPONIBILIDAD TEMPORAL</div>
+<h1>Servicio temporalmente limitado</h1>
+<p>{{ message }}</p>
+{% if g.discord_retry_after %}<p>Discord pide una pausa de al menos {{ g.discord_retry_after }} segundos antes de reintentar.</p>{% endif %}
+<p>No necesitas borrar cookies ni cambiar tus claves. Las páginas públicas siguen disponibles.</p>
+<a class="btn primary" href="/">Volver al inicio</a> <a class="btn" href="/dashboard">Dashboard</a>
+{% else %}<div class="kicker">NEXUSGUARD / {{ code }}</div><h1>No se pudo continuar.</h1><p>{{ message }}</p><a class="btn primary" href="/dashboard">Volver al dashboard</a>{% endif %}
+</main>{% endblock %}

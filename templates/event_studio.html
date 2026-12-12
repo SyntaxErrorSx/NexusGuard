@@ -1,0 +1,23 @@
+<section class="settings-section" id="event-studio">
+  <div class="studio-heading"><div><span class="kicker">NEXUSGUARD / EVENT STUDIO</span><h2>Editor de avisos y logs</h2><p>Personaliza los embeds automáticos del bot. Los datos reales, los permisos, los canales y las sanciones se conservan.</p></div><span class="studio-seal">✦ EVENT STUDIO</span></div>
+  <link rel="stylesheet" href="/static/event-studio.css?v=1">
+  <div class="card event-policy" id="event-policy" hidden><label class="event-switch-label"><input type="checkbox" id="event-enable" role="switch"><span><strong>Habilitar editor para servidores Premium</strong><small>Nexus Bastion III, Nexus Ascendant o Nexus Eternity activos y vinculados. Solo propietarios y administradores. Desactivarlo suspende los estilos locales sin borrarlos.</small></span></label></div>
+  <div class="studio-layout">
+    <form class="card studio-form" id="event-form">
+      <fieldset id="event-fields" disabled>
+        <label for="event-path">Aviso o registro automático</label><select id="event-path"></select>
+        <div id="event-source-wrap" hidden><label for="event-source">Servidor de origen de emojis</label><select id="event-source"></select><small>Estilo global de Nexus Studios. También puedes elegir emojis de la aplicación.</small></div>
+        <label for="event-title">Encabezado adicional (opcional)</label><input id="event-title" maxlength="72" placeholder="Conserva el título original">
+        <label for="event-note">Nota adicional (opcional)</label><textarea id="event-note" rows="2" maxlength="300" placeholder="Conserva la descripción original"></textarea>
+        <div class="studio-colors"><label for="event-color">Color de acento</label><input id="event-color" type="color" value="#d4af60"><button id="event-color-default" type="button" class="btn small">Original</button></div>
+        <label for="event-emoji">Seleccionar emoji</label><select id="event-emoji"></select><div class="studio-expressions event-emoji-grid" id="event-emoji-grid" aria-label="Emojis normales y animados"></div>
+        <div class="event-placement"><div><label for="event-slot">Posición del emoji</label><select id="event-slot"></select></div><div id="event-field-wrap" hidden><label for="event-field">Campo</label><select id="event-field"><option value="-1">Todos los campos existentes</option></select></div></div>
+        <button class="btn small" type="button" id="event-add">+ Colocar emoji</button><div id="event-placements" class="event-placements" aria-live="polite"></div>
+        <details class="event-upload"><summary>Subir emoji normal o animado</summary><label for="event-emoji-name">Nombre del emoji</label><input id="event-emoji-name" maxlength="32" placeholder="nexus_alert"><label for="event-file">PNG, JPG o GIF · hasta 256 KB</label><input id="event-file" type="file" accept="image/png,image/jpeg,image/gif"><button type="button" class="btn small" id="event-upload">Subir a Discord</button><small>El propietario de NexusGuard sube a la aplicación; los servidores Premium suben a su propio servidor. Se aplican los límites y permisos de Discord.</small></details>
+        <div class="studio-actions"><button class="btn primary" type="submit" id="event-save">Guardar estilo</button><button class="btn small" type="button" id="event-reset">Restaurar original / heredado</button></div>
+      </fieldset><p class="save-status" id="event-status" role="status">Cargando editor de eventos…</p>
+    </form>
+    <div class="card studio-preview event-preview"><div class="studio-preview-head"><img src="/static/favicon.png" alt=""><div><strong>NexusGuard ©</strong><small>VISTA PREVIA · DISCORD</small></div></div><div class="studio-message" id="event-message"><span class="kicker">NEXUSGUARD / EVENT STUDIO</span><h3 id="event-preview-title"></h3><p id="event-preview-body"></p><div id="event-preview-fields"></div><img id="event-preview-banner" class="studio-banner-preview" alt="Banner de ejemplo" hidden><small>NexusGuard · Nexus Studios</small></div><p class="studio-preview-caption">Ejemplo ilustrativo en vivo. Los datos y campos reales varían según el evento. Los GIF se reproducen sin publicar mensajes de prueba. Los emojis personalizados se colocan en título, descripción y campos, no en el pie de texto.</p></div>
+  </div>
+  <script src="/static/event-studio.js?v=1" defer></script>
+</section>

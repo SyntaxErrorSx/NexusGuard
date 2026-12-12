@@ -1,0 +1,883 @@
+{
+  "roles": [
+    {
+      "id": 1575691819109449958,
+      "name": "NexusGuard ©",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1541903115157114942,
+      "name": "Kick",
+      "color": 0,
+      "permissions": 275146828816
+    },
+    {
+      "id": 1541232099762241617,
+      "name": "EVENT0",
+      "color": 15844367,
+      "permissions": 4398049658368
+    },
+    {
+      "id": 1187779701813551115,
+      "name": "Bots",
+      "color": 6908265,
+      "permissions": 420013441810431
+    },
+    {
+      "id": 1187779556904542208,
+      "name": "══════ ≫ 🤖BOTS🤖 ≪ ══════",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1187811748921745448,
+      "name": "Ping Tiktok",
+      "color": 11827709,
+      "permissions": 0
+    },
+    {
+      "id": 1187811642864566293,
+      "name": "Ping Instagram",
+      "color": 16750565,
+      "permissions": 0
+    },
+    {
+      "id": 1187811592147042354,
+      "name": "Ping Youtube",
+      "color": 15887982,
+      "permissions": 0
+    },
+    {
+      "id": 1187811509238239303,
+      "name": "Ping Twitch",
+      "color": 12354279,
+      "permissions": 0
+    },
+    {
+      "id": 1187809418713235466,
+      "name": "♀ Mujer",
+      "color": 16754664,
+      "permissions": 0
+    },
+    {
+      "id": 1187809535746912387,
+      "name": "♂️ Hombre",
+      "color": 9555455,
+      "permissions": 0
+    },
+    {
+      "id": 1187775007091327016,
+      "name": "═════ ≫ 🍀OTROS🍀 ≪ ═════",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1187778816140128347,
+      "name": "👤 Usuario",
+      "color": 9936031,
+      "permissions": 446680075328
+    },
+    {
+      "id": 1215124199329366079,
+      "name": "Instagram [+500]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124177934352424,
+      "name": "Instagram [+1K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124153682759763,
+      "name": "Instagram [+5K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124099991474266,
+      "name": "Instagram [+10K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124073797910528,
+      "name": "Instagram [+15k]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124049068560404,
+      "name": "Instagram [+50K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215124020375068736,
+      "name": "Instagram [+100K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215123999504207882,
+      "name": "Instagram [+500K]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215123977576648706,
+      "name": "Instagram [+1M]",
+      "color": 15901414,
+      "permissions": 0
+    },
+    {
+      "id": 1215123740275515402,
+      "name": "Streamer [+100]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123715839492117,
+      "name": "Streamer [+500]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123694075117569,
+      "name": "Streamer [+1k]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123664006029372,
+      "name": "Streamer [+5k]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123645048037406,
+      "name": "Streamer [+10k]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123616165789746,
+      "name": "Streamer [+50k]",
+      "color": 10179310,
+      "permissions": 0
+    },
+    {
+      "id": 1215123261629800508,
+      "name": "Tiktoker [+500]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123239387275265,
+      "name": "Tiktoker [+1k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123212292198482,
+      "name": "Tiktoker [+5k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123184643477564,
+      "name": "Tiktoker [+15k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123166784131082,
+      "name": "Tiktoker [+50k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123149809778758,
+      "name": "Tiktoker [+100k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123130293555241,
+      "name": "Tiktoker [+500k]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215123060256936016,
+      "name": "Tiktoker [+1M]",
+      "color": 7106303,
+      "permissions": 0
+    },
+    {
+      "id": 1215122674469175326,
+      "name": "Youtuber [+50]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1215122650146410517,
+      "name": "Youtuber [+100]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1215122614922518590,
+      "name": "Youtuber [+500]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1215122562007171132,
+      "name": "Youtuber [+1k]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1215122530180796497,
+      "name": "Youtuber [+5k]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1215122454494838804,
+      "name": "Youtuber [+10k]",
+      "color": 16730441,
+      "permissions": 0
+    },
+    {
+      "id": 1195723536854167702,
+      "name": "💎 Vip Twitch",
+      "color": 12004291,
+      "permissions": 0
+    },
+    {
+      "id": 1195905072484319272,
+      "name": "💸 Sub Twitch",
+      "color": 16711770,
+      "permissions": 0
+    },
+    {
+      "id": 1187776107362132029,
+      "name": "💻 Mod Twitch",
+      "color": 15105570,
+      "permissions": 40544561909313
+    },
+    {
+      "id": 1206704497481617408,
+      "name": "🍯 Miel",
+      "color": 16777135,
+      "permissions": 0
+    },
+    {
+      "id": 1206704442028593212,
+      "name": "🌧️ Celeste Pálido",
+      "color": 12906751,
+      "permissions": 0
+    },
+    {
+      "id": 1206704377121874004,
+      "name": "🐚 Beige Pálido",
+      "color": 16769478,
+      "permissions": 0
+    },
+    {
+      "id": 1206704323443171369,
+      "name": "🍑 Durazno Suave",
+      "color": 16759166,
+      "permissions": 0
+    },
+    {
+      "id": 1206704273073774682,
+      "name": "🍧 Lila Rosado",
+      "color": 16097279,
+      "permissions": 0
+    },
+    {
+      "id": 1206704227939000320,
+      "name": "🧊 Lila Pálido",
+      "color": 12560383,
+      "permissions": 0
+    },
+    {
+      "id": 1206704171521413162,
+      "name": "💠 Azul Claro",
+      "color": 8111844,
+      "permissions": 0
+    },
+    {
+      "id": 1206704121609199636,
+      "name": "🌀 Azul Lavanda",
+      "color": 7831981,
+      "permissions": 0
+    },
+    {
+      "id": 1206704036867473429,
+      "name": "🌱 Verde Pálido",
+      "color": 12976030,
+      "permissions": 0
+    },
+    {
+      "id": 1206704003296137297,
+      "name": "🐛 Verde Menta",
+      "color": 11075533,
+      "permissions": 0
+    },
+    {
+      "id": 1206703915715010580,
+      "name": "🐙 Rosa Pálido",
+      "color": 16762837,
+      "permissions": 0
+    },
+    {
+      "id": 1206703761758752969,
+      "name": "🌸 Rosa Pastel",
+      "color": 16749728,
+      "permissions": 0
+    },
+    {
+      "id": 1187774970038857848,
+      "name": "═════ ≫ ⚡ROLES⚡ ≪ ═════",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1187775561960018010,
+      "name": "🪓 Moderador",
+      "color": 3447003,
+      "permissions": 411213288177603
+    },
+    {
+      "id": 1187775403037823116,
+      "name": "🔧 Adminstrador",
+      "color": 16711680,
+      "permissions": 420013173374935
+    },
+    {
+      "id": 1541130418047287356,
+      "name": "Security",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1541146964987482177,
+      "name": "RB3 Guard",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1187775293759430727,
+      "name": "🔨 Manager Discord",
+      "color": 16775680,
+      "permissions": 420013441810431
+    },
+    {
+      "id": 1187774338473132165,
+      "name": "═════ ≫ 👮STAFF👮 ≪ ═════",
+      "color": 0,
+      "permissions": 1024
+    },
+    {
+      "id": 1187775029426012170,
+      "name": "👑 Owner",
+      "color": 11207903,
+      "permissions": 420013441810431
+    },
+    {
+      "id": 1187774701230112810,
+      "name": "═════ ≫ 👑OWNER👑 ≪ ═════",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1187801989560676413,
+      "name": "Ticket King",
+      "color": 0,
+      "permissions": 268954704
+    },
+    {
+      "id": 1187799097395134676,
+      "name": "Suggester",
+      "color": 0,
+      "permissions": 395942816848
+    },
+    {
+      "id": 1187788986127745037,
+      "name": "NQN",
+      "color": 0,
+      "permissions": 536895488
+    },
+    {
+      "id": 1187779496275869778,
+      "name": "Zira",
+      "color": 0,
+      "permissions": 268790848
+    },
+    {
+      "id": 1195731676232437860,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 536870382718
+    },
+    {
+      "id": 1199856590048727182,
+      "name": "Streamcord",
+      "color": 0,
+      "permissions": 9395686408
+    },
+    {
+      "id": 1195734302038708327,
+      "name": "ProBot ✨",
+      "color": 0,
+      "permissions": 2080374975
+    },
+    {
+      "id": 1187781126845108297,
+      "name": "ServerStats",
+      "color": 0,
+      "permissions": 1166352
+    },
+    {
+      "id": 1205279308805963839,
+      "name": "NotifyMe",
+      "color": 0,
+      "permissions": 805751808
+    },
+    {
+      "id": 1206712602030374964,
+      "name": "counting",
+      "color": 0,
+      "permissions": 268454976
+    },
+    {
+      "id": 1205155483179024427,
+      "name": "Sapphire",
+      "color": 0,
+      "permissions": 1101596716286
+    },
+    {
+      "id": 1213480936629346306,
+      "name": "Confessions",
+      "color": 0,
+      "permissions": 397284863040
+    },
+    {
+      "id": 1188191308863508603,
+      "name": "Embed Generator",
+      "color": 0,
+      "permissions": 536871936
+    },
+    {
+      "id": 1215418746965852220,
+      "name": "Wick",
+      "color": 0,
+      "permissions": 8
+    }
+  ],
+  "canales": [
+    {
+      "id": 1213480541899325511,
+      "name": "🤐┇ᴄᴏɴғᴇsɪᴏɴᴇs",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1187756033448349776,
+      "name": "⛔┇ʀᴇɢʟᴀs",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1187781675250372731,
+      "name": "All members: 693",
+      "type": "stage_voice",
+      "position": 4
+    },
+    {
+      "id": 1187773503785664542,
+      "name": "┇ᴄᴏᴍᴀɴᴅᴏs",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1206712866271526953,
+      "name": "🔢┇ᴄᴏɴᴛᴀᴅᴏʀ",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1195764721803088073,
+      "name": "Likes:  21.0M",
+      "type": "voice",
+      "position": 8
+    },
+    {
+      "id": 1187772751528853514,
+      "name": "┇ᴠᴏᴢ ᴀᴅᴍɪɴ",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1195764547542335568,
+      "name": "Followers: 568K",
+      "type": "voice",
+      "position": 7
+    },
+    {
+      "id": 1187771299725070387,
+      "name": "🎶┇ᴍᴜsɪᴄᴀ-ᴄᴏᴍᴀɴᴅᴏs",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1187772961638338650,
+      "name": "──── ∗ ⋅MODS⋅ ∗ ────",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1206705419611930687,
+      "name": "🎨┇ᴀᴜᴛᴏ-ʀᴏʟᴇs",
+      "type": "text",
+      "position": 16
+    },
+    {
+      "id": 1187773099056320554,
+      "name": "┇ᴄʜᴀᴛ-ᴍᴏᴅ",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1187769601728200805,
+      "name": "🎫┇ᴛɪᴄᴋᴇᴛ",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1541149306575126559,
+      "name": "🤘┇",
+      "type": "text",
+      "position": 17
+    },
+    {
+      "id": 1187772201890488452,
+      "name": "┇ᴄʜᴀᴛ-ᴀᴅᴍɪɴ",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1187776015716589578,
+      "name": "┇ᴄᴏᴍᴀɴᴅᴏs",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1541148346083971254,
+      "name": "🗣️┇🇳🇮🇻🇪🇱🇪🇸",
+      "type": "text",
+      "position": 21
+    },
+    {
+      "id": 1187805586012778676,
+      "name": "💎┇ʙᴏᴏsᴛ",
+      "type": "text",
+      "position": 18
+    },
+    {
+      "id": 1541281526975832074,
+      "name": "┇🇮🇲🇵🇴🇷🇹🇦🇳🇹🇪",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1187774010604404747,
+      "name": "┇ᴀᴘʀᴏʙᴀᴄɪᴏɴ-sᴜɢᴇʀᴇɴᴄɪᴀs",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1215111272538837023,
+      "name": "😂┇ʀᴇᴀᴄᴄɪᴏɴᴀʀ-ᴅɪʀᴇᴄᴛᴏ",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1187781438683218104,
+      "name": "Bots: 18",
+      "type": "stage_voice",
+      "position": 6
+    },
+    {
+      "id": 1540788390658842735,
+      "name": "📸┇ᴍᴜʟᴛɪᴍᴇᴅɪᴀ",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1187770411832848438,
+      "name": "🟣┇sᴛʀᴇᴀᴍ",
+      "type": "voice",
+      "position": 11
+    },
+    {
+      "id": 1541162592104349816,
+      "name": "──── ∗ ⋅INICIO⋅ ∗ ────",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1187762873410277437,
+      "name": "──── ∗ ⋅IMPORTANTE⋅ ∗ ────",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1187766791603245156,
+      "name": "🏆┇ᴜʟᴛɪᴍᴏs-ᴠɪᴅᴇᴏs",
+      "type": "news",
+      "position": 19
+    },
+    {
+      "id": 1187771599450026134,
+      "name": "🎧┇ᴍᴜsɪᴄᴀ ₃",
+      "type": "voice",
+      "position": 17
+    },
+    {
+      "id": 1187773250298728559,
+      "name": "┇ᴠᴏᴢ ᴍᴏᴅ",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1564066235187073035,
+      "name": "🎃┇🇩🇮🇸🇫🇷🇦🇨🇪🇸-🇭🇦🇱🇱🇴🇼🇪🇪🇳",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1195764348895891506,
+      "name": "📈 TIKTOK STATS 📈",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1187773891486158888,
+      "name": "┇ʟᴏɢs-ᴛɪᴄᴋᴇᴛs",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1187771497784299550,
+      "name": "🎧┇ᴍᴜsɪᴄᴀ ₁",
+      "type": "voice",
+      "position": 15
+    },
+    {
+      "id": 1187781521206157454,
+      "name": "Members: 675",
+      "type": "stage_voice",
+      "position": 5
+    },
+    {
+      "id": 1187773795314974831,
+      "name": "┇ʟᴏɢs-ᴛᴏᴅᴏ",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1187755780653449287,
+      "name": "──── ∗ ⋅GENERAL⋅ ∗ ────",
+      "type": "category",
+      "position": 8
+    },
+    {
+      "id": 1187766143507759114,
+      "name": "🌍┇ɢᴇɴᴇʀᴀʟ",
+      "type": "text",
+      "position": 20
+    },
+    {
+      "id": 1187769734960250911,
+      "name": "📩┇ϙᴜᴇᴊᴀs",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1540788877772464228,
+      "name": "🎥┇ᴄʟɪᴘs",
+      "type": "text",
+      "position": 24
+    },
+    {
+      "id": 1187755780653449294,
+      "name": "──── ∗ ⋅CANAL DE VOZ⋅ ∗ ────",
+      "type": "category",
+      "position": 12
+    },
+    {
+      "id": 1187773611147276459,
+      "name": "──── ∗ ⋅LOGS⋅ ∗ ────",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1187769437596700703,
+      "name": "📝┇sᴜɢᴇʀᴇɴᴄɪᴀs",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1187763016612196422,
+      "name": "──── ∗ ⋅ADMIN⋅ ∗ ────",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1187766597948031047,
+      "name": "😂┇ᴍᴇᴍᴇs",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1187770725499666552,
+      "name": "🌐┇ᴄʜᴀʀʟᴀ ₂",
+      "type": "voice",
+      "position": 12
+    },
+    {
+      "id": 1187765961785364582,
+      "name": "👋┇ʙɪᴇɴᴠᴇɴɪᴅᴏs",
+      "type": "news",
+      "position": 11
+    },
+    {
+      "id": 1187771793314943107,
+      "name": "👤┇ᴀғᴋ",
+      "type": "voice",
+      "position": 14
+    },
+    {
+      "id": 1187765129597694033,
+      "name": "📱┇ʀᴇᴅᴇs-sᴏᴄɪᴀʟᴇs",
+      "type": "news",
+      "position": 14
+    },
+    {
+      "id": 1564066050163609692,
+      "name": "🎃┇🇪🇻🇪🇳🇹🇴 🇭🇦🇱🇱🇴🇼🇪🇪🇳",
+      "type": "voice",
+      "position": 10
+    },
+    {
+      "id": 1213481877667581952,
+      "name": "┇ʟᴏɢs-ᴄᴏɴғᴇsɪᴏɴᴇs",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1187775807599431811,
+      "name": "──── ∗ ⋅MODS TWITCH⋅ ∗ ────",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1187772329313435729,
+      "name": "┇ᴄᴏᴍᴀɴᴅᴏs",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1187771560740782200,
+      "name": "🎧┇ᴍᴜsɪᴄᴀ ₂",
+      "type": "voice",
+      "position": 16
+    },
+    {
+      "id": 1187765277648224306,
+      "name": "🟢┇ᴅɪʀᴇᴄᴛᴏs",
+      "type": "news",
+      "position": 15
+    },
+    {
+      "id": 1573120130454659294,
+      "name": "🟣┇Admin",
+      "type": "voice",
+      "position": 9
+    },
+    {
+      "id": 1206712813918355526,
+      "name": "──── ∗ ⋅JUEGOS⋅ ∗ ────",
+      "type": "category",
+      "position": 9
+    },
+    {
+      "id": 1187765025138552872,
+      "name": "📃┇ᴀɴᴜɴᴄɪᴏs",
+      "type": "news",
+      "position": 13
+    },
+    {
+      "id": 1187770769854451842,
+      "name": "🌐┇ᴄʜᴀʀʟᴀ ₃",
+      "type": "voice",
+      "position": 13
+    },
+    {
+      "id": 1187775959986868394,
+      "name": "┇ᴄʜᴀᴛ-ᴍᴏᴅ",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1187769982373867581,
+      "name": "TICKETS ABIERTOS",
+      "type": "category",
+      "position": 11
+    },
+    {
+      "id": 1187771160314781706,
+      "name": "─── ∗ ⋅CANAL DE MUSICA⋅ ∗ ───",
+      "type": "category",
+      "position": 13
+    },
+    {
+      "id": 1187781255056588902,
+      "name": "📊 SERVER STATS 📊",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1541150012698788000,
+      "name": "⚠️┇canal-trampa",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1187755780653449290,
+      "name": "──── ∗ ⋅SOPORTE⋅ ∗ ────",
+      "type": "category",
+      "position": 10
+    },
+    {
+      "id": 1187776078975082586,
+      "name": "┇ᴠᴏᴢ ᴍᴏᴅ",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1187756033448349777,
+      "name": "┇ᴜᴘᴅᴀᴛᴇs-ᴅɪsᴄᴏʀᴅ",
+      "type": "text",
+      "position": 4
+    }
+  ],
+  "timestamp": "2026-11-27T14:23:18.911317+00:00"
+}

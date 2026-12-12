@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-11-26T19:37:38.271947+00:00",
+  "canales": [
+    {
+      "id": 1507642757265752196,
+      "name": "Canales de texto",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1507642757265752197,
+      "name": "Canales de voz",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1507642919841169539,
+      "name": "caldito sex",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1507708231961546807,
+      "name": "rules",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1507708232515190824,
+      "name": "moderator-only",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1533523183238385817,
+      "name": "famous",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1533595604922400852,
+      "name": "adsfjklfajkl\u00f1af",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1533599298493874299,
+      "name": "sal\u00f3n-de-la-fama-svg",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1533599344077570315,
+      "name": "proyectos",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1564913298053402734,
+      "name": "famous",
+      "type": "text",
+      "position": 5
+    }
+  ],
+  "roles": [
+    {
+      "id": 1540867134643503237,
+      "name": "Lurkr",
+      "color": 0,
+      "permissions": 276220472384
+    },
+    {
+      "id": 1538087324771029055,
+      "name": "jefe",
+      "color": 15844367,
+      "permissions": 8
+    },
+    {
+      "id": 1533938761837056081,
+      "name": "girly",
+      "color": 15481509,
+      "permissions": 0
+    },
+    {
+      "id": 1533938727712194610,
+      "name": "bragado",
+      "color": 12745742,
+      "permissions": 0
+    },
+    {
+      "id": 1509490335015768306,
+      "name": "Muted",
+      "color": 6323595,
+      "permissions": 0
+    },
+    {
+      "id": 1508706945861812268,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1508702489526927492,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1507766436104376437,
+      "name": "Server Booster",
+      "color": 16023551,
+      "permissions": 2222085186637377
+    },
+    {
+      "id": 1507728933208985742,
+      "name": "blaken",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1507709411186053220,
+      "name": "discord.gg/savagec",
+      "color": 7419530,
+      "permissions": 1040
+    },
+    {
+      "id": 1507703562745024534,
+      "name": "2k26",
+      "color": 460294,
+      "permissions": 0
+    },
+    {
+      "id": 1538082361177280583,
+      "name": "ghost",
+      "color": 0,
+      "permissions": 8864262743130111
+    },
+    {
+      "id": 1507702277434118364,
+      "name": "adm",
+      "color": 15844367,
+      "permissions": 0
+    }
+  ]
+}

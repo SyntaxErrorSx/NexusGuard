@@ -1,0 +1,211 @@
+{
+  "roles": [
+    {
+      "id": 1575707985349451981,
+      "name": "DISBOARD.org",
+      "color": 0,
+      "permissions": 19473
+    },
+    {
+      "id": 1575694371737702484,
+      "name": "NexusGuard ©",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1575573229290922118,
+      "name": "En NexusMusic ©",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1559428529978867734,
+      "name": "PartnerFlow",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1557453908811456522,
+      "name": "No verificado",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1557446889790771271,
+      "name": "Usuario",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1557445824391286864,
+      "name": "Server Dev",
+      "color": 15277667,
+      "permissions": 8
+    },
+    {
+      "id": 1557459713535377408,
+      "name": "Nexus+ /  Usuario Vip",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1557446489264095324,
+      "name": "Bots",
+      "color": 16711680,
+      "permissions": 8
+    },
+    {
+      "id": 1557445790908031046,
+      "name": "owner",
+      "color": 16777215,
+      "permissions": 8864258447638527
+    }
+  ],
+  "canales": [
+    {
+      "id": 1557441960149647523,
+      "name": "Lobby",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1557441960149647524,
+      "name": "Canales de voz",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1557441960149647525,
+      "name": "general",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1557441960149647526,
+      "name": "General",
+      "type": "voice",
+      "position": 0
+    },
+    {
+      "id": 1557450738089721856,
+      "name": "musica",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1557450808193323128,
+      "name": "recomendaciones",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1557450845690265641,
+      "name": "starter",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1557450928058007673,
+      "name": "announcements",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1557450999608778804,
+      "name": "welcome",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1557451078914539560,
+      "name": "rules",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1557451602753888306,
+      "name": "sala 1",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1557451624539234325,
+      "name": "sala 2",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1557453768788934668,
+      "name": "verification",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1557454594555125840,
+      "name": "Administracion",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1557454646166036500,
+      "name": "logs",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1557454708942049400,
+      "name": "chat-privado",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1557455162027806811,
+      "name": "descarga-nexusmusic",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1557456929461375018,
+      "name": "tienda",
+      "type": "text",
+      "position": 9
+    },
+    {
+      "id": 1559428760661663765,
+      "name": "PartnerFlow",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1559428764331417641,
+      "name": "Partner Tickets",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1559428764742721559,
+      "name": "pedir-partner",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1559428765703077908,
+      "name": "partners",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1559428766441148436,
+      "name": "partner-revisiones",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1559428767188000858,
+      "name": "partner-logs",
+      "type": "text",
+      "position": 14
+    }
+  ],
+  "timestamp": "2026-11-27T14:23:18.915269+00:00"
+}

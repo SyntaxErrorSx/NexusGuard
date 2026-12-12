@@ -1,0 +1,82 @@
+/* Dedicated dashboard only. Existing controls and public pages keep their styles. */
+#server-panel.ng-wide-dashboard{max-width:none;width:100%;padding:24px 30px 64px;--map-accent:#9fd4ba;--map-soft:#73a68d;--map-border:#a3c5b321;--map-surface:#141b19c9}
+#server-panel.ng-wide-dashboard .server-head{margin:0 0 18px;padding:0 0 15px;gap:12px}
+#server-panel.ng-wide-dashboard .server-head .guild-identity h1{font-size:20px;margin:3px 0;letter-spacing:-.025em}
+#server-panel.ng-wide-dashboard .server-head .guild-identity img,#server-panel.ng-wide-dashboard .server-head .guild-placeholder{width:44px;height:44px;border-radius:14px}
+#server-panel.ng-wide-dashboard .server-head .guild-identity p{font-size:12px;margin:0}
+#server-panel.ng-wide-dashboard .server-layout{grid-template-columns:244px minmax(0,1fr);gap:clamp(24px,3vw,50px)}
+#server-panel.ng-wide-dashboard .sidebar{border-radius:16px;top:16px;max-height:calc(100dvh - 32px);height:calc(100dvh - 32px);background:#141a18e8}
+#server-panel.ng-wide-dashboard .sidebar-heading{padding:19px 17px 14px}
+#server-panel.ng-wide-dashboard .sidebar a{font-size:13px;padding:9px 11px;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#server-panel.ng-wide-dashboard .sidebar .ng-premium-nav{color:#e9c77e}
+#server-panel.ng-wide-dashboard .sidebar a[hidden],#server-panel .settings>section[hidden]{display:none!important}
+#server-panel.ng-wide-dashboard .settings-section{margin-top:0}
+#server-panel .ngmap-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:30px;align-items:center;padding:26px 0 32px;min-height:280px}
+#server-panel .ngmap-title{display:flex;gap:16px;align-items:center;margin:15px 0}
+#server-panel .ngmap-title img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:1px solid #9fd4ba66;box-shadow:0 0 28px #8cba9a1e}
+#server-panel .ngmap-title h1{font-size:clamp(33px,4vw,64px);line-height:1.08;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
+#server-panel .ngmap-lead{font-size:17px;line-height:1.6;max-width:680px;color:var(--muted)}
+#server-panel .ngmap-meter{display:flex;gap:5px;max-width:620px;margin:24px 0;align-items:end;height:18px}
+#server-panel .ngmap-meter i{flex:1;background:#ffffff16;height:7px;border-radius:3px;min-width:2px}
+#server-panel .ngmap-meter i.on{background:var(--map-accent);height:13px;box-shadow:0 0 10px #9fd4ba33}
+#server-panel .ngmap-actions{display:flex;gap:9px;flex-wrap:wrap}
+#server-panel .ngmap-actions .btn{font-size:13px}
+#server-panel .ngmap-meta{font-size:12px;display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}
+#server-panel .ngmap-meta a{color:var(--map-accent);text-decoration:underline}
+#server-panel .ngmap-score{height:225px;display:grid;place-items:center;background:linear-gradient(150deg,#91c0aa70,#496d5b10 50%,#90c3a850);clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)}
+#server-panel .ngmap-score-inner{width:calc(100% - 4px);height:calc(100% - 4px);clip-path:inherit;display:grid;align-content:center;justify-items:center;gap:10px;background:radial-gradient(ellipse at 45% 25%,#294335,#121a17 70%)}
+#server-panel .ngmap-score strong{font-size:62px;letter-spacing:-.08em;line-height:1;font-variant-numeric:tabular-nums}
+#server-panel .ngmap-score span:not(.kicker){font-size:22px;color:var(--map-accent);font-weight:700}
+#server-panel .ngmap-score small{color:#a9beb2;font-size:12px}
+#server-panel .ngmap-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 32px}
+#server-panel .ngmap-facts>div{border:1px solid var(--map-border);background:var(--map-surface);border-radius:14px;padding:17px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#server-panel .ngmap-facts small{color:var(--muted);font-size:10px;letter-spacing:.08em;font-weight:700}
+#server-panel .ngmap-facts strong{font-size:23px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#server-panel .ngmap-facts a{font-size:12px;color:var(--map-accent)}
+#server-panel .ngmap-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 18px}
+#server-panel .ngmap-heading h2{margin:5px 0 0;font-size:27px}
+#server-panel .ngmap-heading p{font-size:13px;margin:0;color:var(--muted)}
+#server-panel .ngmap-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px}
+#server-panel .ngmap-group{min-width:0;padding:17px;border:1px solid var(--map-border);border-radius:17px;background:var(--map-surface);box-shadow:inset 0 1px 0 #ffffff07}
+#server-panel .ngmap-group-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}
+#server-panel .ngmap-group-head h3{font-size:15px;margin:0 0 4px;letter-spacing:-.015em}
+#server-panel .ngmap-group-head small{color:var(--muted);font-size:11px}
+#server-panel .ngmap-group-head>span{font-size:12px;color:var(--map-accent);font-variant-numeric:tabular-nums}
+#server-panel .ngmap-group progress{width:100%;height:5px;border:0;border-radius:8px;display:block;margin:0 0 14px;overflow:hidden;background:#ffffff0e;accent-color:var(--map-accent)}
+#server-panel .ngmap-group progress::-webkit-progress-bar{background:#ffffff0e}#server-panel .ngmap-group progress::-webkit-progress-value{background:linear-gradient(90deg,#4e9b74,var(--map-accent));border-radius:8px}
+#server-panel .ngmap-group progress::-moz-progress-bar{background:var(--map-accent)}
+#server-panel .ngmap-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#server-panel .ngmap-tile{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 9px;min-height:62px;text-decoration:none;border:1px solid #d5eee314;border-radius:11px;background:#ffffff02;transition:background .18s,border-color .18s,transform .18s;color:var(--text)}
+#server-panel .ngmap-tile:hover,#server-panel .ngmap-tile:focus-visible{background:#8fc1a415;border-color:#9fd4ba66;transform:translateY(-1px)}
+#server-panel .ngmap-tile strong{display:block;font-size:12px;line-height:1.35;overflow-wrap:anywhere;font-weight:650}
+#server-panel .ngmap-tile small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+#server-panel .ngmap-dot{height:8px;width:8px;border-radius:50%;border:1px solid #82958a;flex:none}
+#server-panel .ngmap-tile[data-state=on] .ngmap-dot{background:#69dca3;border-color:#69dca3;box-shadow:0 0 9px #69dca34d}
+#server-panel .ngmap-tile[data-state=on] small{color:#91d6ac}
+#server-panel .ngmap-tile[data-state=settings] .ngmap-dot{border-radius:2px;transform:rotate(45deg)}
+#server-panel .ngmap-disclaimer{font-size:12px;color:var(--muted);max-width:900px;line-height:1.7;margin:24px 0}
+#server-panel .ng-back{margin:0 0 22px}#server-panel .ng-extra>.kicker{margin-bottom:9px}
+#server-panel .ng-extra>h2{font-size:clamp(29px,3.5vw,44px);letter-spacing:-.035em;margin:0 0 12px}
+#server-panel .ng-extra>p{max-width:920px;line-height:1.65;color:var(--muted)}
+#server-panel .ng-extra-card{padding:24px;margin:20px 0;max-width:1100px;display:grid;gap:12px}
+#server-panel .ng-extra-card h3,#server-panel .ng-extra-card p{margin:0}#server-panel .ng-extra-card label{display:grid;gap:7px;font-size:13px}
+#server-panel .ng-extra-card button[type=submit]{justify-self:start}
+#server-panel .ng-extra-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+#server-panel .ng-extra-toolbar label{display:flex;gap:8px;align-items:center;font-size:13px}#server-panel .ng-extra-toolbar select{width:auto}
+#server-panel .ng-news-list,#server-panel .ng-audit-list{display:grid;gap:10px;max-width:1100px}
+#server-panel .ng-news-item,#server-panel .ng-audit-item{border:1px solid var(--map-border);border-radius:15px;background:var(--map-surface);padding:20px;min-width:0}
+#server-panel .ng-news-item h3,#server-panel .ng-audit-item h3{margin:7px 0;font-size:18px;overflow-wrap:anywhere}
+#server-panel .ng-news-item p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.65}
+#server-panel .ng-news-item small,#server-panel .ng-audit-item small{color:var(--muted);font-size:11px;letter-spacing:.05em}
+#server-panel .ng-audit-item[data-severity=urgent]{border-left:3px solid #e69092}#server-panel .ng-audit-item[data-severity=warning]{border-left:3px solid #e4bf74}
+#server-panel .ng-audit-item p{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0}
+#server-panel .ng-audit-item button,#server-panel .ng-news-item button{font-size:12px;margin-top:7px}
+#server-panel .ng-guide-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#server-panel .ng-guide-items a{display:grid;gap:6px;border:1px solid var(--map-border);border-radius:10px;padding:12px;text-decoration:none;color:var(--text)}
+#server-panel .ng-guide-items a:hover{border-color:var(--map-accent)}#server-panel .ng-guide-items a span{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:1370px){#server-panel .ngmap-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1050px){#server-panel.ng-wide-dashboard .server-layout{grid-template-columns:205px minmax(0,1fr);gap:22px}#server-panel .ngmap-hero{grid-template-columns:minmax(0,1fr) 155px;gap:12px}#server-panel .ngmap-score{height:155px}#server-panel .ngmap-score strong{font-size:42px}#server-panel .ngmap-score span:not(.kicker){font-size:15px}#server-panel .ngmap-score small{font-size:10px}}
+@media(max-width:850px){#server-panel.ng-wide-dashboard{padding:18px 15px 40px}#server-panel.ng-wide-dashboard .server-layout{grid-template-columns:minmax(0,1fr);gap:20px}#server-panel.ng-wide-dashboard .sidebar{height:auto;max-height:none;top:auto}#server-panel .ngmap-hero{padding:8px 0 20px}#server-panel .ngmap-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#server-panel .ngmap-hero{grid-template-columns:1fr}#server-panel .ngmap-score{width:150px;height:150px;justify-self:center}#server-panel .ngmap-facts{grid-template-columns:repeat(2,minmax(0,1fr))}#server-panel .ngmap-groups,#server-panel .ng-guide-items{grid-template-columns:1fr}#server-panel .ngmap-heading{display:block}#server-panel .ngmap-title img{width:42px;height:42px}#server-panel .ngmap-title h1{font-size:32px}#server-panel .ng-extra-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){#server-panel .ngmap-tile{transition:none}}
+#server-panel .ngmap-nav-status{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}#server-panel .ngmap-nav-status.all-on{color:#82d6aa}#server-panel .ngmap-nav-status.partly-on{color:#dfc282}

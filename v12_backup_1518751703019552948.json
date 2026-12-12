@@ -1,0 +1,2790 @@
+[
+  {
+    "name": "Nexus Forge ©",
+    "roles": [
+      {
+        "id": "1518751703019552948",
+        "name": "@everyone",
+        "color": 0,
+        "hoist": false,
+        "managed": false,
+        "position": 0,
+        "mentionable": false,
+        "permissions": "2222085186637377"
+      },
+      {
+        "id": "1575684940761276477",
+        "name": "Nexus VIP",
+        "color": 13938487,
+        "hoist": false,
+        "managed": false,
+        "position": 1,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1575571357016526892",
+        "name": "En NexusMusic ©",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 1,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1559371148637245442",
+        "name": "PartnerFlow",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 2,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1557139825969070100",
+        "name": "NexusGuard ©",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 3,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1539825930950938705",
+        "name": "nuevo rol",
+        "color": 0,
+        "hoist": false,
+        "managed": false,
+        "position": 4,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1539825824503570462",
+        "name": "Gay",
+        "color": 15158332,
+        "hoist": false,
+        "managed": false,
+        "position": 5,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1539825789715873944",
+        "name": "Mujer",
+        "color": 15277667,
+        "hoist": false,
+        "managed": false,
+        "position": 6,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1539825741498163260",
+        "name": "Hombre",
+        "color": 3447003,
+        "hoist": false,
+        "managed": false,
+        "position": 7,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1539021452794400768",
+        "name": "DS.ME",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 8,
+        "mentionable": false,
+        "permissions": "268435457"
+      },
+      {
+        "id": "1539019966916067380",
+        "name": "Top.gg",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 9,
+        "mentionable": false,
+        "permissions": "1"
+      },
+      {
+        "id": "1536119558685855824",
+        "name": "Patreon",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 10,
+        "mentionable": false,
+        "permissions": "268435459"
+      },
+      {
+        "id": "1533555195781451830",
+        "name": "Discadia",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 11,
+        "mentionable": false,
+        "permissions": "8796898330657"
+      },
+      {
+        "id": "1522652130379431989",
+        "name": "MEE6",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 12,
+        "mentionable": false,
+        "permissions": "6764560404442367"
+      },
+      {
+        "id": "1522645719708860478",
+        "name": "Ticket King",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 13,
+        "mentionable": false,
+        "permissions": "534992383065"
+      },
+      {
+        "id": "1522643354507149322",
+        "name": "no verificados",
+        "color": 9372678,
+        "hoist": false,
+        "managed": false,
+        "position": 14,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522639587019587758",
+        "name": "Nekotina",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 15,
+        "mentionable": false,
+        "permissions": "399431429375"
+      },
+      {
+        "id": "1522638053355819111",
+        "name": "Koya",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 16,
+        "mentionable": false,
+        "permissions": "3124257994829047"
+      },
+      {
+        "id": "1551016160500392057",
+        "name": "Comprador",
+        "color": 3447003,
+        "hoist": false,
+        "managed": false,
+        "position": 17,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522080195190722641",
+        "name": "Members",
+        "color": 2123412,
+        "hoist": true,
+        "managed": false,
+        "position": 18,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522080512930349228",
+        "name": "standar",
+        "color": 15158332,
+        "hoist": true,
+        "managed": false,
+        "position": 19,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522080359230210079",
+        "name": "insiders",
+        "color": 3447003,
+        "hoist": true,
+        "managed": false,
+        "position": 20,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1575678052996743219",
+        "name": "Nexus VIP 👑",
+        "color": 16770565,
+        "hoist": true,
+        "managed": false,
+        "position": 21,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1533562371476557914",
+        "name": "Nexus+",
+        "color": 16763904,
+        "hoist": true,
+        "managed": false,
+        "position": 22,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522646057350070342",
+        "name": "soporte",
+        "color": 16711684,
+        "hoist": false,
+        "managed": false,
+        "position": 23,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1527126855172358204",
+        "name": "Developer",
+        "color": 14540253,
+        "hoist": true,
+        "managed": false,
+        "position": 24,
+        "mentionable": false,
+        "permissions": "0"
+      },
+      {
+        "id": "1522639295868043408",
+        "name": "RB3 Guard",
+        "color": 0,
+        "hoist": false,
+        "managed": true,
+        "position": 25,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1522639400176189620",
+        "name": "bots",
+        "color": 1146986,
+        "hoist": false,
+        "managed": false,
+        "position": 26,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1522080243710689292",
+        "name": "Admins",
+        "color": 15844367,
+        "hoist": true,
+        "managed": false,
+        "position": 27,
+        "mentionable": false,
+        "permissions": "8"
+      },
+      {
+        "id": "1522080569079365722",
+        "name": "owner",
+        "color": 16777215,
+        "hoist": true,
+        "managed": false,
+        "position": 28,
+        "mentionable": false,
+        "permissions": "8864262743130111"
+      }
+    ],
+    "created": "2026-11-27T19:39:47.494115+00:00",
+    "channels": [
+      {
+        "id": "1527419668271464518",
+        "name": "━━━━━━━━━━ VOICE STAFF",
+        "type": "category",
+        "position": 11,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582421746176",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1557443947985371279",
+        "name": "╰・👿・nekotina",
+        "type": "text",
+        "position": 19,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1084416"
+          }
+        ],
+        "category_id": "1518751706949619784"
+      },
+      {
+        "id": "1522642225069293778",
+        "name": "❤️・General 2",
+        "type": "voice",
+        "position": 4,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "39582421747200"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "35184405643264",
+            "kind": "role",
+            "allow": "4398049658368"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1539826984673087508",
+        "name": "━━━━━━━━━ ZONA INDISER",
+        "type": "category",
+        "position": 5,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1527415499644993587",
+        "name": "╰・⚖️・appeals",
+        "type": "text",
+        "position": 39,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1518751887669592114",
+        "name": "━━━━━━━━━━ INICIO",
+        "type": "category",
+        "position": 1,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "2048",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1538349957025628190",
+        "name": "├・⚠️・canal-trampa",
+        "type": "text",
+        "position": 17,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "343597383680",
+            "kind": "role",
+            "allow": "1100800"
+          }
+        ],
+        "category_id": "1518751706949619784"
+      },
+      {
+        "id": "1518751706949619785",
+        "name": "━━━━━━━━━━ VOICE",
+        "type": "category",
+        "position": 10,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582455302656",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1575702770428682360",
+        "name": "├・🚨・logs",
+        "type": "text",
+        "position": 2,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1557135814217957477",
+            "deny": "0",
+            "kind": "member",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1522643528214384660",
+        "name": "├・🎫・create-ticket",
+        "type": "text",
+        "position": 35,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1575681685541101588",
+        "name": "├・👽・bot-unido-en",
+        "type": "text",
+        "position": 6,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "0",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518751887669592114"
+      },
+      {
+        "id": "1557443591893155920",
+        "name": "├・🖼️・memes",
+        "type": "text",
+        "position": 18,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1084416"
+          }
+        ],
+        "category_id": "1518751706949619784"
+      },
+      {
+        "id": "1522643157966389462",
+        "name": "━━━━━━━━━ PRINCIPAL",
+        "type": "category",
+        "position": 2,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1527415470074892379",
+        "name": "├・💭・questions",
+        "type": "text",
+        "position": 38,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1571007402562555914",
+        "name": "michaelbennett0112",
+        "type": "text",
+        "position": 41,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "277025507328"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "3072"
+          },
+          {
+            "id": "1543922033275052093",
+            "deny": "0",
+            "kind": "member",
+            "allow": "68608"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "3072"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "3072"
+          },
+          {
+            "id": "710034409214181396",
+            "deny": "0",
+            "kind": "member",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522646658339442809"
+      },
+      {
+        "id": "1522649219842703420",
+        "name": "├・🔴・Privado",
+        "type": "voice",
+        "position": 0,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "377958190080"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1522660698772078864",
+        "name": "├・❌・verification-failed",
+        "type": "text",
+        "position": 7,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "0",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1518751887669592114"
+      },
+      {
+        "id": "1527419742883807432",
+        "name": "💤・AFK",
+        "type": "voice",
+        "position": 12,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582421746176",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          }
+        ],
+        "category_id": "1527419668271464518"
+      },
+      {
+        "id": "1531393218413859018",
+        "name": "❤️・Games",
+        "type": "voice",
+        "position": 5,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "4398049658368"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1539027725686280202",
+        "name": "❤️・musica",
+        "type": "text",
+        "position": 42,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "103079215104",
+            "kind": "role",
+            "allow": "274878958592"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39960412422656",
+            "kind": "role",
+            "allow": "3072"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1575940963174453388",
+        "name": "╰・💎・Users",
+        "type": "voice",
+        "position": 2,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "377958190080"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1048576",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1518751887669592114"
+      },
+      {
+        "id": "1518752074538422422",
+        "name": "├・🌹・bienvenidos",
+        "type": "text",
+        "position": 9,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1527416067021078688",
+        "name": "╰・❤️・status",
+        "type": "text",
+        "position": 22,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522650894934610061"
+      },
+      {
+        "id": "1518752167551566035",
+        "name": "├・💡・ia",
+        "type": "text",
+        "position": 21,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522650894934610061"
+      },
+      {
+        "id": "1539827798506475560",
+        "name": "╰・❤️・no-mas-insider",
+        "type": "text",
+        "position": 28,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      },
+      {
+        "id": "1522649063609204907",
+        "name": "├・🚨・vaucher",
+        "type": "text",
+        "position": 1,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1557135814217957477",
+            "deny": "0",
+            "kind": "member",
+            "allow": "3072"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1539001993778044938",
+        "name": "├・👀・autoroles",
+        "type": "text",
+        "position": 12,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1518751706949619787",
+        "name": "❤️・General",
+        "type": "voice",
+        "position": 3,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "4398049658368"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1522642251279241336",
+        "name": "💤・AFK",
+        "type": "voice",
+        "position": 8,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582455300608",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1540067080098021376",
+        "name": "├・🪙・tienda",
+        "type": "text",
+        "position": 27,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      },
+      {
+        "id": "1551016890477051964",
+        "name": "╭・👽・comprobantes",
+        "type": "text",
+        "position": 29,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1551016160500392057",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1551016770373165217"
+      },
+      {
+        "id": "1518751942224904275",
+        "name": "├・🖼️・media",
+        "type": "text",
+        "position": 16,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1084416"
+          }
+        ],
+        "category_id": "1518751706949619784"
+      },
+      {
+        "id": "1559371777203765270",
+        "name": "partner-revisiones",
+        "type": "text",
+        "position": 47,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1503105719078092963",
+            "deny": "0",
+            "kind": "member",
+            "allow": "125952"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1531393278765961276",
+        "name": "❤️・Games 2",
+        "type": "voice",
+        "position": 6,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "4398049658368"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1551016770373165217",
+        "name": "━━━━━━━━━━ SH0P NEXUS F0RGE",
+        "type": "category",
+        "position": 6,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1551016160500392057",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1522659173786058752",
+        "name": "╭・❤️・yimmenu-gta5",
+        "type": "text",
+        "position": 32,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522659076021030913"
+      },
+      {
+        "id": "1527415103073292390",
+        "name": "├・📂・commands",
+        "type": "text",
+        "position": 4,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1551028594271064104",
+        "name": "├・⚠️・reporte",
+        "type": "text",
+        "position": 30,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1551016160500392057",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1551016770373165217"
+      },
+      {
+        "id": "1527415424063639744",
+        "name": "├・⭐・feature-request",
+        "type": "text",
+        "position": 37,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1522648873636724861",
+        "name": "╭・💖・staff-chat",
+        "type": "text",
+        "position": 0,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1559371775953997864",
+        "name": "partners",
+        "type": "text",
+        "position": 46,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "2048",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1503105719078092963",
+            "deny": "0",
+            "kind": "member",
+            "allow": "125952"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1518751706949619786",
+        "name": "╭・🌺・general",
+        "type": "text",
+        "position": 15,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "0",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957154816",
+            "kind": "role",
+            "allow": "1068032"
+          }
+        ],
+        "category_id": "1518751706949619784"
+      },
+      {
+        "id": "1559371778583699486",
+        "name": "partner-logs",
+        "type": "text",
+        "position": 48,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1503105719078092963",
+            "deny": "0",
+            "kind": "member",
+            "allow": "125952"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1522640778252517620",
+        "name": "╭・📜・rules",
+        "type": "text",
+        "position": 8,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1522646658339442809",
+        "name": "━━━━━━━━━━ TICKETS",
+        "type": "category",
+        "position": 9,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1522640906463740115",
+        "name": "├・📝・updates",
+        "type": "text",
+        "position": 13,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1522648799787487362",
+        "name": "━━━━━━━━━━ STAFF",
+        "type": "category",
+        "position": 0,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "377958190080"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1539828428977471498",
+        "name": "├・🗝️・pedir-mas-keys",
+        "type": "text",
+        "position": 26,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      },
+      {
+        "id": "1531393395631853779",
+        "name": "╰・❤️・roblox-hack",
+        "type": "text",
+        "position": 33,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522659076021030913"
+      },
+      {
+        "id": "1559373140042194944",
+        "name": "plantilla🎃",
+        "type": "text",
+        "position": 43,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "3072"
+          },
+          {
+            "id": "1550668533904572561",
+            "deny": "0",
+            "kind": "member",
+            "allow": "3072"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1559371773332688967",
+        "name": "Partner Tickets",
+        "type": "category",
+        "position": 13,
+        "overwrites": [],
+        "category_id": null
+      },
+      {
+        "id": "1522649112921506053",
+        "name": "├・🔨・moderation",
+        "type": "text",
+        "position": 3,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1539827192702308463",
+        "name": "╭・❤️・reporte",
+        "type": "text",
+        "position": 23,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      },
+      {
+        "id": "1559371774796243007",
+        "name": "pedir-partner",
+        "type": "text",
+        "position": 45,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "2048",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1503105719078092963",
+            "deny": "0",
+            "kind": "member",
+            "allow": "125952"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1559437469404106792",
+        "name": "🥳alianzas",
+        "type": "text",
+        "position": 44,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "3072"
+          },
+          {
+            "id": "1550668533904572561",
+            "deny": "0",
+            "kind": "member",
+            "allow": "3072"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1559371772871057468"
+      },
+      {
+        "id": "1539028840712503477",
+        "name": "🎧・Music",
+        "type": "voice",
+        "position": 11,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582421746176",
+            "kind": "role",
+            "allow": "1024"
+          }
+        ],
+        "category_id": "1527419668271464518"
+      },
+      {
+        "id": "1527415390978965644",
+        "name": "├・🐞・bug-report-chat",
+        "type": "text",
+        "position": 36,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1527418840777228488",
+        "name": "🎧・Music",
+        "type": "voice",
+        "position": 7,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "2048",
+            "kind": "role",
+            "allow": "3147264"
+          }
+        ],
+        "category_id": "1518751706949619785"
+      },
+      {
+        "id": "1539827362705969253",
+        "name": "├・💡・ideas",
+        "type": "text",
+        "position": 24,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      },
+      {
+        "id": "1559371772871057468",
+        "name": "PartnerFlow",
+        "type": "category",
+        "position": 12,
+        "overwrites": [],
+        "category_id": null
+      },
+      {
+        "id": "1527419504433434624",
+        "name": "🔴・Staff",
+        "type": "voice",
+        "position": 10,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582421746176",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          }
+        ],
+        "category_id": "1527419668271464518"
+      },
+      {
+        "id": "1551028844775874660",
+        "name": "╰・🙂‍↕️・dudas",
+        "type": "text",
+        "position": 31,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1551016160500392057",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1551016770373165217"
+      },
+      {
+        "id": "1527419057815552191",
+        "name": "╰・💎・Development",
+        "type": "voice",
+        "position": 1,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1051648"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "377958190080"
+          }
+        ],
+        "category_id": "1522648799787487362"
+      },
+      {
+        "id": "1522641502369611887",
+        "name": "╰・❓・nuestros-servers",
+        "type": "text",
+        "position": 14,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1527413585737945098",
+        "name": "╭・❤️・precios-nexus",
+        "type": "text",
+        "position": 20,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522650894934610061"
+      },
+      {
+        "id": "1540059977929199676",
+        "name": "├・🧨・niveles",
+        "type": "text",
+        "position": 11,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1518751706949619784",
+        "name": "━━━━━━━━━ COMMUNITY",
+        "type": "category",
+        "position": 3,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1518751747978428416",
+        "name": "╭・🌸・support",
+        "type": "text",
+        "position": 34,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957171200",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1518752000496369765"
+      },
+      {
+        "id": "1522650894934610061",
+        "name": "━━━━━━━━━━ NEXUS PROJECT",
+        "type": "category",
+        "position": 4,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "377957140480",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1518752000496369765",
+        "name": "━━━━━━━━━━ SUPPORT",
+        "type": "category",
+        "position": 8,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1518751809043169441",
+        "name": "├・📢・announcements",
+        "type": "text",
+        "position": 10,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "309237647360",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1522643157966389462"
+      },
+      {
+        "id": "1527418079267651826",
+        "name": "💎・Development",
+        "type": "voice",
+        "position": 9,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "4398049658368"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "39582421746176",
+            "kind": "role",
+            "allow": "1024"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "4398049658368"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "1024",
+            "kind": "role",
+            "allow": "1048576"
+          }
+        ],
+        "category_id": "1527419668271464518"
+      },
+      {
+        "id": "1522659076021030913",
+        "name": "Descarga Hacks",
+        "type": "category",
+        "position": 7,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522080243710689292",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080512930349228",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080569079365722",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522646057350070342",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": null
+      },
+      {
+        "id": "1518752036630434004",
+        "name": "╭・🌹・verification",
+        "type": "text",
+        "position": 5,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "0",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1522643354507149322",
+            "deny": "377957124096",
+            "kind": "role",
+            "allow": "1049600"
+          },
+          {
+            "id": "1522080195190722641",
+            "deny": "0",
+            "kind": "role",
+            "allow": "1049600"
+          }
+        ],
+        "category_id": "1518751887669592114"
+      },
+      {
+        "id": "1539827616033275915",
+        "name": "├・🎥・fotos",
+        "type": "text",
+        "position": 25,
+        "overwrites": [
+          {
+            "id": "1518751703019552948",
+            "deny": "1049600",
+            "kind": "role",
+            "allow": "0"
+          },
+          {
+            "id": "1533562371476557914",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1100800"
+          },
+          {
+            "id": "1522080359230210079",
+            "deny": "377957122048",
+            "kind": "role",
+            "allow": "1051648"
+          }
+        ],
+        "category_id": "1539826984673087508"
+      }
+    ],
+    "guild_id": "1518751703019552948"
+  }
+]

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Gorro de Navidad rojo">
+  <defs>
+    <clipPath id="brim"><path d="M39 319 Q8 340 8 364 L8 411 Q8 448 84 465 Q245 494 397 465 Q488 447 488 409 L488 365 Q488 337 455 319 Z"/></clipPath>
+    <clipPath id="hat"><path d="M40 319 Q35 238 88 210 Q117 126 168 79 Q220 24 293 41 Q386 40 441 115 L431 145 Q401 156 377 164 Q445 226 456 319 Q279 414 40 319 Z"/></clipPath>
+    <clipPath id="pom"><path d="M434 146 C434 101 485 95 501 130 Q511 146 495 177 L479 178 L464 192 L454 176 Q435 169 434 146Z"/></clipPath>
+  </defs>
+  <path fill="#f9f4e8" d="M39 319 Q8 340 8 364 L8 411 Q8 448 84 465 Q245 494 397 465 Q488 447 488 409 L488 365 Q488 337 455 319 Z"/>
+  <path clip-path="url(#brim)" fill="#c4e0e7" d="M0 383 C88 417 180 440 252 451 C357 465 441 417 488 333 L512 350 L512 512 H0Z"/>
+  <path fill="none" stroke="#333332" stroke-width="16" stroke-linejoin="round" d="M39 319 Q8 340 8 364 L8 411 Q8 448 84 465 Q245 494 397 465 Q488 447 488 409 L488 365 Q488 337 455 319"/>
+  <path fill="#cc0032" d="M40 319 Q35 238 88 210 Q117 126 168 79 Q220 24 293 41 Q386 40 441 115 L431 145 Q401 156 377 164 Q445 226 456 319 Q279 414 40 319 Z"/>
+  <g clip-path="url(#hat)">
+    <path fill="#b70034" d="M35 302 Q68 276 118 288 Q250 309 310 307 Q417 306 428 248 Q452 282 456 324 L484 384 L30 405 Z"/>
+    <path fill="#b70034" d="M323 134 Q361 112 439 120 L447 149 L377 165 Z"/>
+    <path fill="#ea0044" d="M139 161 C151 121 179 90 211 78 C228 70 234 80 223 101 C205 135 184 175 162 187 C145 196 133 185 139 161Z"/>
+    <circle cx="140" cy="221" r="12" fill="#ea0044"/>
+  </g>
+  <g fill="none" stroke="#333332" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 333 Q57 327 40 319 Q35 238 88 210 Q117 126 168 79 C202 46 236 35 269 40 Q372 34 441 115 L431 145 Q403 155 377 164"/>
+    <path d="M327 137 Q437 201 456 319 Q280 402 111 344"/>
+    <path d="M288 121 L296 125"/>
+  </g>
+  <path fill="#f9f4e8" d="M434 146 C434 101 485 95 501 130 Q511 146 495 177 L479 178 L464 192 L454 176 Q435 169 434 146Z"/>
+  <path clip-path="url(#pom)" fill="#c4e0e7" d="M471 106 C500 135 476 170 451 171 L464 200 L512 189 L512 115Z"/>
+  <path fill="none" stroke="#333332" stroke-width="16" stroke-linejoin="round" d="M434 146 C434 101 485 95 501 130 Q511 146 495 177 L479 178 L464 192 L454 176 Q435 169 434 146Z"/>
+  <g fill="#c4e0e7">
+    <circle cx="72" cy="376" r="8"/><circle cx="144" cy="400" r="8"/><circle cx="224" cy="400" r="8"/><circle cx="256" cy="432" r="8"/><circle cx="360" cy="400" r="8"/><circle cx="384" cy="376" r="8"/>
+  </g>
+  <g fill="none" stroke="#333332" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 409 Q104 385 104 424"/><path d="M176 426 Q199 411 200 432"/><path d="M304 415 Q324 385 336 408"/><path d="M400 399 L422 384 L432 393"/>
+  </g>
+</svg>

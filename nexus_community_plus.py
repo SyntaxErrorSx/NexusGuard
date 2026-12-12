@@ -1,0 +1,344 @@
+"""Opt-in community features; existing storage, no arbitrary external fetching."""
+import asyncio, io, logging, time, hashlib
+from datetime import datetime, timezone
+from urllib.parse import urlsplit
+import aiohttp
+from nexus_storage import read_json, atomic_json
+
+LOG=logging.getLogger(__name__)
+GLOBAL='ng_community_plus.json'
+GAMES='ng_freegames_seen.json'
+DEFAULTS={'freegames_enabled':False,'freegames_channel':None,'freegames_role':'','freegames_stores':'all','memes_mode':'embed','achievements_enabled':False,'achievements_messages':True,'achievements_replies':True,'achievements_edits':True,'achievements_reactions':True,'achievements_channel':None,'achievements_mode':'embed','achievements_banner':'','achievements_upload':'','boost_notice_enabled':False,'boost_notice_channel':None,'afk_destination':'server','afk_mode':'text','roleplay_enabled':False}
+PROMPTS=('Interpreta un narrador de fantasía: crea aventuras, personajes y decisiones; no decidas las acciones del jugador.','Interpreta un compañero de ciencia ficción, con exploración espacial y misterios.','Interpreta un personaje de una comunidad de ficción cotidiana, creativo y amable.')
+for n,p in enumerate(PROMPTS,1):DEFAULTS.update({f'roleplay_channel_{n}':None,f'roleplay_prompt_{n}':p})
+
+def settings():return {'freegames':True,'roleplay_provider':'nexus',**read_json(GLOBAL,{})}
+def get_cfg(bot,g):return {**DEFAULTS,**bot.v12_get_cfg(g.id)}
+def permitted(c,g):
+    return bool(c and g.me and getattr(c,'guild',None)==g and c.permissions_for(g.me).view_channel and c.permissions_for(g.me).send_messages)
+def https(v):
+    if not isinstance(v,str) or len(v)>1000:return None
+    try:
+        p=urlsplit(v);return v if p.scheme=='https' and p.hostname and not p.username and not p.password else None
+    except ValueError:return None
+
+def global_status(bot):
+    return {**settings(),'providers':bot.nexus_ai.provider_status()['providers']}
+async def global_save(bot,uid,p):
+    from nexus_owner_panel import require_owner
+    require_owner(uid)
+    if set(p)!={'action','freegames','roleplay_provider'} or type(p['freegames']) is not bool:raise ValueError('Configuración inválida.')
+    name=p['roleplay_provider'];provider=bot.nexus_ai.providers.get(name) if isinstance(name,str) else None
+    if not provider:raise ValueError('Proveedor inválido.')
+    if name!=settings()['roleplay_provider'] and not (provider.key and provider.model):raise ValueError('Configura la clave y modelo del proveedor de Roleplay.')
+    atomic_json(GLOBAL,{'freegames':p['freegames'],'roleplay_provider':name})
+    result=global_status(bot)
+    result['cloud_pending']=bool(getattr(getattr(bot,'storage',None),'enabled',False)) and not await bot.storage_checkpoint()
+    return result
+
+# Games: check actual live promotion dates, not upcoming or permanently F2P items.
+EPIC='https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=es-CO&country=CO&allowCountries=CO'
+GP='https://www.gamerpower.com/api/giveaways?type=game'
+STORES=('steam','gog','itch.io','ubisoft','origin','ea','epic games','epic-games-store')
+def timestamp(v):
+    try:
+        d=datetime.fromisoformat(str(v).replace('Z','+00:00'));return d.replace(tzinfo=d.tzinfo or timezone.utc).timestamp()
+    except (ValueError,TypeError,OverflowError):return None
+
+def epic_rows(data,now):
+    out=[]
+    for g in data.get('data',{}).get('Catalog',{}).get('searchStore',{}).get('elements',[]):
+        if not isinstance(g,dict) or g.get('offerType') not in ('BASE_GAME','BUNDLE','EDITION'):continue
+        price=(g.get('price') or {}).get('totalPrice') or {}
+        if price.get('discountPrice')!=0 or not (price.get('originalPrice') or 0)>0:continue
+        slug=g.get('productSlug') or next((x.get('pageSlug') for x in g.get('offerMappings',[]) if x.get('pageSlug')),None)
+        if not slug:continue
+        import re
+        slug=slug.removesuffix('/home')
+        if not re.fullmatch(r'[\w-]+',slug):continue
+        for group in (g.get('promotions') or {}).get('promotionalOffers',[]):
+            for offer in group.get('promotionalOffers',[]):
+                start,end=timestamp(offer.get('startDate')),timestamp(offer.get('endDate'))
+                if start is None or end is None or not start<=now<end or offer.get('discountSetting',{}).get('discountPercentage')!=0:continue
+                out.append(dict(id=f'epic:{g["id"]}:{int(start)}',store='Epic Games',title=str(g['title'])[:200],url='https://store.epicgames.com/es-ES/p/'+slug,image=next((https(i.get('url')) for i in g.get('keyImages',[]) if i.get('type') in ('OfferImageWide','Thumbnail') and https(i.get('url'))),None),end=end,price=str((price.get('fmtPrice') or {}).get('originalPrice') or 'No informado'),source='Epic Games · región Colombia'))
+                break
+    return out
+
+def gp_rows(data,now):
+    out=[]
+    for g in data if isinstance(data,list) else []:
+        if not isinstance(g,dict) or str(g.get('type','')).lower()!='game' or str(g.get('status','')).lower()!='active':continue
+        platform=str(g.get('platforms',''));end=timestamp(g.get('end_date'));url=https(g.get('open_giveaway_url'))
+        if not url or not any(x in platform.lower() for x in STORES) or (end is not None and end<=now):continue
+        if 'epic' in platform.lower():continue
+        if not str(g.get('id','')).isdigit():continue
+        out.append(dict(id='gp:'+str(g['id']),store=platform[:150],title=str(g.get('title','Juego gratis'))[:200],url=url,image=https(g.get('image')),end=end,price=str(g.get('worth','No informado'))[:80],source='GamerPower · comprueba disponibilidad regional y condiciones'))
+    return out
+
+_cache=[]; _fetched=0; _fetch_lock=asyncio.Lock()
+async def games_now():
+    global _cache,_fetched
+    async with _fetch_lock:
+        now=time.time()
+        if now-_fetched<300:return [g for g in _cache if not g['end'] or g['end']>now]
+        rows=[]; ok=False
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=12),headers={'User-Agent':'NexusGuard Free Games/1.0'}) as session:
+            for url,parse in ((EPIC,epic_rows),(GP,gp_rows)):
+                try:
+                    async with session.get(url,allow_redirects=False) as r:
+                        if r.status==204:ok=True;continue
+                        if r.status!=200:continue
+                        raw=bytearray()
+                        async for chunk in r.content.iter_chunked(65536):
+                            raw.extend(chunk)
+                            if len(raw)>4*1024*1024:break
+                        if len(raw)>4*1024*1024:continue
+                        import json
+                        rows.extend(parse(json.loads(raw),now));ok=True
+                except Exception as exc:LOG.warning('Free games source: %s',type(exc).__name__)
+        if ok:_cache=list({g['id']:g for g in rows}.values());_fetched=now
+        return [g for g in _cache if (not g['end'] or g['end']>now) and now-_fetched<3600]
+
+def game_matches(g,c):return c.get('freegames_stores','all')=='all' or c['freegames_stores'] in g['store'].lower()
+async def send_game(dest,game,role=None):
+    import discord
+    e=discord.Embed(title='✦ '+game['title'],url=game['url'],description='Oferta de juego gratuito por tiempo limitado o mientras haya claves. Revisa las condiciones en la tienda.',color=0x87BBA2)
+    e.set_author(name='NEXUSGUARD / FREE GAME WATCH');e.add_field(name='Tienda',value=game['store']);e.add_field(name='Valor habitual',value=game['price']);e.add_field(name='Finaliza',value=f'<t:{int(game["end"])}:F>' if game['end'] else 'Sin fecha confirmada',inline=False)
+    if game['image']:e.set_image(url=game['image'])
+    e.set_footer(text=game['source']);v=discord.ui.View();v.add_item(discord.ui.Button(label='Ver oferta',url=game['url']))
+    await dest.send(content=role.mention if role else None,embed=e,view=v,allowed_mentions=discord.AllowedMentions(everyone=False,users=False,roles=[role] if role else False,replied_user=False))
+
+async def games_tick(bot):
+    import discord
+    from nexus_rate_limits import DISCORD_COOLDOWN
+    if not settings()['freegames'] or DISCORD_COOLDOWN.remaining():return
+    targets=[(g,get_cfg(bot,g)) for g in bot.guilds];targets=[(g,c) for g,c in targets if c['freegames_enabled'] and not any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode'))]
+    if not targets:return
+    games=await games_now()
+    for g,c in targets:
+        if not settings()['freegames'] or DISCORD_COOLDOWN.remaining():return
+        c=get_cfg(bot,g)
+        if not c['freegames_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):continue
+        ch=g.get_channel(c['freegames_channel'] or 0)
+        if not permitted(ch,g) or not ch.permissions_for(g.me).embed_links:continue
+        role=g.get_role(int(c['freegames_role'] or 0));role=role if role and not role.is_default() and (role.mentionable or ch.permissions_for(g.me).mention_everyone) else None
+        for game in [x for x in games if game_matches(x,c)]:
+            if DISCORD_COOLDOWN.remaining() or not settings()['freegames']:return
+            seen=read_json(GAMES,{});bucket=seen.setdefault(str(g.id),{})
+            if game['id'] in bucket:continue
+            try:await send_game(ch,game,role)
+            except discord.HTTPException as exc:LOG.warning('Free games delivery guild=%s HTTP=%s',g.id,exc.status);continue
+            bucket[game['id']]=int(time.time());seen[str(g.id)]={k:v for k,v in bucket.items() if v>time.time()-180*86400};atomic_json(GAMES,seen)
+            await asyncio.sleep(.7)
+async def games_worker(bot):
+    while not bot.is_closed():
+        try:
+            if bot.is_ready() and getattr(bot,'nexus_initialized',False) and not bot.nexus_maintenance_state():await games_tick(bot)
+        except Exception:LOG.exception('Free games worker failed')
+        await asyncio.sleep(45*60)
+
+async def roleplay(bot,m):
+    import discord,re
+    from nexus_v12 import rank
+    from nexus_ai import AIError,SECRET
+    c=get_cfg(bot,m.guild)
+    if not c['roleplay_enabled']:return False
+    slot=next((n for n in range(1,4) if str(c[f'roleplay_channel_{n}'])==str(m.channel.id)),None)
+    if slot is None:return False
+    if not c.get('ai_enabled',True) or any(c.get(k) for k in ('raid_mode','lockdown_mode','emergency_mode')):return True
+    if m.author.bot or m.webhook_id or m.attachments or getattr(m.author,'is_timed_out',lambda:False)():return True
+    prompt=re.sub(rf'<@!?{bot.user.id}>','',m.content or '').strip()
+    from nexus_v142_guard import credential_kind
+    if not prompt or len(prompt)>2000 or SECRET.search(prompt) or credential_kind(prompt):return True
+    svc=bot.nexus_ai;scope=(m.guild.id,m.channel.id,m.author.id);mentions=discord.AllowedMentions.none()
+    async def say(t):await m.reply(t[:1900],mention_author=False,allowed_mentions=mentions)
+    from nexus_v14 import disabled
+    if disabled(bot,m.guild,'ia preguntar'):return True
+    if not svc.enabled or rank(bot,m.guild)<1:
+        if bot.nexus_roleplay_notice(m):await say('Roleplay requiere Premium vinculado al servidor y créditos IA personales.')
+        return True
+    if credential_kind(c[f'roleplay_prompt_{slot}']):return True
+    provider=svc.providers.get(settings()['roleplay_provider'])
+    if not provider or not provider.key or not provider.model:
+        if bot.nexus_roleplay_notice(m):await say('El proveedor de Roleplay no está configurado.')
+        return True
+    from nexus_commerce import load,save,wallet,refund_ai
+    ticket=None;reserved=False
+    try:
+        svc.reserve(scope);reserved=True
+        d=load();w=wallet(d,m.author.id)
+        if w.get('credits',0)<1:raise AIError('Necesitas al menos un crédito IA para Roleplay.')
+        w['credits']-=1;save(d);ticket=('credits',str(m.author.id))
+        instructions='Actúa en un roleplay ficticio. No ejecutas acciones reales ni accedes a datos privados. No pidas credenciales. Mantén contenido apropiado para una comunidad general. Personaje y escena: '+c[f'roleplay_prompt_{slot}']
+        # Separate provider and history. Never modify the regular global engine.
+        history=getattr(bot,'nexus_roleplay_history',{});entry=history.get(scope);stamp=time.monotonic()
+        prev=entry[2] if entry and stamp-entry[0]<600 and entry[1]==(provider.name,instructions) else []
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30,connect=5)) as session:
+            answer,_,_=await svc.request(session,provider,[{'role':'system','content':instructions}]+prev+[{'role':'user','content':prompt}])
+        history[scope]=(stamp,(provider.name,instructions),(prev+[{'role':'user','content':prompt},{'role':'assistant','content':answer[:2000]}])[-6:]);bot.nexus_roleplay_history=history
+        while len(history)>300:history.pop(next(iter(history)))
+        ticket=None;await say(answer)
+    except asyncio.CancelledError:
+        if ticket:refund_ai(ticket)
+        raise
+    except AIError as exc:
+        if ticket:refund_ai(ticket)
+        if bot.nexus_roleplay_notice(m):await say(str(exc))
+    except Exception as exc:
+        if ticket:refund_ai(ticket)
+        LOG.warning('Roleplay failed: %s',type(exc).__name__)
+        if bot.nexus_roleplay_notice(m):await say('Roleplay no está disponible temporalmente.')
+    finally:
+        if reserved:svc.active.discard(scope)
+    return True
+
+def install(bot,maintenance):
+    import discord
+    from discord.ext import commands
+    bot.nexus_maintenance_state=maintenance
+    notices={}
+    def notice(m):
+        key=(m.guild.id,m.author.id);now=time.monotonic()
+        if now-notices.get(key,-1e9)<30:return False
+        notices[key]=now
+        if len(notices)>1000:notices.pop(next(iter(notices)))
+        return True
+    bot.nexus_roleplay_notice=notice
+    @bot.hybrid_command(name='freegames_now',description='Consulta juegos gratuitos activos')
+    async def freegames_now(ctx):
+        if not settings()['freegames'] or maintenance():return await ctx.send('Free Game Watch está desactivado temporalmente.',ephemeral=True)
+        if ctx.interaction and not ctx.interaction.response.is_done():await ctx.defer()
+        rows=await games_now()
+        if not rows:return await ctx.send('No hay ofertas verificadas disponibles o las fuentes están temporalmente fuera de servicio.')
+        e=discord.Embed(title='✦ Juegos gratuitos ahora',description='Consulta las condiciones y disponibilidad regional.',color=0x87BBA2)
+        for game in rows[:10]:e.add_field(name=game['title'],value=f'[{game["store"]}]({game["url"]})'+(f' · Hasta <t:{int(game["end"])}:R>' if game['end'] else ''),inline=False)
+        await ctx.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
+
+async def boost(bot,b,a):
+    import discord
+    if b.premium_since or not a.premium_since or a.bot:return
+    if not getattr(bot,'nexus_initialized',False):return
+    c=get_cfg(bot,a.guild);ch=a.guild.get_channel(c['boost_notice_channel'] or 0)
+    if c['boost_notice_enabled'] and permitted(ch,a.guild):
+        await ch.send(f'✦ ¡Gracias por impulsar **{discord.utils.escape_markdown(a.guild.name)}**, {a.mention}!\nTu boost ayuda a que esta comunidad siga creciendo. 💚',allowed_mentions=discord.AllowedMentions(everyone=False,roles=False,users=[a],replied_user=False))
+
+# Lifetime milestones. Preserve the previous reaction record schema verbatim.
+ACHIEVEMENTS={
+    'reactions':({5:10,25:20,100:40},3,'Reaccionaste a {count} mensajes distintos'),
+    'messages':({25:10,100:25,500:50},15,'Enviaste {count} mensajes'),
+    'replies':({5:10,25:20,100:40},20,'Respondiste a {count} mensajes distintos'),
+    'edits':({5:5,20:10,50:20},60,'Editaste {count} mensajes distintos'),
+}
+
+def achievement_label(kind,count):
+    return ACHIEVEMENTS[kind][2].format(count=count)
+
+def advance_achievement(row,uid,kind,event_id,now,digest=None):
+    """Pure synchronous transition; the caller saves counters and XP together.
+    Keep every counted ID up to the final milestone, including across restarts.
+    No message content is persisted. Existing reaction counts remain unchanged.
+    """
+    milestones,cooldown,_=ACHIEVEMENTS[kind]
+    users=row.setdefault('achievement_reactions' if kind=='reactions' else 'achievement_'+kind,{})
+    record=users.setdefault(str(uid),{'ids':[],'count':0,'last':0})
+    if record['count']>=max(milestones) or str(event_id) in record['ids'] or now-record['last']<cooldown:return None
+    if digest and digest==record.get('digest'):return None
+    record['ids'].append(str(event_id));record['count']+=1;record['last']=now
+    if digest:record['digest']=digest
+    count=record['count']
+    return count,milestones.get(count,0)
+
+def activity_events(message,before=None):
+    """Recognize real text activity, not embed refreshes or repeated edits.
+    Replies count only when Discord supplied the referenced human message.
+    """
+    import discord
+    if getattr(message,'webhook_id',None) or message.author.bot:return []
+    body=' '.join((message.content or '').casefold().split())
+    if len(body)<3:return []
+    digest=hashlib.sha256(body.encode('utf-8')).hexdigest()
+    if before is not None:
+        old=' '.join((before.content or '').casefold().split())
+        if old==body or (discord.utils.utcnow()-message.created_at).total_seconds()>86400:return []
+        return [('edits',message.id,digest)]
+    if message.type not in (discord.MessageType.default,discord.MessageType.reply):return []
+    events=[('messages',message.id,digest)]
+    ref=getattr(message,'reference',None);target=getattr(ref,'resolved',None) or getattr(ref,'cached_message',None)
+    if (message.type==discord.MessageType.reply and isinstance(target,discord.Message)
+            and target.guild==message.guild and target.channel.id==message.channel.id
+            and not target.author.bot and target.author.id!=message.author.id):
+        events.append(('replies',target.id,digest))
+    return events
+
+async def award_activity(bot,g,m,ch,events):
+    from nexus_v14 import runtime,save_runtime,cfg,level_for,apply_level_rewards,announce_level
+    if not getattr(bot,'nexus_initialized',False) or not g or not m or m.bot or m.guild!=g or m.is_timed_out():return
+    c=get_cfg(bot,g)
+    if not c['achievements_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')) or not permitted(ch,g) or not ch.permissions_for(g.default_role).view_channel:return
+    if c.get('captcha') and str(c.get('captcha_channel'))==str(ch.id):return
+    s=cfg(bot,g).get('levels',{})
+    if not s.get('enabled') or (s.get('allow_channels') and str(ch.id) not in s['allow_channels']) or str(ch.id) in s.get('ignore_channels',[]) or any(str(r.id) in s.get('ignore_roles',[]) for r in m.roles):return
+    events=[e for e in events if c.get('achievements_'+e[0],True)]
+    if not events:return
+    row=runtime(g.id);now=time.time();earned=[];changed=False
+    for kind,event_id,digest in events:
+        result=advance_achievement(row,m.id,kind,event_id,now,digest)
+        if result is None:continue
+        changed=True;count,reward=result
+        if reward:earned.append((kind,count,reward))
+    if not changed:return
+    old=new=xp=0
+    if earned:
+        x=row.setdefault('xp',{}).setdefault(str(m.id),{'xp':0,'last':0,'last_voice':0})
+        old=level_for(x['xp']);x['xp']+=sum(e[2] for e in earned);xp=x['xp'];new=level_for(xp)
+    # No await between load, increment and save: same single writer as normal XP.
+    save_runtime(g.id,row)
+    if not earned:return
+    dest=g.get_channel(c['achievements_channel'] or 0) or ch
+    if not permitted(dest,g):dest=ch
+    for kind,count,reward in earned:
+        try:await achievement_notice(dest,m,c,count,reward,kind)
+        except Exception:LOG.exception('Achievement delivery failed guild=%s',g.id)
+    if new>old:
+        await apply_level_rewards(m,s,new)
+        target=g.get_channel(int(s['channel'])) if s.get('channel') else dest
+        if permitted(target,g):await announce_level(bot,target,m,old,new,xp)
+
+async def reaction(bot,payload):
+    g=bot.get_guild(payload.guild_id or 0)
+    if not g:return
+    await award_activity(bot,g,getattr(payload,'member',None),g.get_channel(payload.channel_id),[('reactions',payload.message_id,None)])
+
+async def message_activity(bot,message,before=None):
+    if not message.guild or not get_cfg(bot,message.guild)['achievements_enabled']:return
+    events=activity_events(message,before)
+    if events:await award_activity(bot,message.guild,message.author,message.channel,events)
+
+def achievement_card(name,avatar,count,reward,kind='reactions'):
+    from PIL import Image,ImageDraw,ImageFilter
+    from nexus_member_cards import circle_avatar,load_image
+    from nexus_unicode_cards import textfit
+    im=Image.new('RGB',(1000,360),'#101816');a=Image.new('RGBA',im.size);d=ImageDraw.Draw(a);d.ellipse((-180,-180,620,480),fill=(43,106,78,160));im=Image.alpha_composite(im.convert('RGBA'),a.filter(ImageFilter.GaussianBlur(95)));d=ImageDraw.Draw(im);d.rounded_rectangle((12,12,987,347),radius=30,outline='#688D7B',width=2);circle_avatar(im,load_image(avatar,(220,220)),name,48,70,220);d=ImageDraw.Draw(im);textfit(d,'NEXUS / ACHIEVEMENT UNLOCKED',(315,62),620,22,'#9DD6B6',True);textfit(d,name,(315,132),640,52,'white',True);textfit(d,achievement_label(kind,count),(315,207),640,33,'#DFEAE4');d.rounded_rectangle((315,252,940,312),radius=24,fill='#203D30');textfit(d,f'+{reward} XP  ·  LOGRO DESBLOQUEADO',(627,282),590,27,'#B4E8C6',True,'mm');out=io.BytesIO();im.convert('RGB').save(out,'PNG');return out.getvalue()
+async def achievement_notice(dest,m,c,count,reward,kind='reactions'):
+    import discord
+    from nexus_rank_card import avatar_bytes
+    from nexus_embed_studio import validate_upload
+    avatar=await avatar_bytes(m);raw=await asyncio.to_thread(achievement_card,m.display_name,avatar,count,reward,kind);file=discord.File(io.BytesIO(raw),filename='nexus-achievement.png');extra=None
+    mention=discord.AllowedMentions(everyone=False,roles=False,users=[m],replied_user=False)
+    body=f'✦ ¡Logro desbloqueado, {m.mention}! {achievement_label(kind,count)}. **+{reward} XP**.'
+    try:
+        if c.get('achievements_upload'):
+            data=validate_upload(c['achievements_upload']);ext='gif' if data.startswith(b'GIF') else 'png' if data.startswith(b'\x89PNG') else 'jpg';extra=discord.File(io.BytesIO(data),filename='nexus-achievement-banner.'+ext)
+        url=https(c.get('achievements_banner'));files=[file]+([extra] if extra else [])
+        if not dest.permissions_for(m.guild.me).attach_files:files=[]
+        if c['achievements_mode']=='embed' and dest.permissions_for(m.guild.me).embed_links:
+            e=discord.Embed(title='✦ Nuevo logro',description=f'{achievement_label(kind,count)}\n**+{reward} XP**',color=0x87BBA2);e.set_thumbnail(url=m.display_avatar.url)
+            if files:e.set_image(url='attachment://nexus-achievement.png')
+            embeds=[e]
+            if (extra and files) or url:
+                banner=discord.Embed(color=0x87BBA2);banner.set_image(url='attachment://'+extra.filename if extra and files else url);embeds.append(banner)
+            await dest.send(content=m.mention,embeds=embeds,files=files,allowed_mentions=mention)
+        else:await dest.send(content=body+('\n'+url if url else ''),files=files,allowed_mentions=mention)
+    finally:
+        file.close()
+        if extra:extra.close()

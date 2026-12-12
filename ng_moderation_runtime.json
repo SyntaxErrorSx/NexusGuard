@@ -1,0 +1,73 @@
+{
+  "warn_db": {},
+  "alts_detectados": {
+    "1518751703019552948": [
+      {
+        "ts": "2026-11-27T01:07:11.809586+00:00",
+        "nivel": "🟢 Bajo",
+        "puntos": 25,
+        "razones": [
+          "Sin roles asignados",
+          "Se unió hace menos de 24 horas"
+        ],
+        "member_id": 1102153822513659934,
+        "member_name": "vergota"
+      },
+      {
+        "ts": "2026-11-27T17:30:52.607567+00:00",
+        "nivel": "🟡 Medio",
+        "puntos": 50,
+        "razones": [
+          "Sin avatar personalizado",
+          "Sin roles asignados",
+          "Se unió hace menos de 24 horas",
+          "Nombre con muchos números al final"
+        ],
+        "member_id": 1443696849344004146,
+        "member_name": "4bandonadoxx_x_69677"
+      }
+    ],
+    "1557441955259228160": [
+      {
+        "ts": "2026-11-27T17:30:43.411353+00:00",
+        "nivel": "🟡 Medio",
+        "puntos": 50,
+        "razones": [
+          "Sin avatar personalizado",
+          "Sin roles asignados",
+          "Se unió hace menos de 24 horas",
+          "Nombre con muchos números al final"
+        ],
+        "member_id": 1443696849344004146,
+        "member_name": "4bandonadoxx_x_69677"
+      }
+    ],
+    "1575711354545766452": [
+      {
+        "ts": "2026-11-27T04:36:07.275141+00:00",
+        "nivel": "🟢 Bajo",
+        "puntos": 25,
+        "razones": [
+          "Sin roles asignados",
+          "Se unió hace menos de 24 horas"
+        ],
+        "member_id": 1308111735760097283,
+        "member_name": "_nyx_uk"
+      },
+      {
+        "ts": "2026-11-27T17:30:30.875799+00:00",
+        "nivel": "🟡 Medio",
+        "puntos": 50,
+        "razones": [
+          "Sin avatar personalizado",
+          "Sin roles asignados",
+          "Se unió hace menos de 24 horas",
+          "Nombre con muchos números al final"
+        ],
+        "member_id": 1443696849344004146,
+        "member_name": "4bandonadoxx_x_69677"
+      }
+    ]
+  },
+  "apelaciones_cooldown": {}
+}

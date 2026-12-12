@@ -1,0 +1,625 @@
+{
+  "timestamp": "2026-11-26T19:37:38.269164+00:00",
+  "canales": [
+    {
+      "id": 1176924140872155147,
+      "name": "RANGOS Y BENEFICIOS",
+      "type": "category",
+      "position": 10
+    },
+    {
+      "id": 1197016481272184903,
+      "name": "tickets tienda",
+      "type": "category",
+      "position": 5
+    },
+    {
+      "id": 1186772490672930892,
+      "name": "VC MEDIA",
+      "type": "voice",
+      "position": 1
+    },
+    {
+      "id": 1485293071766913207,
+      "name": "general-yoander_z_38957",
+      "type": "text",
+      "position": 40
+    },
+    {
+      "id": 1196978416944168981,
+      "name": "info staff",
+      "type": "category",
+      "position": 12
+    },
+    {
+      "id": 1176606956144836661,
+      "name": "\ud83d\udcf3\u2506\u0262\u1d07\u0274\u1d07\u0280\u1d00\u029f",
+      "type": "voice",
+      "position": 2
+    },
+    {
+      "id": 1196979013554557008,
+      "name": "\ud83d\udcc4\u2506\u1d1b\u026a\u1d07\u1d0d\u1d18\u1d0fs-\u1d05\u1d07-\u0299\u1d00\u0274",
+      "type": "text",
+      "position": 33
+    },
+    {
+      "id": 1494462375749746738,
+      "name": "general-acostiny",
+      "type": "text",
+      "position": 46
+    },
+    {
+      "id": 1487627709495644230,
+      "name": "reporte-pino6x6y8f1eyt",
+      "type": "text",
+      "position": 42
+    },
+    {
+      "id": 1510390706261200896,
+      "name": "tienda-spectral_lynx",
+      "type": "text",
+      "position": 48
+    },
+    {
+      "id": 1176923073681817691,
+      "name": "\ud83d\udcab\u2506\u1d04\u1d0f\u1d0d\u1d0f_\u1d0a\u1d1c\u0262\u1d00\u0280",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1196978612218368090,
+      "name": "\ud83d\udd11\u2506\u1d1b\u026a\u1d04\u1d0b\u1d07\u1d1bs-\u026a\u0274\u0493\u1d0f",
+      "type": "text",
+      "position": 32
+    },
+    {
+      "id": 1197016400426979449,
+      "name": "tickets reporte bug",
+      "type": "category",
+      "position": 8
+    },
+    {
+      "id": 1187148699202228314,
+      "name": "beneficios-boost",
+      "type": "text",
+      "position": 23
+    },
+    {
+      "id": 1182357297876447373,
+      "name": "tickets & soporte",
+      "type": "category",
+      "position": 3
+    },
+    {
+      "id": 1464911457899511828,
+      "name": "\ud83d\udcfc\u2506media-musica",
+      "type": "text",
+      "position": 10
+    },
+    {
+      "id": 1187142365132116119,
+      "name": "Boost",
+      "type": "category",
+      "position": 9
+    },
+    {
+      "id": 1176606955993829471,
+      "name": "\ud83d\udc4b\ud83c\udffc\uff5c\u0299\u026a\u1d07\u0274\u1d20\u1d07\u0274\u026a\u1d05\u1d00",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1187147154804965426,
+      "name": "tutorial-boost",
+      "type": "text",
+      "position": 24
+    },
+    {
+      "id": 1176615550751871056,
+      "name": "\ua731\u1d1b\u1d00\ua730\ua730\ua731\ud83d\udea8",
+      "type": "voice",
+      "position": 4
+    },
+    {
+      "id": 1176606955993829469,
+      "name": "\ud83d\udce2\u2506\u1d00\u0274\u1d1c\u0274\u1d04\u026a\u1d0f\ua731",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1464373764350415133,
+      "name": "\ud83e\uddf7\u2506\u1d04\u1d0f\u1d0d\u1d0f_\u1d07\u0274\u1d1b\u0280\u1d00\u0280\u2049",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "id": 1186751861861138482,
+      "name": "chat-youtuber\ud83d\udfe5",
+      "type": "text",
+      "position": 27
+    },
+    {
+      "id": 1176606955993829470,
+      "name": "INFO",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1187600478486417449,
+      "name": "Eventos",
+      "type": "stage_voice",
+      "position": 0
+    },
+    {
+      "id": 1482174431861145700,
+      "name": "\ud83d\udcec\u2506sugerencias\u2022",
+      "type": "forum",
+      "position": 9
+    },
+    {
+      "id": 1187185693290659850,
+      "name": "\ud83d\udcee\u2506invitaciones",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1541263130682982472,
+      "name": "general-angeel009",
+      "type": "text",
+      "position": 50
+    },
+    {
+      "id": 1186753095292682373,
+      "name": "\ud83c\udfa5\u2506videos",
+      "type": "text",
+      "position": 26
+    },
+    {
+      "id": 1197016296404029461,
+      "name": "tickets reporte",
+      "type": "category",
+      "position": 7
+    },
+    {
+      "id": 1196679251068469338,
+      "name": "comunidad",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1197003346024857620,
+      "name": "VC STAFF",
+      "type": "category",
+      "position": 13
+    },
+    {
+      "id": 1464142926522093702,
+      "name": "\ud83d\udcf3\u2506\u300eproximity\u3010\ud83c\udfa4\u3011\ud835\udc0c\ud835\udc08\ud835\udc0d\ud835\udc04\ud835\udc02\ud835\udc11\ud835\udc00\ud835\udc05\ud835\udc13\u300f",
+      "type": "voice",
+      "position": 3
+    },
+    {
+      "id": 1490917315871641853,
+      "name": "reporte-eliecer_ns",
+      "type": "text",
+      "position": 45
+    },
+    {
+      "id": 1186736533206737077,
+      "name": "\ud83d\udcf7\u2506req-media",
+      "type": "text",
+      "position": 25
+    },
+    {
+      "id": 1197016347834593373,
+      "name": "tickets reportes staff",
+      "type": "category",
+      "position": 6
+    },
+    {
+      "id": 1197283003936813179,
+      "name": "\ud83d\udce4\u2506s\u1d1c\u0262\u1d07\u0280\u1d07\u0274\u1d04\u026a\u1d00s-s\u1d1b\u1d00\u0493\u0493",
+      "type": "text",
+      "position": 31
+    },
+    {
+      "id": 1500319212936106128,
+      "name": "general-natalsad262409",
+      "type": "text",
+      "position": 47
+    },
+    {
+      "id": 1486557161189277716,
+      "name": "trabajo",
+      "type": "voice",
+      "position": 5
+    },
+    {
+      "id": 1188179187358511195,
+      "name": "\ud83d\udcd2\u2506plantilla",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1196979203917238342,
+      "name": "\ud83d\udd14\u2506\u1d04\u1d0f\u1d0d\u1d0f-\u1d0d\u1d0f\u1d05\u1d07\u0280\u1d00\u0280",
+      "type": "text",
+      "position": 34
+    },
+    {
+      "id": 1197004711497314404,
+      "name": "\ud83c\udfab\u2506tickets",
+      "type": "text",
+      "position": 13
+    },
+    {
+      "id": 1199383679328329808,
+      "name": "\ud83d\udcd6\u2506\u0280\u1d07\u0262\u029f\u1d00\ua731",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1187922181330571264,
+      "name": "\ud83d\udc6e\u2506\u1d04\u029c\u1d00\u1d1b-\u1d00\u1d05\u1d0d\u026a\u0274-\u1d0f\u1d21\u0274\u1d07\u0280",
+      "type": "text",
+      "position": 36
+    },
+    {
+      "id": 1182357892196745256,
+      "name": "\ud83e\udde9\u2506soporte-chat",
+      "type": "text",
+      "position": 14
+    },
+    {
+      "id": 1186752395129147443,
+      "name": "chat-stremer\ud83d\udfe3",
+      "type": "text",
+      "position": 28
+    },
+    {
+      "id": 1197329986135269396,
+      "name": "\ud83d\udce2\u2506\u1d00\u0274\u1d1c\u0274\u1d04\u026a\u1d0fs-s\u1d1b\u1d00\u0493\u0493",
+      "type": "text",
+      "position": 29
+    },
+    {
+      "id": 1483624121123213434,
+      "name": "NOTIFICACIONES",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1485293469764419699,
+      "name": "general-marcoantoniosaltomolina_86173",
+      "type": "text",
+      "position": 41
+    },
+    {
+      "id": 1483624531732988036,
+      "name": "\ud83c\udfa5\u2502nuevos-videos",
+      "type": "text",
+      "position": 12
+    },
+    {
+      "id": 1182355668229955654,
+      "name": "\ud83d\udcac\u2506\u1d04\u029c\u1d00\u1d1b-s\u1d1b\u1d00\u0493\u0493",
+      "type": "text",
+      "position": 30
+    },
+    {
+      "id": 1196979133322887208,
+      "name": "\ud83d\udcc3\u2506s\u1d00\u0274\u1d04\u026a\u1d0f\u0274\u1d07s",
+      "type": "text",
+      "position": 35
+    },
+    {
+      "id": 1197005319876923392,
+      "name": "logs",
+      "type": "text",
+      "position": 15
+    },
+    {
+      "id": 1512983381711917247,
+      "name": "general-rimurutempest11",
+      "type": "text",
+      "position": 49
+    },
+    {
+      "id": 1176606956144836660,
+      "name": "\u3010\ud83d\udcde\u3011VC general",
+      "type": "category",
+      "position": 11
+    },
+    {
+      "id": 1483624462103613516,
+      "name": "\ud83d\udd34\u2502streams-en-vivo",
+      "type": "text",
+      "position": 11
+    },
+    {
+      "id": 1187895013129068624,
+      "name": "\ud83d\uded2\u2506info-tienda",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1197227575299297412,
+      "name": "\ud83d\udcd6\u2506\u1d04\u1d0f\u1d0d\u1d00\u0274\u1d05\u1d0fs-s\u1d1b\u1d00\u0493\u0493",
+      "type": "text",
+      "position": 37
+    },
+    {
+      "id": 1197016255400529940,
+      "name": "tickets generales",
+      "type": "category",
+      "position": 4
+    },
+    {
+      "id": 1488044108667686912,
+      "name": "general-eliecer_ns",
+      "type": "text",
+      "position": 44
+    },
+    {
+      "id": 1187164115085561936,
+      "name": "booster\ud83d\udc8e",
+      "type": "text",
+      "position": 22
+    },
+    {
+      "id": 1176606955993829477,
+      "name": "\ud83d\udcac\u2506general",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1199027441952366592,
+      "name": "\ud83d\udcdcreglas-staff",
+      "type": "text",
+      "position": 38
+    }
+  ],
+  "roles": [
+    {
+      "id": 1503989615227572277,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1483627714790555781,
+      "name": "NotifyMe",
+      "color": 0,
+      "permissions": 805751808
+    },
+    {
+      "id": 1464907792879058993,
+      "name": "Lara\u2728",
+      "color": 0,
+      "permissions": 279176400136
+    },
+    {
+      "id": 1464365536606556212,
+      "name": "Koya",
+      "color": 0,
+      "permissions": 7627857622199543
+    },
+    {
+      "id": 1464146885433491459,
+      "name": "SKOICE",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1252334604795248777,
+      "name": "TikTok",
+      "color": 0,
+      "permissions": 4614622690611027
+    },
+    {
+      "id": 1199010769036124241,
+      "name": "Embed Generator",
+      "color": 0,
+      "permissions": 536871936
+    },
+    {
+      "id": 1197014034650759218,
+      "name": "tickets de reporte a staff",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1197014033220505660,
+      "name": "tickets de reporte",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1197014028971671635,
+      "name": "tickets de bugs",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1197005683942502481,
+      "name": "tickets de tienda",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1197005691760689212,
+      "name": "tickets generales",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1196576666701537362,
+      "name": "Suggester",
+      "color": 0,
+      "permissions": 6755795383872592
+    },
+    {
+      "id": 1187185564169031770,
+      "name": "Invite Tracker",
+      "color": 0,
+      "permissions": 6755399709861984
+    },
+    {
+      "id": 1184577002188054669,
+      "name": "Muted",
+      "color": 9936031,
+      "permissions": 0
+    },
+    {
+      "id": 1182354880233492556,
+      "name": "Zira",
+      "color": 0,
+      "permissions": 6755399709846592
+    },
+    {
+      "id": 1182791500652879975,
+      "name": "Tebex",
+      "color": 0,
+      "permissions": 2617379847
+    },
+    {
+      "id": 1182360552643768352,
+      "name": "Guild Manager",
+      "color": 0,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955511496831,
+      "name": "\ud83d\ude4d\u200d\u2642\ufe0f\u2506\u300c  Usuario \u300d",
+      "color": 5366968,
+      "permissions": 5089539690049
+    },
+    {
+      "id": 1187060535187996793,
+      "name": "\u2506\u300c  Server Booster \u300d",
+      "color": 16023551,
+      "permissions": 40672505487169
+    },
+    {
+      "id": 1176606955536658525,
+      "name": "\u2506\u300c  Hermes \u300d",
+      "color": 3447003,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955536658523,
+      "name": "\u2506\u300c  Ares \u300d",
+      "color": 12986151,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955536658527,
+      "name": "\u2506\u300c  Poseid\u00f3n \u300d",
+      "color": 1752220,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955536658526,
+      "name": "\u2506\u300c  Hera \u300d",
+      "color": 15844367,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955536658522,
+      "name": "\u2506\u300c Zeus \u300d",
+      "color": 16711873,
+      "permissions": 0
+    },
+    {
+      "id": 1186748616199643146,
+      "name": "\ud83c\udfa5\u2506\u300c Streamer \u300d",
+      "color": 9044137,
+      "permissions": 128267255600961
+    },
+    {
+      "id": 1186745787066089554,
+      "name": "\u25b6\ufe0f\u2506\u300c  TikToker \u300d",
+      "color": 524802,
+      "permissions": 127992377691969
+    },
+    {
+      "id": 1186747077108183100,
+      "name": "\ud83d\udd34\u2506\u300c  YouTuber \u300d",
+      "color": 16711680,
+      "permissions": 128542033366849
+    },
+    {
+      "id": 1176606955511496830,
+      "name": "\ud83e\udd16\u2506\u300c  Bots \u300d",
+      "color": 16777215,
+      "permissions": 7316146075729919
+    },
+    {
+      "id": 1196682861319819344,
+      "name": "\ud83d\udee0\ufe0f\u2506\u300c  Pre-Helper \u300d",
+      "color": 1014744,
+      "permissions": 0
+    },
+    {
+      "id": 1176606955511496832,
+      "name": "\ud83d\udee0\ufe0f\u2506\u300c  Helper \u300d",
+      "color": 39935,
+      "permissions": 89208688856769
+    },
+    {
+      "id": 1196683058103984128,
+      "name": "\ud83d\udee1\ufe0f\u2506\u300c  Staff \u300d",
+      "color": 4696639,
+      "permissions": 0
+    },
+    {
+      "id": 1196683059316142131,
+      "name": "\ud83d\udee1\ufe0f\u2506\u300c  J Staff \u300d",
+      "color": 3066993,
+      "permissions": 0
+    },
+    {
+      "id": 1186739408523755710,
+      "name": "\u2506\u300c  Staff \u300d",
+      "color": 10038562,
+      "permissions": 76590238457414
+    },
+    {
+      "id": 1196686160840380466,
+      "name": "\ud83d\udcbc\u2506\u300c  Mod \u300d",
+      "color": 12645957,
+      "permissions": 0
+    },
+    {
+      "id": 1196686343825272873,
+      "name": "\ud83d\udcbb\u2506\u300c  Developer \u300d",
+      "color": 6805723,
+      "permissions": 8
+    },
+    {
+      "id": 1196686316549718076,
+      "name": "\ud83d\uddc2\ufe0f\u2506\u300c  Admin\u300d",
+      "color": 9388273,
+      "permissions": 6867000659259087
+    },
+    {
+      "id": 1500311680909967402,
+      "name": "\ud83d\udcbc\u2506\u300c  Manager \u300d",
+      "color": 15844367,
+      "permissions": 6867000659259079
+    },
+    {
+      "id": 1196692431148679169,
+      "name": "\u2694\ufe0f\u2506\u300c  Co-Owner\u300d",
+      "color": 16711680,
+      "permissions": 8
+    },
+    {
+      "id": 1176606955536658528,
+      "name": "\ud83d\udc51\u2506\u300c  Owner\u300d",
+      "color": 16711680,
+      "permissions": 7316146075729919
+    }
+  ]
+}

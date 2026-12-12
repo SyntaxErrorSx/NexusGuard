@@ -1,0 +1,12 @@
+{% macro cards(products, category) %}
+<div class="ngc-grid">
+{% for key,p in products.items() if p.category==category and p.enabled %}
+<article class="ngc-product {% if key in ('server_ii','pack_ii','ai_dreamer','ai_business','bits1000') %}ngc-featured{% endif %}">
+<div class="ngc-product-top"><span class="ngc-symbol">{% if p.bits %}◈{% elif p.ai or p.credits %}✧{% elif category=='server' %}♜{% elif category=='pack' %}♛{% else %}✦{% endif %}</span>{% if p.discount_now %}<span class="ngc-discount">−{{ p.discount_now }}%</span>{% endif %}</div>
+<img class="ngc-bits-banner" loading="lazy" src="/static/commerce-banners/{{ key }}.gif" alt="{{ p.name }}">
+<small class="kicker">{% if category=='server' %}PARA TU COMUNIDAD{% elif category=='pack' %}NEXUS SIGNATURE{% elif category=='ai' %}INTELIGENCIA ARTIFICIAL{% elif category=='store' %}PAGO ÚNICO{% elif category=='annual' %}EDICIÓN ANUAL{% else %}MEMBRESÍA PERSONAL{% endif %}</small><h3>{{ p.name }}</h3>
+<ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}{% if category=='personal' %}<li>{{ p.slots }} servidores vinculables</li>{% if key=='eternity' %}<li>300 consultas IA por ciclo de 30 días</li>{% endif %}{% endif %}</ul>
+<div class="ngc-price"><strong>{{ p.price|replace('.',',') }} US$</strong> <small>{% if p.months %}/ mes{% elif p.days==365 %}/ año{% else %}pago único{% endif %}</small></div>{% if p.discount_now %}<div class="ngc-old"><s>{{ p.original|replace('.',',') }} US$</s> · Ahorras {{ p.discount_now }}%</div>{% endif %}
+<div class="ngc-actions">{% if user %}<a class="btn primary" href="/pagos?producto={{ key }}">Solicitar</a><a class="btn" href="/pagos?producto={{ key }}&amp;regalo=1">Regalar ↗</a>{% else %}<a class="btn primary" href="/login" {% if category=='annual' %}data-annual-buy="{{ key }}"{% endif %}>Entrar con Discord</a>{% endif %}</div>
+</article>{% endfor %}</div>
+{% endmacro %}

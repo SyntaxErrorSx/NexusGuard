@@ -1,0 +1,15 @@
+{
+  "1308111735760097283": {
+    "lang": "es",
+    "zone": "America/Bogota",
+    "theme": "black",
+    "accent": "gold",
+    "connections": {
+      "kick": {
+        "id": "108913505",
+        "name": "ShittyWorlds",
+        "verified_at": 1795808257
+      }
+    }
+  }
+}

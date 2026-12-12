@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'commerce_cards.html' import cards with context %}{% block title %}NexusGuard · Premium Club{% endblock %}{% block content %}
+<main class="wrap panel premium-page">{% if dashboard_guild is defined %}<a class="btn" href="/server/{{ dashboard_guild.id }}#principal">← Volver al panel</a>{% endif %}{% include 'premium_content.html' %}</main>{% endblock %}

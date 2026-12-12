@@ -1,0 +1,139 @@
+{
+  "timestamp": "2026-11-26T19:37:38.272190+00:00",
+  "canales": [
+    {
+      "id": 1508605396066238504,
+      "name": "texto",
+      "type": "category",
+      "position": 1
+    },
+    {
+      "id": 1508605396066238506,
+      "name": "bienvenidas",
+      "type": "text",
+      "position": 0
+    },
+    {
+      "id": 1508615213060980837,
+      "name": "f gore",
+      "type": "category",
+      "position": 2
+    },
+    {
+      "id": 1508615287992352839,
+      "name": "videos",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "id": 1508617111856218144,
+      "name": "fotos",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "id": 1508618290182750388,
+      "name": "chat-\ud83c\uddf2\ud83c\uddfd",
+      "type": "text",
+      "position": 4
+    },
+    {
+      "id": 1508618580005097573,
+      "name": "chat-\ud83c\uddfb\ud83c\uddea",
+      "type": "text",
+      "position": 5
+    },
+    {
+      "id": 1508619070730145903,
+      "name": "chat-\ud83c\uddfa\ud83c\uddf2",
+      "type": "text",
+      "position": 6
+    },
+    {
+      "id": 1508620076633555085,
+      "name": "global\ud83c\udf10",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "id": 1508620757805043752,
+      "name": "aprobacion",
+      "type": "category",
+      "position": 0
+    },
+    {
+      "id": 1508620884250857562,
+      "name": "verificacion",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "id": 1508633806830305481,
+      "name": "formato",
+      "type": "text",
+      "position": 2
+    }
+  ],
+  "roles": [
+    {
+      "id": 1513967830285156423,
+      "name": "CRIMSON GUARD",
+      "color": 0,
+      "permissions": 8
+    },
+    {
+      "id": 1508639234100166730,
+      "name": "carl-bot",
+      "color": 0,
+      "permissions": 573242775563510
+    },
+    {
+      "id": 1508638629566742548,
+      "name": "Desverificado",
+      "color": 4718592,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508619441573728409,
+      "name": "Nekotina",
+      "color": 0,
+      "permissions": 399431429375
+    },
+    {
+      "id": 1508637990543556720,
+      "name": "Venezuela",
+      "color": 15844367,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508638454194376816,
+      "name": "United States",
+      "color": 8672255,
+      "permissions": 0
+    },
+    {
+      "id": 1508633326452211834,
+      "name": "M\u00e9xico",
+      "color": 16711680,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508613073152512143,
+      "name": "miembros fg",
+      "color": 10038562,
+      "permissions": 1720707884502593
+    },
+    {
+      "id": 1508613790164320386,
+      "name": "Gr fg",
+      "color": 5308416,
+      "permissions": 0
+    },
+    {
+      "id": 1508613251389325489,
+      "name": "Administrador fg",
+      "color": 6655,
+      "permissions": 1721826618638335
+    }
+  ]
+}
