@@ -23,15 +23,17 @@ def https(v):
     except ValueError:return None
 
 def global_status(bot):
-    return {**settings(),'providers':bot.nexus_ai.provider_status()['providers']}
+    # Keep the former saved roleplay preference for compatibility, but the
+    # effective engine is now strictly global, including maintenance.
+    return {**settings(),'roleplay_provider':bot.nexus_ai.selected(),'providers':bot.nexus_ai.provider_status()['providers']}
 async def global_save(bot,uid,p):
     from nexus_owner_panel import require_owner
     require_owner(uid)
     if set(p)!={'action','freegames','roleplay_provider'} or type(p['freegames']) is not bool:raise ValueError('Configuración inválida.')
-    name=p['roleplay_provider'];provider=bot.nexus_ai.providers.get(name) if isinstance(name,str) else None
-    if not provider:raise ValueError('Proveedor inválido.')
-    if name!=settings()['roleplay_provider'] and not (provider.key and provider.model):raise ValueError('Configura la clave y modelo del proveedor de Roleplay.')
-    atomic_json(GLOBAL,{'freegames':p['freegames'],'roleplay_provider':name})
+    name=p['roleplay_provider']
+    if not isinstance(name,str) or name not in (*bot.nexus_ai.providers,'off'):raise ValueError('Proveedor inválido.')
+    # Do not allow an old browser or community form to override the engine.
+    atomic_json(GLOBAL,{**settings(),'freegames':p['freegames']})
     result=global_status(bot)
     result['cloud_pending']=bool(getattr(getattr(bot,'storage',None),'enabled',False)) and not await bot.storage_checkpoint()
     return result
@@ -141,6 +143,8 @@ async def roleplay(bot,m):
     import discord,re
     from nexus_v12 import rank
     from nexus_ai import AIError,SECRET
+    svc=bot.nexus_ai
+    if not svc.enabled:return False  # Explicit requests reach normal maintenance handler; ordinary chat is untouched.
     c=get_cfg(bot,m.guild)
     if not c['roleplay_enabled']:return False
     slot=next((n for n in range(1,4) if str(c[f'roleplay_channel_{n}'])==str(m.channel.id)),None)
@@ -150,15 +154,15 @@ async def roleplay(bot,m):
     prompt=re.sub(rf'<@!?{bot.user.id}>','',m.content or '').strip()
     from nexus_v142_guard import credential_kind
     if not prompt or len(prompt)>2000 or SECRET.search(prompt) or credential_kind(prompt):return True
-    svc=bot.nexus_ai;scope=(m.guild.id,m.channel.id,m.author.id);mentions=discord.AllowedMentions.none()
+    scope=(m.guild.id,m.channel.id,m.author.id);mentions=discord.AllowedMentions.none()
     async def say(t):await m.reply(t[:1900],mention_author=False,allowed_mentions=mentions)
     from nexus_v14 import disabled
     if disabled(bot,m.guild,'ia preguntar'):return True
-    if not svc.enabled or rank(bot,m.guild)<1:
+    if rank(bot,m.guild)<1:
         if bot.nexus_roleplay_notice(m):await say('Roleplay requiere Premium vinculado al servidor y créditos IA personales.')
         return True
     if credential_kind(c[f'roleplay_prompt_{slot}']):return True
-    provider=svc.providers.get(settings()['roleplay_provider'])
+    provider=svc.providers.get(svc.selected());generation=svc.generation
     if not provider or not provider.key or not provider.model:
         if bot.nexus_roleplay_notice(m):await say('El proveedor de Roleplay no está configurado.')
         return True
@@ -170,11 +174,13 @@ async def roleplay(bot,m):
         if w.get('credits',0)<1:raise AIError('Necesitas al menos un crédito IA para Roleplay.')
         w['credits']-=1;save(d);ticket=('credits',str(m.author.id))
         instructions='Actúa en un roleplay ficticio. No ejecutas acciones reales ni accedes a datos privados. No pidas credenciales. Mantén contenido apropiado para una comunidad general. Personaje y escena: '+c[f'roleplay_prompt_{slot}']
-        # Separate provider and history. Never modify the regular global engine.
+        # Separate roleplay history and prompts, but the same global provider.
         history=getattr(bot,'nexus_roleplay_history',{});entry=history.get(scope);stamp=time.monotonic()
         prev=entry[2] if entry and stamp-entry[0]<600 and entry[1]==(provider.name,instructions) else []
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30,connect=5)) as session:
+            svc.ensure_current(generation)
             answer,_,_=await svc.request(session,provider,[{'role':'system','content':instructions}]+prev+[{'role':'user','content':prompt}])
+        svc.ensure_current(generation)
         history[scope]=(stamp,(provider.name,instructions),(prev+[{'role':'user','content':prompt},{'role':'assistant','content':answer[:2000]}])[-6:]);bot.nexus_roleplay_history=history
         while len(history)>300:history.pop(next(iter(history)))
         ticket=None;await say(answer)

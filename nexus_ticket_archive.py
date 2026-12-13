@@ -105,7 +105,7 @@ async def close_ticket(bot, channel, actor=None, automatic=False):
         if not is_ticket(channel,guild) or not archive_destination(guild,dest.id): raise ValueError('Los permisos cambiaron; no se cerró el ticket.')
         if channel.last_message_id!=before or await latest_message_id(channel)!=latest: raise ValueError('Llegaron mensajes nuevos; vuelve a intentar el cierre.')
         e=discord.Embed(title='✦ Ticket archivado',description=f'Canal: `{channel.name}`\nSolicitante: `{uid}`\nCierre: '+('Por inactividad' if automatic else f'Manual · {actor.id}'),color=0xD4AF37,timestamp=datetime.now(timezone.utc))
-        e.set_footer(text='Nexus Studios © · Archivo privado de soporte');e.set_image(url='https://crimsonguard.onrender.com/studio/banner/tickets_v12')
+        e.set_footer(text='Nexus Studios © · Archivo privado de soporte');e.set_image(url='https://www.nexusforms.lat/studio/banner/tickets_v12')
         f=discord.File(io.BytesIO(data),filename=f'ticket-{channel.id}.txt')
         try: await dest.send(embed=e,file=f,allowed_mentions=discord.AllowedMentions.none())
         finally:f.close()

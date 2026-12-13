@@ -30,11 +30,11 @@ def install(bot,group):
     async def cashshop(i:discord.Interaction,producto:str=None):
         if producto:return await run(i,{'action':'cashshop','key':producto})
         rows=[f"**{p['name']}** · {p['bits_price']} NexusBits" for p in catalog().values() if p.get('bits_price') and p['enabled']]
-        await reply(i,'✦ Nexus Cashshop','\n'.join(rows)+'\nhttps://crimsonguard.onrender.com/tienda')
+        await reply(i,'✦ Nexus Cashshop','\n'.join(rows)+'\nhttps://www.nexusforms.lat/tienda')
     @group.command(name='canjear',description='Canjea un código de regalo privado')
     async def redeem(i:discord.Interaction,codigo:str):await run(i,{'action':'redeem','code':codigo,'guilds':[]},'✦ Regalo canjeado')
     @group.command(name='tienda',description='Abre Nexus Store y el catálogo de planes')
-    async def store(i:discord.Interaction):await reply(i,'✦ Nexus Store','https://crimsonguard.onrender.com/tienda\nhttps://crimsonguard.onrender.com/premium')
+    async def store(i:discord.Interaction):await reply(i,'✦ Nexus Store','https://www.nexusforms.lat/tienda\nhttps://www.nexusforms.lat/premium')
     @group.command(name='darbits',description='Owner: ajusta NexusBits o créditos de una cuenta')
     @app_commands.choices(tipo=[app_commands.Choice(name='NexusBits',value='bits'),app_commands.Choice(name='Créditos IA',value='credits')])
     async def give(i:discord.Interaction,usuario:discord.User,cantidad:int,tipo:str='bits'):

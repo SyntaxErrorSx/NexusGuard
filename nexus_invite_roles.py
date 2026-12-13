@@ -249,5 +249,5 @@ def install(bot,get_cfg,save,pending,maintenance):
         async def autoroles(i:discord.Interaction):
             from nexus_privacy import staff_allowed
             if not i.guild or not staff_allowed(i.user,i.guild):return await i.response.send_message('✦ Pide al equipo del servidor que publique el panel de autoroles.',ephemeral=True)
-            await i.response.send_message(f'✦ Los paneles de autoroles se publican desde el dashboard. [Abrir configuración](https://crimsonguard.onrender.com/server/{i.guild.id}#selfroles)',ephemeral=True)
+            await i.response.send_message(f'✦ Los paneles de autoroles se publican desde el dashboard. [Abrir configuración](https://www.nexusforms.lat/server/{i.guild.id}#selfroles)',ephemeral=True)
     return svc

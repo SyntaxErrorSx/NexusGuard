@@ -79,7 +79,7 @@ async def review(bot,m,cfg,logger,hosts,attachments):
         # Resolve again after attachment downloads, in case the owner changed the provider.
         candidates=service.candidates()
         if not candidates:return
-        p=candidates[0]
+        p=candidates[0];generation=service.generation
         ticket=reserve_ai(bot,m.author.id,m.guild.id,review=True)
         if not ticket:return
         text=json.dumps({'domains':hosts,'image_count':len(images),'signals':{'reward':bool(PROMISE.search(m.content or '')),'action':bool(ACTION.search(m.content or '')),'brand':bool(BRAND.search(m.content or '')),'credential_request':bool(CREDENTIAL.search(m.content or ''))}},ensure_ascii=False)
@@ -93,11 +93,13 @@ async def review(bot,m,cfg,logger,hosts,attachments):
             content=[{'type':'text','text':text}]+[{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+x}} for x in images] if images else text
             body={'model':p.model,'messages':[{'role':'system','content':SYSTEM},{'role':'user','content':content}],'max_tokens':300,'temperature':0}
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20),trust_env=False) as session:
+            service.ensure_current(generation)
             async with session.post(url,json=body,headers=headers,allow_redirects=False) as r:
                 if r.status!=200:log.info('AI review unavailable (HTTP %s)',r.status);return
                 raw=await r.content.read(1000000)
                 from nexus_ai import parse_reply
                 result,_,_=parse_reply(p,json.loads(raw))
+        service.ensure_current(generation)
         completed=True
         category=verdict(result)
         if not category:return
@@ -108,6 +110,8 @@ async def review(bot,m,cfg,logger,hosts,attachments):
         service.review_active.discard(scope)
 
 def queue_review(bot,m,cfg,logger):
+    service=getattr(bot,'nexus_ai',None)
+    if not service or not service.enabled:return
     if not cfg.get('ai_review_links') and not cfg.get('ai_review_media'):return
     if getattr(bot,'user',None) and message_prompt(m,bot.user.id) is not None:return
     if not cfg.get('ai_enabled',True) or m.author.bot or not m.guild or not hasattr(m.channel,'permissions_for'):return

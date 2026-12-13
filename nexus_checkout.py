@@ -6,7 +6,7 @@ from nexus_commerce import load,save,complete,stripe_ready
 
 def configured():return stripe_ready()
 def origin():
-    v=os.getenv('NEXUS_SHOP_ORIGIN','https://crimsonguard.onrender.com').rstrip('/')
+    v=os.getenv('NEXUS_SHOP_ORIGIN','https://www.nexusforms.lat').rstrip('/')
     p=urlsplit(v)
     if p.scheme!='https' or not p.hostname or p.path or p.username or p.password or p.query or p.fragment:raise ValueError('Origen de tienda inválido.')
     return v

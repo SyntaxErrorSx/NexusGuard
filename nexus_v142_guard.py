@@ -227,7 +227,7 @@ async def global_notice(dest,member,row,success,public=False):
     e.set_author(name='NEXUSGUARD / GLOBAL DEFENSE');e.set_thumbnail(url=member.display_avatar.url)
     e.add_field(name='Usuario',value=f'{name} (`{member.id}`)',inline=False);e.add_field(name='Motivo',value=reason,inline=False)
     e.set_footer(text='Nexus Studios © · Global Security / Contacta con soporte para revisión')
-    opts=banner(e,'globalban_v142');url='https://crimsonguard.onrender.com/studio/banner/globalban_v142'
+    opts=banner(e,'globalban_v142');url='https://www.nexusforms.lat/studio/banner/globalban_v142'
     if not opts:e.set_image(url=url)
     if hasattr(dest,'permissions_for'):
         perm=dest.permissions_for(member.guild.me)
@@ -299,7 +299,7 @@ async def disabled_notice(i):
     e=discord.Embed(title='✦ '+title,description=body+('\n\n'+admin if staff else ''),color=0xD4AF37);e.set_footer(text='NexusGuard · Command Center');opts=banner(e,'command_off_v142')
     kwargs=dict(embed=e,ephemeral=True,allowed_mentions=discord.AllowedMentions.none(),**opts)
     if staff:
-        view=discord.ui.View();view.add_item(discord.ui.Button(label=link,url=f'https://crimsonguard.onrender.com/server/{i.guild_id}#comandos'));kwargs['view']=view
+        view=discord.ui.View();view.add_item(discord.ui.Button(label=link,url=f'https://www.nexusforms.lat/server/{i.guild_id}#comandos'));kwargs['view']=view
     try:await (i.followup.send if i.response.is_done() else i.response.send_message)(**kwargs)
     finally:
         if 'file' in opts:opts['file'].close()

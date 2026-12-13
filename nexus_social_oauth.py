@@ -7,7 +7,7 @@ from nexus_social_sources import ProviderError, Sources
 
 PROVIDERS = ('instagram', 'tiktok')
 TABLE = 'ng_social_oauth'
-ORIGIN = 'https://crimsonguard.onrender.com'
+ORIGIN = 'https://www.nexusforms.lat'
 SCOPES = {'instagram': 'instagram_business_basic', 'tiktok': 'user.info.basic,video.list'}
 
 def unified_config():

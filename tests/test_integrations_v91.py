@@ -14,7 +14,7 @@ class IntegrationV91Tests(unittest.TestCase):
         html=client.get('/').get_data(as_text=True)
         self.assertEqual(html.count('Desactivado '),2)
         self.assertEqual(html.count('Disponible '),6)
-        self.assertIn('https://crimsonguard.onrender.com/static/share-banner.jpg',html)
+        self.assertIn('https://www.nexusforms.lat/static/share-banner.jpg',html)
         response=client.get('/static/share-banner.jpg')
         self.assertEqual(response.status_code,200)
         self.assertEqual(response.mimetype,'image/jpeg')

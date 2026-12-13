@@ -296,6 +296,21 @@ def reserve_ai(bot,who,gid,review=False,*,member=None):
         save(d);return ('shared',key,day_key)
     return None
 
+def disabled_ai_penalty(who,event):
+    # A Discord message/interaction can be delivered again; debit only once.
+    # Never touch subscription quotas, another member, NexusBits or shared funds.
+    who=str(who);event=str(event)
+    d=load();seen=d.setdefault('ai_disabled_attempts',{})
+    if event in seen:return 0
+    w=d['wallets'].get(who,{})
+    balance=max(0,int(w.get('credits',0)))
+    amount=min(100,balance)
+    if amount:w['credits']=balance-amount
+    seen[event]=amount
+    while len(seen)>4096:seen.pop(next(iter(seen)))
+    save(d)
+    return amount
+
 def refund_ai(ticket):
     if not ticket:return
     d=load();typ,key=ticket[:2]

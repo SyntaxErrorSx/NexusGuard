@@ -10,8 +10,11 @@ from urllib.parse import quote
 import aiohttp
 
 PROVIDERS = ('nexus', 'gemini', 'openrouter')
-LABELS = {'nexus':'Nexus API Plus','gemini':'Google Gemini','openrouter':'OpenRouter'}
-NEXUS_URL = 'https://www.nexusforms.lat/v1/chat/completions'
+OFF = 'off'
+GLOBAL_CHOICES = (*PROVIDERS, OFF)
+OFF_MESSAGE = 'La IA está desactivada globalmente o en mantenimiento.'
+LABELS = {'nexus':'Nexus API Plus','gemini':'Google Gemini','openrouter':'OpenRouter', OFF:'Desactivada / Mantenimiento'}
+NEXUS_URL = 'https://nexusforma-1.onrender.com/v1/chat/completions'
 OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 SYSTEM = ('Eres Nexus AI, asistente de NexusGuard de Nexus Studios para Discord. '
           'Responde en el idioma del usuario, en Markdown claro, con precisión y brevedad. '
@@ -93,6 +96,18 @@ def message_prompt(message, bot_id):
     return None
 
 
+def explicit_prompt(message, bot_id):
+    # Replies to arbitrary bot notifications are not punishable AI requests.
+    body = message.content or ''
+    return bool(re.search(rf'<@!?{bot_id}>', body) or re.match(r'^\s*nexx\b', body, re.I))
+
+def disabled_message(who, event, *, charge=True):
+    if not charge:
+        return OFF_MESSAGE + ' No se descontaron créditos.'
+    from nexus_commerce import disabled_ai_penalty
+    amount = disabled_ai_penalty(who, event)
+    return OFF_MESSAGE + f' Por intentar usarla se descontaron {amount} de 100 créditos IA de tu saldo personal. No puedes usarla hasta que el propietario la active.'
+
 def channel_allowed(allowed, channel_id):
     # Older persisted configurations can contain a snowflake as a string.
     return not allowed or str(allowed) == str(channel_id)
@@ -106,12 +121,13 @@ class AIService:
     def __init__(self):
         self.providers=provider_settings()
         primary=os.getenv('NEXUS_AI_PROVIDER',os.getenv('IA_PROVIDER','nexus')).lower().strip()
-        self.default_provider=primary if primary in PROVIDERS else 'nexus'
+        self.default_provider=primary if primary in GLOBAL_CHOICES else 'nexus'
+        if os.getenv('NEXUS_AI_ENABLED','1')!='1': self.default_provider=OFF
         self.primary=self.default_provider
         # A global choice must not send requests to another vendor implicitly.
         self.fallback=False
         self.provider_lock=asyncio.Lock()
-        self.enabled=os.getenv('NEXUS_AI_ENABLED','1')=='1'
+        self.generation=0
         self.max_tokens=number('NEXUS_AI_MAX_TOKENS',650,64,1500)
         self.cooldown=number('NEXUS_AI_COOLDOWN',20,5,300)
         self.global_limit=number('NEXUS_AI_REQUESTS_PER_MINUTE',20,1,120)
@@ -124,38 +140,52 @@ class AIService:
         # Keep the legacy argument for callers, but never honor per-guild overrides.
         return self.primary
 
+    @property
+    def enabled(self):
+        return self.primary != OFF
+
     def candidates(self, preferred=None):
-        p=self.providers[self.selected()]
-        return [p] if p.key and p.model else []
+        p=self.providers.get(self.selected())
+        return [p] if p and p.key and p.model else []
+
+    def ensure_current(self, generation):
+        if not self.enabled: raise AIError(OFF_MESSAGE)
+        if generation != self.generation: raise AIError('El propietario cambió el motor global. Intenta de nuevo; no se consumió la consulta.')
 
     def load_global_provider(self):
         from nexus_storage import read_json
         data=read_json('ng_ai_global.json',{})
         name=data.get('provider','default') if isinstance(data,dict) else 'default'
-        if name not in (*PROVIDERS,'default'):
+        if name not in (*GLOBAL_CHOICES,'default'):
             raise ValueError('Configuración global de IA inválida.')
         self.primary=self.default_provider if name=='default' else name
+        self.generation+=1
         self.memory.clear()
 
     def provider_status(self):
         return {'provider':self.primary,'providers':[{'id':n,'label':LABELS[n],
-            'configured':bool(p.key and p.model)} for n,p in self.providers.items()]}
+            'configured':bool(p.key and p.model)} for n,p in self.providers.items()]+[{'id':OFF,'label':LABELS[OFF],'configured':True}], 'enabled':self.enabled}
 
     async def set_global_provider(self,bot,uid,name):
         from nexus_owner_panel import require_owner
         from nexus_storage import atomic_json
         require_owner(uid)
-        if not isinstance(name,str) or name not in (*PROVIDERS,'default'):
+        if not isinstance(name,str) or name not in (*GLOBAL_CHOICES,'default'):
             raise ValueError('Proveedor inválido.')
         selected=self.default_provider if name=='default' else name
-        p=self.providers[selected]
-        if not p.key or not p.model:
+        p=self.providers.get(selected)
+        if selected!=OFF and (not p or not p.key or not p.model):
             raise ValueError('El proveedor no tiene clave o modelo configurado.')
         async with self.provider_lock:
             try: atomic_json('ng_ai_global.json',{'provider':selected})
             except OSError: raise RuntimeError('No se pudo guardar') from None
-            self.primary=selected
-            self.memory.clear()
+            if self.primary!=selected:
+                self.primary=selected
+                self.generation+=1
+                self.memory.clear()
+                history=getattr(bot,'nexus_roleplay_history',None)
+                if history is not None: history.clear()
+            print(f'[Nexus AI] Motor global activo: {LABELS[selected]}',flush=True)
             cloud=bool(getattr(getattr(bot,'storage',None),'enabled',False))
             persisted=await bot.storage_checkpoint() if cloud else False
             return dict(self.provider_status(),cloud_pending=cloud and not persisted,cloud_enabled=cloud)
@@ -168,6 +198,7 @@ class AIService:
             if not q: self.guild_calls.pop(k,None)
         while self.calls and now-self.calls[0]>=60: self.calls.popleft()
     def reserve(self, scope):
+        if not self.enabled: raise AIError(OFF_MESSAGE)
         now=time.monotonic(); gid,_,uid=scope
         self.prune_limits(now)
         user=(gid,uid)
@@ -202,7 +233,8 @@ class AIService:
 
     async def ask(self,scope,prompt,preferred=None,*,context=None,documents=None,images=None):
         prompt=prompt.strip()
-        if not self.enabled: raise AIError('La IA está desactivada globalmente.')
+        if not self.enabled: raise AIError(OFF_MESSAGE)
+        generation=self.generation
         if not prompt or len(prompt)>2000: raise AIError('Escribe una pregunta de 1 a 2000 caracteres.')
         if SECRET.search(prompt): raise AIError('No envíes claves, tokens o credenciales al chat de IA.')
         providers=self.candidates(preferred)
@@ -230,7 +262,9 @@ class AIService:
                     messages=[{'role':'system','content':instructions}]+history+[{'role':'user','content':content}]
                     try:
                         async with asyncio.timeout(55):
+                            self.ensure_current(generation)
                             text,model,tokens=await self.request(session,p,messages)
+                        self.ensure_current(generation)
                         if self.memory_on and not attached and p.name==self.primary:
                             self.memory[scope]=(time.monotonic(),(history+[{'role':'user','content':prompt},{'role':'assistant','content':text[:3000]}])[-6:],p.name); self.memory.move_to_end(scope)
                             while len(self.memory)>500: self.memory.popitem(last=False)
@@ -242,6 +276,7 @@ class AIService:
         finally: self.active.discard(scope)
 
     async def request(self,session,p,messages):
+        if not self.enabled: raise AIError(OFF_MESSAGE)
         if p.name=='gemini':
             url='https://generativelanguage.googleapis.com/v1beta/models/'+quote(p.model,safe='-_.')+':generateContent'
             headers={'x-goog-api-key':p.key}
@@ -271,7 +306,7 @@ async def list_nexus_models():
         print('Configura NEXUS_API_KEY en el entorno.'); return 1
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
-            async with session.get('https://www.nexusforms.lat/v1/models',headers={'Authorization':'Bearer '+p.key},allow_redirects=False) as response:
+            async with session.get(NEXUS_URL.rsplit('/chat/completions',1)[0]+'/models',headers={'Authorization':'Bearer '+p.key},allow_redirects=False) as response:
                 if response.status!=200:
                     print(f'Nexus API: HTTP {response.status}'); return 1
                 data=await response.json(content_type=None)

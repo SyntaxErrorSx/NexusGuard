@@ -17,7 +17,7 @@ from nexus_privacy import staff_allowed
 from nexus_ui import banner, send_access_denied
 
 KEY='social_notifications'
-URL='https://crimsonguard.onrender.com'
+URL='https://www.nexusforms.lat'
 CUSTOM_RANK=2
 log=logging.getLogger(__name__)
 DEFAULT_STYLE={'title':'','description':'','button':'','color':''}

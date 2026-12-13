@@ -12,7 +12,7 @@ PLANS={
 REQUIRED={'loopqueue':1,'shuffle':1,'informacion banner':2,'informacion serverbanner':2,'ajustes premium perfil':3,'ajustes premium titulo':3,'ajustes premium comunidad':4}
 FILE='ng_premium_accounts.json'
 ROLE_NAME='Nexus VIP'
-URL='https://crimsonguard.onrender.com/premium'
+URL='https://www.nexusforms.lat/premium'
 
 def tr(lang,es,en): return en if lang=='en' else es
 

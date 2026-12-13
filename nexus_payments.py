@@ -240,7 +240,7 @@ async def action(bot,who,p):
         if img and sum(len(m.get('image') or '') for v in cases(d).values() for m in v.get('messages',[]))+len(img)>12000000:raise ValueError('Almacenamiento de comprobantes lleno. Envía un enlace privado.')
         if who==row['buyer']:case.pop('inbox_archived',None) # a new buyer message reopens the staff inbox
         case['messages'].append(dict(actor=who,staff=staff and who!=row['buyer'],text=text.strip(),link=link,image=img,at=int(time.time()),nonce=nonce));case['chat_updated']=int(time.time());c.save(d)
-        delivered=await safe_notify(bot,row,'El staff ha respondido a tu pedido. Abre el soporte de pagos.\nhttps://crimsonguard.onrender.com/pagos-soporte?pedido='+id) if staff and who!=row['buyer'] else None
+        delivered=await safe_notify(bot,row,'El staff ha respondido a tu pedido. Abre el soporte de pagos.\nhttps://www.nexusforms.lat/pagos-soporte?pedido='+id) if staff and who!=row['buyer'] else None
         return {'ok':True,'dm':delivered}
     if op in ('approve','reject'):
         if not staff or row['buyer']==who:raise PermissionError('Solo staff de pagos puede verificar pedidos ajenos.')
@@ -251,7 +251,7 @@ async def action(bot,who,p):
         else:row['status']='cancelled';row['rejected_by']=who
         c.save(d)
         msg='Pago verificado. Consulta tu cartera.' if op=='approve' else 'Pedido rechazado. Contacta con soporte si necesitas ayuda.'
-        delivered=await safe_notify(bot,row,msg+'\nhttps://crimsonguard.onrender.com/pagos-soporte?pedido='+id)
+        delivered=await safe_notify(bot,row,msg+'\nhttps://www.nexusforms.lat/pagos-soporte?pedido='+id)
         ticket_url=case.get('ticket','');ticket_id=ticket_url.rsplit('/',1)[-1]
         if ticket_id.isdigit():
             import discord

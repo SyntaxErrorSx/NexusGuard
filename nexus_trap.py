@@ -17,7 +17,7 @@ CHANNEL = 'trap_channel'
 NOTICE = 'trap_notice_id'
 _locks = defaultdict(asyncio.Lock)
 _recent = OrderedDict()  # suppress duplicate queued messages after a confirmed ban
-ORIGIN = 'https://crimsonguard.onrender.com'
+ORIGIN = 'https://www.nexusforms.lat'
 
 
 def support_url():

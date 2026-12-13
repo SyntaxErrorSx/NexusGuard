@@ -7,7 +7,7 @@ import time
 from datetime import datetime, timezone
 
 LOG = logging.getLogger(__name__)
-ORIGIN = 'https://crimsonguard.onrender.com'
+ORIGIN = 'https://www.nexusforms.lat'
 LOG_NAMES = re.compile(r'(^|[^a-z0-9])(logs?|audit(?:oria|oría)?|registros?|modlogs?|bitácora|bitacora)([^a-z0-9]|$)', re.I)
 ANNOUNCE = re.compile(r'anunci|avisos|announc|news|novedades|updates|noticias', re.I)
 ADMIN = re.compile(r'staff|admin|moderaci|moderation|equipo', re.I)

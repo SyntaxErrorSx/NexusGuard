@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from copy import deepcopy
 from nexus_storage import atomic_json, read_json
-URL='https://crimsonguard.onrender.com'
+URL='https://www.nexusforms.lat'
 SUPPORT='https://discord.gg/XmuCeFAKdy'
 LOG=logging.getLogger(__name__)
 FILTERS={'anti_links':False,'anti_invite':True,'link_mode':'all','invite_mode':'all','link_domains':[],'invite_codes':[]}

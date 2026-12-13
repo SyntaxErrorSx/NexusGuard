@@ -3,14 +3,14 @@
 {% block content %}
 <main class="wrap panel" id="ng-owner-panel">
   <link rel="stylesheet" href="/static/owner_panel.css?v=3">
-  <script src="/static/owner_panel.js?v=4" defer></script>
+  <script src="/static/owner_panel.js?v=5-global-ai" defer></script>
   <div class="kicker">NEXUS / OWNER EXCLUSIVE</div>
   <h1>Owner Studio</h1><p>Centro privado de operaciones globales de NexusGuard.</p>
   <div class="ng-dashboard-actions"><a class="btn small" href="/dashboard">← Mis servidores</a><a class="btn small" href="/dashboard/commerce">Commerce Control</a><a class="btn small" href="/dashboard/global-bans">Ban global</a></div>
-  <section class="card ng-owner-card"><div class="kicker">NEXUS AI / MOTOR GLOBAL</div><h2>Proveedor de inteligencia artificial</h2><p>Todos los servidores utilizan el mismo motor. Las cuotas y suscripciones se mantienen. No se cambia de proveedor automáticamente si falla.</p>
+  <section class="card ng-owner-card"><div class="kicker">NEXUS AI / MOTOR GLOBAL</div><h2>Proveedor de inteligencia artificial</h2><p>Todos los servidores, Nexx, Roleplay y la revisión IA utilizan el mismo motor. No existe proveedor alternativo automático. Desactivada / Mantenimiento bloquea todos los planes; una solicitud explícita descuenta hasta 100 créditos personales, sin saldo negativo.</p>
     <form id="ng-owner-provider" class="ng-owner-form"><label>Proveedor global<select name="provider" id="ng-owner-provider-select" disabled><option>Consultando…</option></select></label><button class="btn primary" type="submit" disabled>Guardar proveedor global</button><p role="status" aria-live="polite" id="ng-owner-provider-state">Consultando configuración…</p></form>
   </section>
-  <section class="card ng-owner-card"><div class="kicker">NEXUS / COMMUNITY PLUS</div><h2>Juegos gratis y motor Roleplay</h2><p>El interruptor global pausa avisos y consultas de juegos. Roleplay no cambia el proveedor de IA normal.</p><form id="ng-community-global" class="ng-owner-form"><label><input type="checkbox" id="ng-freegames-global"> Permitir juegos gratis en todos los servidores</label><label>Proveedor exclusivo de Roleplay<select id="ng-roleplay-provider"></select></label><button type="submit" class="btn primary" disabled>Guardar preferencias</button><p id="ng-community-status" role="status">Consultando…</p></form></section>
+  <section class="card ng-owner-card"><div class="kicker">NEXUS / COMMUNITY PLUS</div><h2>Juegos gratis y motor Roleplay</h2><p>El interruptor global pausa avisos y consultas de juegos. Roleplay conserva sus prompts y canales, y utiliza el motor global seleccionado arriba.</p><form id="ng-community-global" class="ng-owner-form"><label><input type="checkbox" id="ng-freegames-global"> Permitir juegos gratis en todos los servidores</label><label>Motor global aplicado a Roleplay<select id="ng-roleplay-provider" disabled></select></label><button type="submit" class="btn primary" disabled>Guardar preferencias</button><p id="ng-community-status" role="status">Consultando…</p></form></section>
   <div class="ng-owner-grid">
     <section class="card ng-owner-card"><div class="kicker">COMUNICACIÓN OFICIAL</div><h2>Enviar comunicado</h2><p>Los envíos usan el mismo motor que los comandos de Discord, sin menciones masivas.</p>
       <form id="ng-owner-broadcast" class="ng-owner-form">

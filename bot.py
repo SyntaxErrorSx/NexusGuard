@@ -2484,7 +2484,7 @@ async def on_ready():
     print(f"  Owners : {config.OWNER_IDS}")
     print(f"  Comandos: slash / | Prefijo antiguo: {config.LEGACY_PREFIX}")
     ai = bot.nexus_ai
-    print(f"  IA     : {ai.primary} | {'configurada' if ai.enabled and ai.candidates() else 'desactivada o sin clave'}")
+    print(f"  IA (predeterminada antes de restaurar): {ai.primary}")
     print(f"  IA slash: /ia ({len(bot.tree.get_command('ia').commands)} subcomandos locales) | Message Content Intent: {bot.intents.message_content}")
     print("=" * 60)
     
@@ -2505,6 +2505,7 @@ async def on_ready():
         bot.storage = Store.from_env()
         restored = await asyncio.to_thread(bot.storage.restore)
         ai.load_global_provider()
+        print(f"  🤖 Motor IA global restaurado: {ai.selected()} | {'configurado' if ai.enabled and ai.candidates() else 'desactivado o sin clave'}")
         print(f"  ✅ Supabase operativo: {restored} documentos recuperados" if bot.storage.enabled else "  ⚠️ Persistencia solo local")
     except Exception as e:
         print(f"  ❌ Inicio detenido: {e}")
@@ -2763,13 +2764,13 @@ async def check_mantenimiento(ctx):
             from nexus_v14 import notice
             await notice(ctx,'Comando desactivado','Este comando no está disponible en el servidor.' + (' Actívalo desde el dashboard.' if staff_allowed(ctx.author,ctx.guild) else ''),'command_off_v142');return False
     if ctx.command and not ctx.interaction and ctx.command.name in {"captcha","fix_captcha","fix_captcha_role","test_captcha","setrolverificacion","backup","snapshots","restaurar_snapshot","setalianza","removealianza","antiraid","antiraid-auto","antinuke","antilinks","antilinks_add","antilinks_remove","antilinks_list","antiinvite","ticket","setticket"}:
-        await ctx.send("Usa el comando slash o el dashboard: https://crimsonguard.onrender.com/dashboard")
+        await ctx.send("Usa el comando slash o el dashboard: https://www.nexusforms.lat/dashboard")
         return False
     if ctx.command and not ctx.interaction:
         from nexus_premium import REQUIRED, embed, plan_for
         path=getattr(getattr(ctx.command,'app_command',None),'qualified_name',ctx.command.name)
         if path in REQUIRED and not bot.premium.check(ctx.author.id,path,getattr(ctx.guild,'id',None),claim=True):
-            e=embed('Acceso Premium',f'Requiere {plan_for(path)}. https://crimsonguard.onrender.com/premium')
+            e=embed('Acceso Premium',f'Requiere {plan_for(path)}. https://www.nexusforms.lat/premium')
             opts=auto_banner(e,ctx.guild,kind='premium',channel=ctx.channel)
             try: await ctx.send(embed=e,**opts)
             finally:
@@ -3010,7 +3011,7 @@ async def on_message(message: discord.Message):
                 pass
             asyncio.create_task(aplicar_mute(author, 5, "Anti-Zalgo"))
             from nexus_event_studio import decorate
-            e=discord.Embed(title="✦ Anti-Zalgo",description="Texto abusivo bloqueado. Evita caracteres combinados excesivos.",color=0xB93346).set_image(url="https://crimsonguard.onrender.com/studio/banner/zalgo_v142")
+            e=discord.Embed(title="✦ Anti-Zalgo",description="Texto abusivo bloqueado. Evita caracteres combinados excesivos.",color=0xB93346).set_image(url="https://www.nexusforms.lat/studio/banner/zalgo_v142")
             decorate(e,bot,message.guild,'notice_zalgo')
             try:await message.channel.send(embed=e,delete_after=10,allowed_mentions=discord.AllowedMentions.none())
             except discord.HTTPException:pass
@@ -3156,6 +3157,8 @@ async def on_message(message: discord.Message):
 
     # Explicit AI requests take precedence over optional Premium autoresponses.
     # All existing moderation and custom command checks still run first.
+    if not bot.nexus_ai.enabled and await nexus_ai_mention(message):
+        return
     if not mantenimiento_activo:
         from nexus_community_plus import roleplay
         try:
@@ -5173,7 +5176,7 @@ async def cmd_faq_remove(ctx, tag: str):
 async def cmd_ticket(ctx, *, motivo: str = "Sin motivo"):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'Tickets')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 @bot.hybrid_command(name="ticket_close")
 async def cmd_ticket_close(ctx):
@@ -5672,7 +5675,7 @@ class TicketRenameModal(discord.ui.Modal, title="Renombrar Ticket"):
 async def cmd_setticket(ctx, opcion: str, valor: str = None):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'Tickets')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 # Actualizar la última actividad cuando alguien escribe en el ticket
 @bot.event
@@ -6490,7 +6493,7 @@ async def cmd_antiraid(ctx, estado: str = "status"):
 async def cmd_antiinvite(ctx, estado: str = None):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'AntiInvite')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 @bot.hybrid_command(name="antieveryone")
 @solo_owners()
@@ -8035,7 +8038,7 @@ async def cmd_setrolverificacion(ctx, *, nombre_rol: str = None):
 async def cmd_antilinks(ctx, modo: str = None):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'AntiLinks')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 
 # ✅ AÑADE PERSISTENCIA REAL
@@ -8044,7 +8047,7 @@ async def cmd_antilinks(ctx, modo: str = None):
 async def cmd_antilinks_add(ctx, dominio: str):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'AntiLinks')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 
 @bot.hybrid_command(name="antilinks_remove")
@@ -8052,7 +8055,7 @@ async def cmd_antilinks_add(ctx, dominio: str):
 async def cmd_antilinks_remove(ctx, dominio: str):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'AntiLinks')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 
 @bot.hybrid_command(name="antilinks_list")
@@ -8060,7 +8063,7 @@ async def cmd_antilinks_remove(ctx, dominio: str):
 async def cmd_antilinks_list(ctx):
     from nexus_v12 import dashboard_only
     if ctx.interaction: return await dashboard_only(ctx.interaction,'AntiLinks')
-    await ctx.send("Configura esta función en https://crimsonguard.onrender.com/dashboard")
+    await ctx.send("Configura esta función en https://www.nexusforms.lat/dashboard")
 
 @bot.hybrid_command(name="test_welcome")
 @solo_owners()
@@ -8385,7 +8388,7 @@ async def on_private_message(message):
     times=mass_dm_tracker[key];times[:]=[t for t in times if now-t<60];times.append(now)
     if len(times)==5:
         try:
-            e=discord.Embed(title='✦ Anti-DM · Aviso',description='Estás enviando muchos mensajes a NexusGuard. Reduce la frecuencia. Este aviso no supervisa conversaciones privadas entre otros usuarios.',color=0xB93346);e.set_image(url='https://crimsonguard.onrender.com/studio/banner/dm_v142');await message.channel.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
+            e=discord.Embed(title='✦ Anti-DM · Aviso',description='Estás enviando muchos mensajes a NexusGuard. Reduce la frecuencia. Este aviso no supervisa conversaciones privadas entre otros usuarios.',color=0xB93346);e.set_image(url='https://www.nexusforms.lat/studio/banner/dm_v142');await message.channel.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
         except discord.HTTPException:pass
 
 # ──────────────────────────────────────────────────────────
@@ -8637,7 +8640,7 @@ async def cmd_invite(ctx):
     permissions = 8
     invite_url = f"https://discord.com/oauth2/authorize?client_id={client_id}&permissions={permissions}&integration_type=0&scope=bot+applications.commands"
     support_url = "https://discord.gg/PqTxgtysx6"
-    dashboard_url = "https://crimsonguard.onrender.com/"
+    dashboard_url = "https://www.nexusforms.lat/"
     custom_url = ''
     mode = 'embed'
     media = 'default'
@@ -8668,7 +8671,7 @@ async def cmd_invite(ctx):
         if media == 'custom' and custom_url.startswith('https://'):
             lines.append(custom_url)
         elif media == 'default':
-            lines.append('https://crimsonguard.onrender.com/studio/banner/dashboard')
+            lines.append('https://www.nexusforms.lat/studio/banner/dashboard')
         await ctx.send('\n'.join(lines), view=view, allowed_mentions=discord.AllowedMentions.none())
         return
     e = studio_embed(

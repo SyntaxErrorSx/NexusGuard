@@ -62,14 +62,14 @@ def persist_cfg(bot,guild,new):
         else:original['v14']=old
         raise RuntimeError('No se pudo guardar') from None
 
-def channel(guild,actor,v,kind='text',optional=False):
+def channel(guild,actor,v,kind='text',optional=False,*,require_embed=True):
     import discord
     if optional and not v:return ''
     c=guild.get_channel(identifier(v));cls={'text':discord.TextChannel,'voice':discord.VoiceChannel,'category':discord.CategoryChannel}[kind]
     if not isinstance(c,cls) or not guild.me:raise ValueError('Canal inválido.')
     bp=c.permissions_for(guild.me);up=c.permissions_for(actor)
     if not bp.view_channel or not up.view_channel:raise PermissionError('Canal sin acceso.')
-    if kind=='text' and not (bp.send_messages and bp.embed_links and up.send_messages):raise PermissionError('Canal sin permiso para publicar.')
+    if kind=='text' and not (bp.send_messages and (bp.embed_links or not require_embed) and up.send_messages):raise PermissionError('Canal sin permiso para publicar.')
     if kind in ('voice','category') and not (bp.manage_channels and up.manage_channels):raise PermissionError('Se requiere Gestionar canales.')
     return str(c.id)
 def role(guild,actor,v,optional=False):
@@ -152,10 +152,26 @@ def xp_channel(g,a,x):
     if not isinstance(c,(discord.TextChannel,discord.VoiceChannel)) or not c.permissions_for(a).view_channel:raise ValueError('Canal de XP inválido.')
     return str(c.id)
 
-def settings(g,a,k,p,r):
+def xp_filters(g,a,values,previous=(),label='Canales de XP'):
+    # Keep existing unavailable IDs in their original list. Removing them
+    # automatically could silently widen an allowlist or lose an exclusion.
+    existing={str(x) for x in previous} if isinstance(previous,list) else set()
+    def validate(x):
+        cid=str(identifier(x))
+        if cid in existing:
+            return cid
+        try:
+            return xp_channel(g,a,cid)
+        except ValueError:
+            raise ValueError(f'{label}: canal {cid} inválido o sin acceso.') from None
+    return list_ids(values,validate)
+
+def settings(g,a,k,p,r,previous=None):
     if not isinstance(p,dict):raise ValueError('Configuración inválida.')
     if k=='custom_prefix':return validate_prefix(p)
     if k=='levels':
+        previous=previous if isinstance(previous,dict) else {}
+        mode=choice(p.get('message_mode','embed'),('embed','text'))
         rate=p.get('rate',1)
         if rate not in (.25,.5,.75,1,1.5,2,2.5,3):raise ValueError('Tasa inválida.')
         if r<3 and (rate!=1 or str(p.get('color','#D4AF37')).upper()!='#D4AF37'):raise PermissionError('Ascendant o Eternity.')
@@ -172,7 +188,7 @@ def settings(g,a,k,p,r):
                     if im.width*im.height>4_000_000 or getattr(im,'n_frames',1)>180:raise ValueError()
                     im.verify()
             except Exception:raise ValueError('Banner inválido o demasiado grande') from None
-        return dict(message_mode=choice(p.get('message_mode','embed'),('embed','text')),rank_upload=upload,enabled=flag(p.get('enabled',False)),rate=rate,color=color(p.get('color','#D4AF37')),channel=channel(g,a,p.get('channel',''),optional=True),voice=flag(p.get('voice',False)),reset=flag(p.get('reset',False)),rank_image=https(p.get('rank_image','')) if r>=3 else '',allow_channels=list_ids(p.get('allow_channels',[]),lambda x:xp_channel(g,a,x)),ignore_channels=list_ids(p.get('ignore_channels',[]),lambda x:xp_channel(g,a,x)),ignore_roles=list_ids(p.get('ignore_roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))),rewards=[dict(level=integer(x.get('level'),1,1000),role=role(g,a,x.get('role'))) for x in rewards],accumulate=flag(p.get('accumulate',True)))
+        return dict(message_mode=mode,rank_upload=upload,enabled=flag(p.get('enabled',False)),rate=rate,color=color(p.get('color','#D4AF37')),channel=channel(g,a,p.get('channel',''),optional=True,require_embed=mode=='embed'),voice=flag(p.get('voice',False)),reset=flag(p.get('reset',False)),rank_image=https(p.get('rank_image','')) if r>=3 else '',allow_channels=xp_filters(g,a,p.get('allow_channels',[]),previous.get('allow_channels',[]),'Canales con XP'),ignore_channels=xp_filters(g,a,p.get('ignore_channels',[]),previous.get('ignore_channels',[]),'Canales sin XP'),ignore_roles=list_ids(p.get('ignore_roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))),rewards=[dict(level=integer(x.get('level'),1,1000),role=role(g,a,x.get('role'))) for x in rewards],accumulate=flag(p.get('accumulate',True)))
     if k=='birthdays':return dict(enabled=flag(p.get('enabled',False)),channel=channel(g,a,p.get('channel',''),optional=not p.get('enabled')),role=role(g,a,p.get('role',''),True),hour=integer(p.get('hour',8),0,23),zone=zone(p.get('zone','America/Bogota')))
     if k=='automod':
         from nexus_audit_logs import staff_channel
@@ -217,7 +233,7 @@ async def manage(bot,g,a,p,commands):
         elif op=='settings':
             value=p.get('value',{})
             if k=='levels' and rank(bot,g)>=3 and 'rank_upload' not in value:value={**value,'rank_upload':s.get('levels',{}).get('rank_upload','')}
-            s[k]=settings(g,a,k,value,rank(bot,g))
+            s[k]=settings(g,a,k,value,rank(bot,g),previous=s.get(k))
         elif op in ('put','delete','publish'):
             if k not in LIMITS:raise ValueError('Módulo inválido.')
             rows=s.setdefault(k,[]);id=p.get('id');old=next((x for x in rows if x['id']==id),None)
@@ -278,7 +294,7 @@ async def publish_form(g,a,item):
     import discord
     cid=channel(g,a,item.get('panel_channel',''));c=g.get_channel(int(cid))
     e=discord.Embed(title=item['name'],description=item['description'] or 'Pulsa el botón para responder el formulario.',color=0xD4AF37)
-    e.set_footer(text='NexusGuard · Formulario privado');e.set_image(url='https://crimsonguard.onrender.com/studio/banner/v14_forms')
+    e.set_footer(text='NexusGuard · Formulario privado');e.set_image(url='https://www.nexusforms.lat/studio/banner/v14_forms')
     view=discord.ui.View(timeout=None);view.add_item(discord.ui.Button(label='Responder formulario',custom_id='ng142:form:'+item['id'],style=discord.ButtonStyle.primary))
     msg=await c.send(embed=e,view=view,allowed_mentions=discord.AllowedMentions.none());return {'url':msg.jump_url}
 

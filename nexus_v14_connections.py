@@ -2,7 +2,7 @@
 import os, hashlib, base64, re, time
 from urllib.parse import urlencode
 import requests
-ORIGIN='https://crimsonguard.onrender.com'
+ORIGIN='https://www.nexusforms.lat'
 PROVIDERS={'twitch':('TWITCH_CLIENT_ID','TWITCH_CLIENT_SECRET','https://id.twitch.tv/oauth2/authorize','https://id.twitch.tv/oauth2/token'),'kick':('KICK_CLIENT_ID','KICK_CLIENT_SECRET','https://id.kick.com/oauth/authorize','https://id.kick.com/oauth/token')}
 def available(p):return p in PROVIDERS and all(os.getenv(k,'').strip() for k in PROVIDERS[p][:2])
 def redirect_uri(p):return ORIGIN+'/oauth/personal/'+p+'/callback'

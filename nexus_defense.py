@@ -13,7 +13,7 @@ from nexus_ui import banner, send_access_denied
 import config
 
 log=logging.getLogger(__name__)
-URL='https://crimsonguard.onrender.com'
+URL='https://www.nexusforms.lat'
 DEFAULTS=dict(raid_auto=True,raid_delete_auto=True,raid_permission_auto=True,nuke_lockdown=True,raid_premium=False,raid_joins=5,raid_seconds=10,raid_limit=0,raid_exclude=[],nuke_enabled=True,nuke_premium=False,nuke_actions=3,nuke_seconds=10,nuke_response='strip',nuke_allow=[])
 BASIC_ACTIONS={'channel_create','channel_delete','role_create','role_delete','webhook_create'}
 ADV_ACTIONS=BASIC_ACTIONS|{'channel_update','role_update','overwrite_create','overwrite_update','overwrite_delete','webhook_delete','webhook_update','ban','kick','member_role_update'}

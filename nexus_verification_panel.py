@@ -146,7 +146,7 @@ class VerificationService:
         if not (perms.view_channel and perms.send_messages and perms.embed_links and perms.attach_files):raise ValueError('Faltan permisos de NexusGuard: Ver canal, Enviar mensajes, Insertar enlaces y Adjuntar archivos.')
         if not guild.me.guild_permissions.manage_roles:raise ValueError('NexusGuard necesita Gestionar roles para verificar miembros.')
         e=discord.Embed(title='✦ Verificación de seguridad',description='**Accede a la comunidad**\nPulsa Verificarme y escribe el código en la ventana privada. También puedes utilizar el método tradicional si recibiste un código por DM.\n\nNo compartas tus códigos. Si tienes problemas, contacta al staff.',color=0xD4AF37)
-        e.set_footer(text='NexusGuard · Access Control');e.set_image(url='https://crimsonguard.onrender.com/studio/banner/security')
+        e.set_footer(text='NexusGuard · Access Control');e.set_image(url='https://www.nexusforms.lat/studio/banner/security')
         view=Panel(self)
         has_activity=activity_available() and cfg.get('captcha_method','code') in ('activity','both')
         if not has_activity:view.remove_item(view.activity)

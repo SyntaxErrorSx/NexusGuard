@@ -217,7 +217,7 @@ def context():
     seasonal_settings=web_season.load()
     seasonal=web_season.presentation(seasonal_settings,request.path,bool(campaign))
     g.seasonal_image_origin=seasonal['image_origin']
-    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,commerce_campaign=campaign,is_bot_owner=bool(u and int(u['profile']['id']) in config.OWNER_IDS),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://crimsonguard.onrender.com')
+    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,commerce_campaign=campaign,is_bot_owner=bool(u and int(u['profile']['id']) in config.OWNER_IDS),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://www.nexusforms.lat')
 
 @app.before_request
 def limit_request():

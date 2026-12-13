@@ -123,7 +123,7 @@ class NexusEmbed(discord.Embed):
             # No state from other guilds is read: only the command name selects a local public asset.
             kind=state or COMMAND_BANNERS.get(path.rsplit(' ',1)[-1]) or 'maintenance'
             if getattr(self,'_nexus_denied',False):kind='security'
-            if (ASSETS/(kind+'.gif')).is_file():result['image']={'url':'https://crimsonguard.onrender.com/studio/banner/'+kind}
+            if (ASSETS/(kind+'.gif')).is_file():result['image']={'url':'https://www.nexusforms.lat/studio/banner/'+kind}
         return result
     def add_field(self, *, name, value, inline=True):
         if len(self.fields)>=25: return self
@@ -141,7 +141,7 @@ def access_denied(description='No tienes permiso para ejecutar este comando.'):
     e._nexus_denied=True
     # Also works for older callbacks that send embeds directly, without the themed sender.
     if os.getenv('NEXUS_ANIMATED_BANNERS','1')=='1':
-        e.set_image(url='https://crimsonguard.onrender.com/studio/banner/security')
+        e.set_image(url='https://www.nexusforms.lat/studio/banner/security')
     return e
 
 def studio_embed(title, description='', *, kind='shield', color=0x7270F5):
@@ -191,7 +191,7 @@ def auto_banner(embed,guild=None,*,kind=None,channel=None):
     if url.startswith('https://') and custom not in BANNERS:
         embed.set_image(url=url); return {}
     if guild and channel and hasattr(channel,'permissions_for') and guild.me and not channel.permissions_for(guild.me).attach_files:
-        if kind=='coins': embed.set_image(url='https://crimsonguard.onrender.com/studio/banner/coins')
+        if kind=='coins': embed.set_image(url='https://www.nexusforms.lat/studio/banner/coins')
         return {}
     return banner(embed,kind)
 
@@ -324,6 +324,11 @@ class NexusTree(app_commands.CommandTree):
             if isinstance(getattr(cmd,'wrapped',None),commands.HybridCommand):
                 return await acknowledge_hybrid(interaction,name,private=True)
             return True
+        # Global AI maintenance precedes server toggles and premium checks.
+        if path=='ia preguntar' and interaction.guild and getattr(bot,'nexus_ai',None) and not bot.nexus_ai.enabled:
+            from nexus_ai_discord import disabled_interaction
+            await disabled_interaction(interaction)
+            return False
         set_style_context(bot,interaction.guild)
         set_command_style(bot,interaction.guild,path)
         if name=='nivelset' and (not interaction.guild or interaction.user.id!=interaction.guild.owner_id):

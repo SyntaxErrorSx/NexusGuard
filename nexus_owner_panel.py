@@ -89,7 +89,7 @@ def install(bot):
                 start(bot, i.user.id, dict(mode=self.mode, title=self.heading.value, body=self.body.value, image=self.image.value, confirmed=True))
             except (PermissionError, ValueError) as exc:
                 return await i.response.send_message(str(exc), ephemeral=True)
-            await i.response.send_message('Comunicado iniciado. Consulta el resultado en https://crimsonguard.onrender.com/dashboard/owner', ephemeral=True)
+            await i.response.send_message('Comunicado iniciado. Consulta el resultado en https://www.nexusforms.lat/dashboard/owner', ephemeral=True)
         async def on_error(self, i, error):
             LOG.error('Owner modal error: %s', type(error).__name__, exc_info=error)
             if not i.response.is_done():

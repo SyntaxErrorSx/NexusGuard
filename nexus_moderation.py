@@ -115,6 +115,6 @@ def dashboard_card(guild,restricted=False):
     e=NexusEmbed(title=f'{emoji("shield")}  '+('Configuración desde la web' if restricted else 'NexusGuard · Dashboard'),description='> Administra tu comunidad en el centro de control.\n\n'+('AntiBots se configura exclusivamente desde el dashboard para proteger tu servidor.' if restricted else 'Seguridad, moderación, Embed Studio e integraciones en un solo lugar.'),color=0xD4AF60)
     e.set_footer(text='Nexus Studios · Acceso mediante Discord')
     v=discord.ui.View(timeout=None)
-    url='https://crimsonguard.onrender.com'+(f'/server/{guild.id}#antibots' if restricted and guild else '/dashboard')
+    url='https://www.nexusforms.lat'+(f'/server/{guild.id}#antibots' if restricted and guild else '/dashboard')
     v.add_item(discord.ui.Button(label='Abrir dashboard',url=url,emoji='↗️'))
     return e,v

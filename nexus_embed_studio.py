@@ -121,7 +121,7 @@ def event_style(embed,bot,guild,path,studio_path=None):
     style,source=effective_style(bot,guild,path,local)
     apply_style(embed,bot,source,path,style)
     if style.get('banner_url') and not embed.image.url:embed.set_image(url=style['banner_url'])
-    elif style.get('banner') in BANNERS and not embed.image.url:embed.set_image(url='https://crimsonguard.onrender.com/studio/banner/'+style['banner'])
+    elif style.get('banner') in BANNERS and not embed.image.url:embed.set_image(url='https://www.nexusforms.lat/studio/banner/'+style['banner'])
     if path not in {'evento votos','evento niveles'}:
         from nexus_event_studio import decorate
         decorate(embed,bot,guild,studio_path or path)

@@ -7,7 +7,7 @@ from collections import OrderedDict
 import discord
 from discord import app_commands
 
-from nexus_ai import AIError, AIService, LABELS, PROVIDERS, SECRET, message_prompt, channel_allowed
+from nexus_ai import AIError, AIService, LABELS, GLOBAL_CHOICES, SECRET, message_prompt, explicit_prompt, disabled_message, OFF_MESSAGE, channel_allowed
 from nexus_ui import NexusEmbed, auto_banner, emoji, set_style_context
 
 NO_MENTIONS = discord.AllowedMentions.none()
@@ -45,6 +45,16 @@ def output_mode(cfg):
     return mode if mode in {"embed", "texto"} else "embed"
 
 
+async def disabled_interaction(i):
+    try:
+        text=disabled_message(i.user.id,i.id)
+    except Exception:
+        log.exception("IA: no se pudo guardar descuento slash")
+        text=OFF_MESSAGE+" No se pudo aplicar el descuento."
+    if i.response.is_done():
+        return await i.followup.send(text,ephemeral=True,allowed_mentions=NO_MENTIONS)
+    return await i.response.send_message(text,ephemeral=True,allowed_mentions=NO_MENTIONS)
+
 def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
     service = AIService()
     bot.nexus_ai = service
@@ -80,7 +90,7 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
         if maintenance():
             return "La IA no está disponible durante el mantenimiento."
         if not service.enabled:
-            return "La IA está desactivada globalmente (NEXUS_AI_ENABLED). Contacta al propietario del bot."
+            return OFF_MESSAGE
         if not cfg.get("ai_enabled", True):
             return "La IA está desactivada aquí. Un administrador puede activarla con `/ia configurar`."
         if cfg.get("emergency_mode") or cfg.get("lockdown_mode"):
@@ -95,7 +105,7 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
             return "No puedes usar la IA durante un timeout."
         from nexus_commerce import ai_access
         if not ai_access(bot,user.id,guild.id,member=user):
-            return 'Nexus AI requiere un plan personal o acceso compartido habilitado en este servidor. https://crimsonguard.onrender.com/premium'
+            return 'Nexus AI requiere un plan personal o acceso compartido habilitado en este servidor. https://www.nexusforms.lat/premium'
         return None
 
     def error_embed(message):
@@ -147,6 +157,14 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
         prompt = message_prompt(message, bot.user.id)
         if prompt is None:
             return False
+        if not service.enabled:
+            try:
+                text=disabled_message(message.author.id,message.id,charge=explicit_prompt(message,bot.user.id) and bool(prompt or getattr(message,"attachments",())))
+            except Exception:
+                log.exception("IA: no se pudo guardar descuento")
+                text=OFF_MESSAGE+" No se pudo aplicar el descuento."
+            await send_text_reply(message,text)
+            return True
         async def respond(text, *, error=False, info=False):
             if output_mode(get_cfg(message.guild.id)) == "texto":
                 await send_text_reply(message, text)
@@ -221,6 +239,8 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
     @app_commands.guild_only()
     @app_commands.describe(pregunta="Tu pregunta (no incluyas datos privados)")
     async def ask(i: discord.Interaction, pregunta: app_commands.Range[str, 1, 2000]):
+        if not service.enabled:
+            return await disabled_interaction(i)
         issue = permitted(i.guild, i.channel, i.user)
         if issue:
             return await i.response.send_message(plain_answer_text(issue), ephemeral=True, allowed_mentions=NO_MENTIONS)
@@ -249,11 +269,13 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
             "### Motor conversacional\n"
             "> Menciona al bot o usa `/ia preguntar`. Las respuestas pueden salir en embed o en texto normal según la preferencia del servidor.",
         )
+        if not service.enabled:
+            e.add_field(name="Mantenimiento global",value="IA bloqueada para todos. Las solicitudes explícitas descuentan hasta 100 créditos IA de tu saldo personal, sin deuda.",inline=False)
         from nexus_commerce import shared_summary, ai_access
         shared=shared_summary(bot,i.guild,cfg)
-        mode='Activado' if shared['eligible'] and shared['enabled'] else 'Desactivado o sin plan compatible'
+        mode='Activado' if service.enabled and shared['eligible'] and shared['enabled'] else 'Desactivado o sin plan compatible'
         e.add_field(name="IA comunitaria",value=mode,inline=True)
-        e.add_field(name="Tu acceso",value="Habilitado" if ai_access(bot,i.user.id,i.guild.id,member=i.user) else "No habilitado",inline=True)
+        e.add_field(name="Tu acceso",value="Habilitado" if service.enabled and ai_access(bot,i.user.id,i.guild.id,member=i.user) else "No habilitado",inline=True)
         if shared['eligible'] and shared['enabled']:
             e.add_field(name="Límite comunitario",value=f"{cfg.get('ai_shared_daily','10')} consultas por miembro al día (UTC)",inline=False)
         if i.user.id==i.guild.owner_id:
@@ -272,7 +294,7 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
                 ),
                 inline=False,
             )
-            e.add_field(name="Modelo seleccionado", value=safe_text(service.providers[selected(i.guild)].model), inline=True)
+            e.add_field(name="Modelo seleccionado", value=safe_text(service.providers[selected(i.guild)].model) if service.enabled else "Ninguno · mantenimiento", inline=True)
         e.add_field(name="Acceso a menciones", value="Intent activo en código" if bot.intents.message_content else "Intent desactivado en código", inline=False)
         e.add_field(name="Memoria temporal", value="10 minutos · por usuario y canal" if service.memory_on else "Desactivada", inline=True)
         if i.user.id in OWNER_IDS:e.add_field(name="Proveedor alternativo", value="Desactivado · selección global estricta", inline=True)
@@ -320,7 +342,7 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
 
     @group.command(name="proveedor", description="Elige el proveedor global de IA de NexusGuard")
     @app_commands.describe(proveedor="Proveedor de IA; predeterminado usa el configurado por el propietario")
-    @app_commands.choices(proveedor=[app_commands.Choice(name=LABELS[n], value=n) for n in PROVIDERS] + [app_commands.Choice(name="Predeterminado del bot", value="default")])
+    @app_commands.choices(proveedor=[app_commands.Choice(name=LABELS[n], value=n) for n in GLOBAL_CHOICES] + [app_commands.Choice(name="Predeterminado del bot", value="default")])
     async def provider(i: discord.Interaction, proveedor: str):
         from config import OWNER_IDS
         if i.user.id not in OWNER_IDS:
@@ -332,8 +354,7 @@ def install_ai(bot, get_cfg, save_cfg, invalidate, maintenance):
             return await i.followup.send(embed=error_embed(str(exc)),ephemeral=True)
         name=result['provider']
         e=make_embed(bot,"✦ Motor de IA global actualizado",
-            f"### {LABELS[name]}\nTodos los servidores utilizan este proveedor. "
-            "Las suscripciones y cuotas no cambian.\n" +
+            f"### {LABELS[name]}\n" + ("Todos los servidores, Roleplay y revisión IA utilizan este proveedor. Sin fallback.\n" if service.enabled else "IA bloqueada para todos. Los intentos explícitos descuentan hasta 100 créditos personales.\n") +
             ("Guardado local; sincronización pendiente." if result['cloud_pending'] else
              "Guardado en Supabase." if result['cloud_enabled'] else "Guardado local."))
         await i.followup.send(embed=e,ephemeral=True,allowed_mentions=NO_MENTIONS,**auto_banner(e,i.guild,kind="ai",channel=i.channel))
