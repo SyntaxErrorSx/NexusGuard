@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}NexusGuard · Payments Inbox{% endblock %}
+{% block title %}NexusGuard · Pagos y soporte{% endblock %}
 {% block content %}
 <main class="wrap ngp-page ngp-inbox" id="ngp-support">
   <header class="ngp-inbox-head">
-    <div><div class="kicker">NEXUS / PRIVATE PAYMENTS</div><h1>Pagos y soporte<span> ✦</span></h1><p>Tu conversación privada con el equipo de pagos.</p></div>
+    <div><div class="kicker">NEXUS COMMERCE / SOPORTE PRIVADO</div><h1>Pagos y soporte</h1><p>Gestiona tus pedidos y conversa con nuestro equipo en un espacio privado.</p></div>
     <div class="ngp-head-actions"><span id="ngp-connection" class="ngp-connection" role="status">Conectando…</span>{% if is_bot_owner %}<a href="/dashboard/commerce" class="btn small">Commerce Control ↗</a>{% endif %}</div>
   </header>
   <div class="ngp-workspace" id="ngp-workspace">
@@ -13,7 +13,7 @@
       <div class="ngp-side-foot"><button id="ngp-refresh" class="btn small" type="button">↻ Actualizar</button><button id="ngp-clear-all" type="button" class="btn small ngp-danger" hidden>Vaciar todos los chats</button></div>
     </aside>
     <section class="ngp-conversation" aria-label="Conversación de pago">
-      <div id="ngp-empty" class="ngp-empty"><div class="ngp-empty-icon">✦</div><h2>Tu centro de pagos</h2><p>Selecciona una solicitud para ver el pedido, los comprobantes y conversar con el equipo.</p><a href="/tienda" class="btn small">Explorar tienda ↗</a></div>
+      <div id="ngp-empty" class="ngp-empty"><div class="ngp-empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" width="42" height="42"><rect x="6" y="11" width="36" height="26" rx="6" stroke="currentColor" stroke-width="1.6"/><path d="M6 19h36M12 29h9m4 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="36" cy="29" r="2" fill="currentColor"/></svg></div><span class="ngp-empty-label">NEXUS COMMERCE</span><h2>Tu centro de pagos</h2><p>Selecciona una solicitud para consultar los detalles de tu pedido, compartir comprobantes o escribir al equipo de soporte.</p><a href="/tienda" class="btn small">Explorar tienda ↗</a></div>
       <div id="ngp-thread" class="ngp-thread" hidden>
         <header class="ngp-thread-head"><button id="ngp-back" type="button" class="btn small ngp-mobile-back" aria-label="Volver a conversaciones">←</button><div id="ngp-detail"></div><div id="ngp-owner-actions" class="ngp-owner-actions" hidden><button id="ngp-clear" type="button" class="btn small ngp-danger">Vaciar chat</button><button id="ngp-thread-menu" type="button" class="btn small" aria-label="Opciones de conversación" aria-haspopup="true">⋯</button></div></header>
         <details id="ngp-payment-info" class="ngp-payment-info"><summary>Detalles del pedido y métodos de pago</summary><div id="ngp-method-detail"></div></details>
