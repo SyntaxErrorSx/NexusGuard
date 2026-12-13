@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#084c84"/><stop offset=".49" stop-color="#10335e"/><stop offset="1" stop-color="#040e21"/></linearGradient>
+<linearGradient id="ribbon" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#5c778e"/><stop offset=".54" stop-color="#29708b"/><stop offset="1" stop-color="#0c394f"/></linearGradient>
+<linearGradient id="lower" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#487f9b"/><stop offset=".5" stop-color="#1b3e60"/><stop offset="1" stop-color="#061226"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#2dacc7" stop-opacity=".33"/><stop offset="1" stop-color="#2dacc7" stop-opacity="0"/></radialGradient>
+<radialGradient id="corner" cx="1" cy="0" r=".72"><stop stop-color="#08142f" stop-opacity=".94"/><stop offset=".48" stop-color="#101d40" stop-opacity=".54"/><stop offset="1" stop-color="#101d40" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#061124" stop-opacity="0"/><stop offset="1" stop-color="#030a18" stop-opacity=".8"/></linearGradient>
+</defs><rect width="1920" height="1080" fill="url(#base)"/><path d="M 940 -120 C 1020 250 1320 400 1600 650 C 1740 770 1860 940 2020 1180 L 2020 -120 Z" fill="url(#ribbon)"/><ellipse cx="1730" cy="540" rx="650" ry="530" fill="url(#glow)"/><path d="M -100 370 C 160 680 530 780 760 1130 L -100 1130 Z" fill="url(#lower)"/><rect width="1920" height="1080" fill="url(#corner)"/><rect width="1920" height="1080" fill="url(#shade)"/></svg>
