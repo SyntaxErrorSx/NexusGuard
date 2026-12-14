@@ -69,7 +69,7 @@ def test_events(fake_discord):
     msg.created_at=now-timedelta(days=2);assert cp.activity_events(msg,before)==[]
     msg.webhook_id=2;assert cp.activity_events(msg)==[]
 
-@pytest.mark.parametrize('disabled', [None,'achievements_enabled','achievements_messages','levels','raid_mode','private','ignored'])
+@pytest.mark.parametrize('disabled', [None,'achievements_enabled','achievements_messages','levels','raid_mode','private','ignored','achievement_ignored','achievement_not_allowed','achievement_overlap','achievement_allowed','notification_channel'])
 def test_award_transaction(monkeypatch,disabled):
     state={'achievement_messages':{'7':{'ids':list(map(str,range(24))),'count':24,'last':0}},'xp':{'7':{'xp':95,'last':4,'last_voice':0}}}
     c={'achievements_enabled':True}; levels={'enabled':True}; calls=[]
@@ -77,20 +77,38 @@ def test_award_transaction(monkeypatch,disabled):
     if disabled=='levels':levels['enabled']=False
     if disabled=='raid_mode':c['raid_mode']=True
     if disabled=='ignored':levels['ignore_channels']=['3']
+    if disabled=='achievement_ignored':c['achievements_ignore_channels']=['3']
+    if disabled=='achievement_not_allowed':c['achievements_allow_channels']=['4']
+    if disabled=='achievement_overlap':c.update(achievements_allow_channels=['3'],achievements_ignore_channels=['3'])
+    if disabled=='achievement_allowed':c['achievements_allow_channels']=['3']
+    if disabled=='notification_channel':c['achievements_channel']=4
     g=types.SimpleNamespace(id=1,me=object(),default_role=object())
     m=types.SimpleNamespace(id=7,guild=g,bot=False,roles=[],is_timed_out=lambda:False)
-    ch=types.SimpleNamespace(id=3,guild=g,permissions_for=lambda actor:types.SimpleNamespace(view_channel=not(disabled=='private' and actor is g.default_role),send_messages=True));g.get_channel=lambda _:ch
+    ch=types.SimpleNamespace(id=3,guild=g,permissions_for=lambda actor:types.SimpleNamespace(view_channel=not(disabled=='private' and actor is g.default_role),send_messages=True))
+    dest=types.SimpleNamespace(id=4,guild=g,permissions_for=ch.permissions_for)
+    g.get_channel=lambda cid:dest if cid==4 else ch
     bot=types.SimpleNamespace(nexus_initialized=True,v12_get_cfg=lambda _:c)
-    async def notice(*args):calls.append('notice');raise RuntimeError('delivery failed')
+    async def notice(*args):
+        assert args[0] is (dest if disabled=='notification_channel' else ch)
+        calls.append('notice');raise RuntimeError('delivery failed')
     async def roles(*args):calls.append('roles')
     async def level(*args):calls.append('level')
     def save(gid,row):state.clear();state.update(copy.deepcopy(row))
     fake=types.SimpleNamespace(runtime=lambda _:copy.deepcopy(state),save_runtime=save,cfg=lambda *_:{'levels':levels},level_for=lambda x:int(x>=100),apply_level_rewards=roles,announce_level=level)
     monkeypatch.setitem(sys.modules,'nexus_v14',fake);monkeypatch.setattr(cp,'achievement_notice',notice)
     asyncio.run(cp.award_activity(bot,g,m,ch,[('messages',25,'unique')]))
-    if disabled is None:
+    if disabled in (None,'achievement_allowed','notification_channel'):
         assert state['xp']['7']['xp']==105 and state['xp']['7']['last']==4
         assert calls==['notice','roles','level']
         asyncio.run(cp.award_activity(bot,g,m,ch,[('messages',25,'unique')]))
         assert state['xp']['7']['xp']==105
     else:assert state['xp']['7']['xp']==95 and calls==[]
+
+
+def test_achievement_channel_lists_config():
+    keys=('achievements_allow_channels','achievements_ignore_channels')
+    cid='123456789012345678'
+    for key in keys:
+        assert cp.DEFAULTS[key]==[]
+        assert validate_patch({key:[cid,cid]})=={key:[cid]}
+        with pytest.raises(ValueError):validate_patch({key:['invalid']})

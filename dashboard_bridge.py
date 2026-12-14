@@ -429,6 +429,8 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             merged={**COMMUNITY_DEFAULTS,**cfg,**patch}
             for k in set(patch)&set(COMMUNITY_DEFAULTS):
                 if FIELDS[k][2]=='channel' and patch[k] is not None and str(patch[k]) not in {c['id'] for c in channels}:raise ValueError('Canal inválido o sin permisos.')
+            for k in ('achievements_allow_channels','achievements_ignore_channels'):
+                if k in patch and not set(patch[k])<={c['id'] for c in channels}:raise ValueError('Canal de logros inválido o sin permisos.')
             for flag,channel in [('freegames_enabled','freegames_channel'),('boost_notice_enabled','boost_notice_channel')]:
                 if merged[flag] and not merged[channel] and set(patch)&{flag,channel}:raise ValueError('Selecciona un canal.')
             if 'freegames_role' in patch and merged['freegames_role']:

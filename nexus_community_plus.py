@@ -8,7 +8,7 @@ from nexus_storage import read_json, atomic_json
 LOG=logging.getLogger(__name__)
 GLOBAL='ng_community_plus.json'
 GAMES='ng_freegames_seen.json'
-DEFAULTS={'freegames_enabled':False,'freegames_channel':None,'freegames_role':'','freegames_stores':'all','memes_mode':'embed','achievements_enabled':False,'achievements_messages':True,'achievements_replies':True,'achievements_edits':True,'achievements_reactions':True,'achievements_channel':None,'achievements_mode':'embed','achievements_banner':'','achievements_upload':'','boost_notice_enabled':False,'boost_notice_channel':None,'afk_destination':'server','afk_mode':'text','roleplay_enabled':False}
+DEFAULTS={'freegames_enabled':False,'freegames_channel':None,'freegames_role':'','freegames_stores':'all','memes_mode':'embed','achievements_enabled':False,'achievements_messages':True,'achievements_replies':True,'achievements_edits':True,'achievements_reactions':True,'achievements_channel':None,'achievements_allow_channels':[],'achievements_ignore_channels':[],'achievements_mode':'embed','achievements_banner':'','achievements_upload':'','boost_notice_enabled':False,'boost_notice_channel':None,'afk_destination':'server','afk_mode':'text','roleplay_enabled':False}
 PROMPTS=('Interpreta un narrador de fantasía: crea aventuras, personajes y decisiones; no decidas las acciones del jugador.','Interpreta un compañero de ciencia ficción, con exploración espacial y misterios.','Interpreta un personaje de una comunidad de ficción cotidiana, creativo y amable.')
 for n,p in enumerate(PROMPTS,1):DEFAULTS.update({f'roleplay_channel_{n}':None,f'roleplay_prompt_{n}':p})
 
@@ -284,6 +284,10 @@ async def award_activity(bot,g,m,ch,events):
     if c.get('captcha') and str(c.get('captcha_channel'))==str(ch.id):return
     s=cfg(bot,g).get('levels',{})
     if not s.get('enabled') or (s.get('allow_channels') and str(ch.id) not in s['allow_channels']) or str(ch.id) in s.get('ignore_channels',[]) or any(str(r.id) in s.get('ignore_roles',[]) for r in m.roles):return
+    # Achievement filters are additional to the existing XP restrictions.
+    allowed={str(cid) for cid in (c.get('achievements_allow_channels') or [])}
+    ignored={str(cid) for cid in (c.get('achievements_ignore_channels') or [])}
+    if str(ch.id) in ignored or (allowed and str(ch.id) not in allowed):return
     events=[e for e in events if c.get('achievements_'+e[0],True)]
     if not events:return
     row=runtime(g.id);now=time.time();earned=[];changed=False
