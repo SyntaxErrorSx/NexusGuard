@@ -1,6 +1,5 @@
-"""Global NexusGuard presence: official website custom status, optional streaming rotation."""
+"""Global NexusGuard presence: streaming rotation and a custom status."""
 from urllib.parse import urlsplit
-import os
 
 import discord
 
@@ -37,6 +36,19 @@ def streaming_activity(index: int, url: str = "") -> discord.Streaming:
     return discord.Streaming(name=TITLES[index % len(TITLES)], url=stream_url(url))
 
 
+CUSTOM_STATUS = "te vigilo papi chulo"
+
+
 async def rotate_presence(bot, index: int, url: str = "") -> None:
-    activity = streaming_activity(index, url) if os.getenv("NEXUS_PRESENCE_MODE", "custom").lower() == "streaming" else discord.CustomActivity(name="🛡️ https://www.nexusforms.lat")
-    await bot.change_presence(activity=activity, status=discord.Status.online)
+    streaming = streaming_activity(index, url)
+    custom = discord.CustomActivity(name=CUSTOM_STATUS)
+    # discord.py exposes only a single activity in change_presence. The bot
+    # gateway Presence Update supports an activities array; send both at once.
+    ws = getattr(bot, "ws", None)
+    send = getattr(ws, "send_as_json", None)
+    if not callable(send):
+        # If the gateway interface changes, keep the original streaming status.
+        await bot.change_presence(activity=streaming, status=discord.Status.online)
+        return
+    await send({"op": 3, "d": {"activities": [streaming.to_dict(), custom.to_dict()],
+                              "status": "online", "since": 0, "afk": False}})

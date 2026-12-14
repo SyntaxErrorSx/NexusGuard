@@ -143,7 +143,7 @@ def validate_item(g,a,k,p):
     if k=='voice':return dict(trigger=channel(g,a,p.get('trigger'),'voice'),category=channel(g,a,p.get('category',''),'category',True),name=text(p.get('name','Canal de {username}'),80,True),limit=integer(p.get('limit',0),0,99))
     if k=='stats':return dict(channel=channel(g,a,p.get('channel'),'voice',True),metric=choice(p.get('metric'),('members','humans','bots','channels','roles')),name=text(p.get('name','Miembros: {count}'),80,True))
     if k=='autoroles':return dict(role=autorole(g,a,p.get('role')),target=choice(p.get('target'),('humans','bots','all')),remove=flag(p.get('remove',False)),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),delay=integer(p.get('delay',0),0,3600))
-    if k=='nicknames':return dict(remove_at=nickname_expiry(p.get('remove_at',''),p.get('remove_zone','America/Bogota'))[0],remove_zone=zone(p.get('remove_zone','America/Bogota')),name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),enforce=flag(p.get('enforce',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
+    if k=='nicknames':return dict(remove_hours=integer(p.get('remove_hours',0),0,8760),remove_at=nickname_expiry(p.get('remove_at',''),p.get('remove_zone','America/Bogota'))[0],remove_zone=zone(p.get('remove_zone','America/Bogota')),name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),enforce=flag(p.get('enforce',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
     raise ValueError('Módulo inválido.')
 
 def xp_channel(g,a,x):
@@ -467,8 +467,18 @@ def nickname_expiry(value, zone_name='America/Bogota'):
     return value,local.timestamp()
 
 
-def nickname_deadline(rule):
-    return nickname_expiry(rule.get('remove_at',''),rule.get('remove_zone','America/Bogota'))[1]
+def nickname_deadline(rule, assigned_at=None):
+    fixed=nickname_expiry(rule.get('remove_at',''),rule.get('remove_zone','America/Bogota'))[1]
+    hours=rule.get('remove_hours',0)
+    relative=assigned_at+hours*3600 if assigned_at is not None and type(hours) is int and hours>0 else None
+    deadlines=[d for d in (fixed,relative) if d is not None]
+    return min(deadlines) if deadlines else None
+
+
+def managed_nickname_deadline(rule, entry):
+    if rule is None:return entry.get('deadline')
+    return nickname_deadline(rule,entry.get('assigned_at'))
+
 
 
 def save_nickname_entry(gid,uid,entry):
@@ -485,22 +495,30 @@ async def expire_nicknames(bot,g):
     rules={r['id']:r for r in records(bot,g,'nicknames')}
     processed=0
     for uid,entry in list(rows.items()):
+        if entry.get('expired') and entry.get('removed'):continue
         rule=rules.get(entry.get('rule'))
-        deadline=nickname_deadline(rule) if rule else entry.get('deadline')
-        if deadline is None or deadline>time.time():continue
+        deadline=managed_nickname_deadline(rule,entry)
+        if not entry.get('expired') and (deadline is None or deadline>time.time()):continue
         if processed>=20:break
         processed+=1
+        # Preserve the relative expiry for this membership, so enforcement or
+        # role updates cannot grant the temporary name again after it expires.
+        relative=bool(entry.get('expired') or (rule and rule.get('remove_hours',0)) or entry.get('relative'))
+        def finish():
+            if relative:save_nickname_entry(g.id,uid,{**entry,'expired':True,'removed':True})
+            else:save_nickname_entry(g.id,uid,None)
         m=g.get_member(int(uid))
         if m is None:
             try:m=await g.fetch_member(int(uid))
             except discord.NotFound:save_nickname_entry(g.id,uid,None);continue
             except discord.HTTPException:continue
         if m.nick!=entry.get('nick') or m.id==g.owner_id or m.id==getattr(g.me,'id',None):
-            save_nickname_entry(g.id,uid,None);continue
+            finish();continue
         if not g.me or not g.me.guild_permissions.manage_nicknames or m.top_role>=g.me.top_role:continue
+        if relative:save_nickname_entry(g.id,uid,{**entry,'expired':True,'removed':False})
         try:await m.edit(nick=None,reason='NexusGuard · fin del apodo programado')
         except discord.HTTPException:continue
-        save_nickname_entry(g.id,uid,None)
+        finish()
 
 
 def target_matches(member,kind):return kind=='all' or (kind=='bots' and member.bot) or (kind=='humans' and not member.bot)
@@ -523,12 +541,21 @@ async def apply_nickname(bot,m,joining=False,previous=None):
         deadline=nickname_deadline(r)
         if deadline is not None and deadline<=time.time():continue
         if ((joining and (r.get('on_join',True) or (r.get('keep') and runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick')))) or (not joining and (r.get('enforce') or (previous is not None and r.get('roles') and not any(str(x.id) in r['roles'] for x in previous.roles))))) and target_matches(m,r['target']) and (not r.get('roles') or any(str(x.id) in r['roles'] for x in m.roles)) and m.id!=m.guild.owner_id and m.guild.me and m.top_role<m.guild.me.top_role:
+            entry=runtime(m.guild.id).get('managed_nicknames',{}).get(str(m.id),{})
+            same_rule=entry.get('rule')==r['id']
+            if same_rule:
+                deadline=managed_nickname_deadline(r,entry)
+                if entry.get('expired') or (deadline is not None and deadline<=time.time()):break
             try:
                 old=runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick') if r.get('keep') and joining else None
                 desired=(old or r['name'].replace('{username}',m.name))[:32]
                 if m.nick!=desired and m.guild.me.guild_permissions.manage_nicknames:
+                    # Re-enforcement must not restart the original countdown.
+                    assigned_at=entry.get('assigned_at') if same_rule else None
+                    if assigned_at is None:assigned_at=time.time()
+                    deadline=nickname_deadline(r,assigned_at)
                     await m.edit(nick=desired,reason='Nexus auto nickname')
-                    save_nickname_entry(m.guild.id,m.id,{'rule':r['id'],'nick':desired,'deadline':deadline})
+                    save_nickname_entry(m.guild.id,m.id,{'rule':r['id'],'nick':desired,'deadline':deadline,'assigned_at':assigned_at,'relative':bool(r.get('remove_hours',0))})
             except discord.HTTPException:pass
             break
 async def delayed_role(bot,m,rule):
