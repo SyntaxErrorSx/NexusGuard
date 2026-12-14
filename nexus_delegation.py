@@ -1,7 +1,9 @@
 """Guild-scoped dashboard access. Never grants Discord or global bot privileges."""
+from threading import RLock
 from nexus_storage import read_json, atomic_json
 from nexus_premium import snow
 FILE='ng_dashboard_access.json'
+WRITE_LOCK=RLock()
 SAFE_SETTINGS=frozenset({'welcome_channel','welcome_message','welcome_image_url','goodbye_channel','goodbye_message','welcome_button_channel','welcome_button_label','goodbye_button_channel','goodbye_button_label','ai_enabled','ai_channel_id','ai_response_mode'})
 
 def read():
@@ -30,6 +32,10 @@ def can_publish_community(guild,member,access_level):
     return bool(member.id==guild.owner_id or getattr(perms,'administrator',False) or getattr(perms,'manage_guild',False))
 
 def change(gid,uid,action,owner):
+    with WRITE_LOCK:
+        return _change(gid,uid,action,owner)
+
+def _change(gid,uid,action,owner):
     gid=snow(gid); uid=snow(uid)
     if uid==str(owner):raise ValueError('No puedes modificar el acceso del propietario / Cannot change owner access.')
     if not isinstance(action,str) or action not in ('add','remove','exclude','restore'):raise ValueError('Acción inválida / Invalid action.')

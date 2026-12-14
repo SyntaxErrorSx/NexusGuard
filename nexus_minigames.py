@@ -15,15 +15,18 @@ def card(title,body):
     e=discord.Embed(title='✦ '+title,description=body,color=0xD4AF37);e.set_author(name='NEXUSGUARD / GAME LOUNGE');e.set_footer(text='Nexus Studios · Play together');return e
 
 class Game(discord.ui.View):
-    def __init__(self,uid,game,active,allowed):
-        super().__init__(timeout=300);self.uid=uid;self.game=game;self.active=active;self.allowed=allowed;self.message=None;self.finished=False;self.secret=random.randint(1,10);self.attempts=0;self.trivia_deck=random.sample(TRIVIA,5);self.trivia=self.trivia_deck.pop();self.score=0;self.rounds=0;self.bot_score=0;self.candidates=list(CHARACTERS);self.asked=set();self.q=None;self.build()
+    def __init__(self,uid,game,active,allowed,lang='es'):
+        super().__init__(timeout=300);self.lang=lang;self.uid=uid;self.game=game;self.active=active;self.allowed=allowed;self.message=None;self.finished=False;self.secret=random.randint(1,10);self.attempts=0;self.trivia_deck=random.sample(TRIVIA,5);self.trivia=self.trivia_deck.pop();self.score=0;self.rounds=0;self.bot_score=0;self.candidates=list(CHARACTERS);self.asked=set();self.q=None;self.build()
+    def tr(self,text):
+        from nexus_translation import local_text
+        return local_text(self.lang,text)
     async def interaction_check(self,i):
         if i.user.id!=self.uid:
-            await i.response.send_message('Esta partida pertenece a otro jugador.',ephemeral=True);return False
-        if not self.allowed(i,self.game):await i.response.send_message('El juego está desactivado o cambió de canal.',ephemeral=True);self.active.pop(self.uid,None);self.stop();return False
+            await i.response.send_message(self.tr('Esta partida pertenece a otro jugador.'),ephemeral=True);return False
+        if not self.allowed(i,self.game):await i.response.send_message(self.tr('El juego está desactivado o cambió de canal.'),ephemeral=True);self.active.pop(self.uid,None);self.stop();return False
         return not self.finished
     def button(self,label,fn,value=None):
-        b=discord.ui.Button(label=label,style=discord.ButtonStyle.secondary)
+        b=discord.ui.Button(label=self.tr(label),style=discord.ButtonStyle.secondary)
         async def callback(i):await fn(i,value)
         b.callback=callback;self.add_item(b)
     def build(self):
@@ -93,9 +96,9 @@ class Game(discord.ui.View):
 
 class OnlineCharacter(Game):
     """Optional third-party Akinator. Sends answers only, not Discord identities."""
-    def __init__(self,uid,active,allowed,client):
+    def __init__(self,uid,active,allowed,client,lang='es'):
         self.client=client;self.lock=asyncio.Lock()
-        super().__init__(uid,'personaje',active,allowed)
+        super().__init__(uid,'personaje',active,allowed,lang)
     def build(self):
         self.clear_items()
         for label,value in [('Sí','yes'),('No','no'),('No sé',"i don't know"),('Probablemente','probably'),('Probablemente no','probably not')]:
@@ -137,9 +140,9 @@ async def publish_panel(bot,guild,actor,cfg):
     if not cfg.get('games_enabled'):raise ValueError('Activa y guarda los minijuegos.')
     c=guild.get_channel(int(cfg.get('games_channel') or 0))
     if not isinstance(c,discord.TextChannel) or not c.permissions_for(actor).view_channel or not c.permissions_for(guild.me).send_messages or not c.permissions_for(guild.me).embed_links:raise ValueError('Canal de minijuegos no disponible.')
-    has_games=any(cfg.get(k) for k in GAMES.values())
+    has_games=any(cfg.get(k) for k in GAMES.values()) or (cfg.get('games_competitive') and cfg.get('games_poker'))
     if not has_games and not cfg.get('games_count'):raise ValueError('Activa al menos un minijuego del panel.')
-    e=card('Game Lounge','Elige un juego del menú. Cada partida es individual; puedes competir con tus amigos por turnos.');e.set_thumbnail(url=bot.user.display_avatar.url)
+    e=card('Game Lounge','Elige un juego del menú. Usa /comunidad duelo para competir en hilos públicos con puntos arcade sin valor monetario.');e.set_thumbnail(url=bot.user.display_avatar.url)
     msg=await c.send(embed=e,view=Lobby(bot.nexus_start_game),allowed_mentions=discord.AllowedMentions.none()) if has_games else None
     if cfg.get('games_count'):
         dest=guild.get_channel(int(cfg.get('games_count_channel') or 0))
@@ -159,19 +162,21 @@ def install(bot,get_cfg):
         c=get_cfg(i.guild.id)
         return c.get('games_enabled') and str(c.get('games_channel'))==str(i.channel_id) and c.get(GAMES[game])
     async def start_game(i,game):
-        if game not in GAMES or not allowed(i,game):return await i.response.send_message('Este juego no está habilitado en este canal. Consulta al staff.',ephemeral=True)
-        if i.user.id in active:return await i.response.send_message('Termina tu partida anterior primero.',ephemeral=True)
-        if len(active)>=100:return await i.response.send_message('Hay muchas partidas activas. Intenta más tarde.',ephemeral=True)
-        v=Game(i.user.id,game,active,allowed);active[i.user.id]=v
+        from nexus_translation import local_text
+        lang=get_cfg(i.guild.id).get('control_lang','es') if i.guild else 'es'
+        if game not in GAMES or not allowed(i,game):return await i.response.send_message(local_text(lang,'Este juego no está habilitado en este canal. Consulta al staff.'),ephemeral=True)
+        if i.user.id in active:return await i.response.send_message(local_text(lang,'Termina tu partida anterior primero.'),ephemeral=True)
+        if len(active)>=100:return await i.response.send_message(local_text(lang,'Hay muchas partidas activas. Intenta más tarde.'),ephemeral=True)
+        v=Game(i.user.id,game,active,allowed,lang);active[i.user.id]=v
         deferred=False;fallback=False
         try:
             if game=='personaje' and get_cfg(i.guild.id).get('games_akinator_engine','online')=='online':
                 await i.response.defer(thinking=True);deferred=True
                 try:
                     from akinator import AsyncClient
-                    client=AsyncClient();await asyncio.wait_for(client.start_game(language='es',child_mode=True,theme='c'),timeout=12)
+                    client=AsyncClient();await asyncio.wait_for(client.start_game(language=lang if lang in ('es','en','pt','de','fr') else 'es',child_mode=True,theme='c'),timeout=12)
                     if not client.question:raise ValueError('No question')
-                    v=OnlineCharacter(i.user.id,active,allowed,client);active[i.user.id]=v
+                    v=OnlineCharacter(i.user.id,active,allowed,client,lang);active[i.user.id]=v
                 except Exception as exc:
                     LOG.warning('Akinator online start failed: %s',type(exc).__name__)
                     active.pop(i.user.id,None);v.stop()
@@ -191,4 +196,6 @@ def install(bot,get_cfg):
     @app_commands.choices(juego=[app_commands.Choice(name=n,value=v) for n,v in [('Adivina el número','numero'),('Trivia','trivia'),('Adivina el personaje (estilo Akinator)','personaje'),('Piedra, papel o tijera','ppt'),('Rueda arcade','rueda'),('Dados arcade','dados')]])
     async def jugar(i:discord.Interaction,juego:app_commands.Choice[str]):
         await start_game(i,juego.value)
+    from nexus_arcade import install as install_arcade
+    install_arcade(bot,get_cfg,group)
     return jugar

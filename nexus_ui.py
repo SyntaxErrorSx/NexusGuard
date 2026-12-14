@@ -197,7 +197,16 @@ def auto_banner(embed,guild=None,*,kind=None,channel=None):
 
 async def send_access_denied(interaction,description='No tienes permiso para ejecutar este comando.'):
     e=access_denied(description)
-    opts=auto_banner(e,getattr(interaction,'guild',None),channel=getattr(interaction,'channel',None))
+    guild=getattr(interaction,'guild',None)
+    if guild:
+        from nexus_translation import lookup
+        cfg=getattr(interaction.client,'v12_get_cfg',lambda _:{})(guild.id)
+        lang=cfg.get('control_lang','es');mode=cfg.get('control_translation','normal')
+        if lang!='es':
+            e.title='✦ '+lookup(lang,'Acceso restringido',mode)
+            # Preserve dynamic reasons; translate only known static strings.
+            if description=='No tienes permiso para ejecutar este comando.':e.description=lookup(lang,description,mode)
+    opts=auto_banner(e,guild,channel=getattr(interaction,'channel',None))
     response=interaction.response
     done=getattr(response,'is_done',lambda:False)()
     sender=interaction.followup.send if done else response.send_message
@@ -214,9 +223,15 @@ async def themed_interaction_send(interaction, *args, followup=False, **kwargs):
         style=command_style(e,interaction.guild)
         if 'file' not in kwargs and 'files' not in kwargs:
             kwargs.update(auto_banner(e,interaction.guild,kind=style.get('banner') or COMMAND_BANNERS.get(getattr(interaction.command,'name','')),channel=interaction.channel))
-    if e is not None and interaction.guild:
-        from nexus_translation import translate_embed
-        await translate_embed(e,getattr(interaction.client,'v12_get_cfg',lambda _:{})(interaction.guild.id))
+    if interaction.guild:
+        from nexus_translation import translate_embed,lookup
+        cfg=getattr(interaction.client,'v12_get_cfg',lambda _:{})(interaction.guild.id)
+        if e is not None:await translate_embed(e,cfg)
+        for item in kwargs.get('embeds') or ():await translate_embed(item,cfg)
+        lang=cfg.get('control_lang','es');mode=cfg.get('control_translation','normal')
+        if lang!='es':
+            if args and isinstance(args[0],str):args=(lookup(lang,args[0],mode),*args[1:])
+            elif isinstance(kwargs.get('content'),str):kwargs['content']=lookup(lang,kwargs['content'],mode)
     sender=interaction.followup.send if followup else interaction.response.send_message
     return await sender(*args,**kwargs)
 
@@ -228,6 +243,7 @@ class NexusContext(commands.Context):
             from nexus_translation import translate_embed,lookup
             cfg=getattr(self.bot,'v12_get_cfg',lambda _:{})(self.guild.id)
             if e is not None:await translate_embed(e,cfg)
+            for item in kwargs.get('embeds') or ():await translate_embed(item,cfg)
             if cfg.get('control_lang','es')!='es':
                 if args and isinstance(args[0],str):args=(lookup(cfg['control_lang'],args[0],cfg.get('control_translation','normal')), *args[1:])
                 elif isinstance(kwargs.get('content'),str):kwargs['content']=lookup(cfg['control_lang'],kwargs['content'],cfg.get('control_translation','normal'))
@@ -308,7 +324,7 @@ class NexusTree(app_commands.CommandTree):
     async def check_and_acknowledge(self, interaction):
         bot=interaction.client
         if not getattr(bot,'nexus_initialized',False):
-            await interaction.response.send_message('NexusGuard está preparando sus sistemas. Intenta de nuevo en unos segundos.',ephemeral=True)
+            await themed_interaction_send(interaction,'NexusGuard está preparando sus sistemas. Intenta de nuevo en unos segundos.',ephemeral=True)
             return False
         cmd=interaction.command
         name=getattr(cmd,'name','')
@@ -360,7 +376,7 @@ class NexusTree(app_commands.CommandTree):
             await send_access_denied(interaction,'Esta información es exclusiva de administradores y propietarios.')
             return False
         if getattr(bot,'maintenance_check',lambda:False)() and interaction.user.id not in config.OWNER_IDS:
-            await interaction.response.send_message(embed=studio_embed('Mantenimiento','Vuelve en unos minutos.',kind='loading'),ephemeral=True)
+            await themed_interaction_send(interaction,embed=studio_embed('Mantenimiento','Vuelve en unos minutos.',kind='loading'),ephemeral=True)
             return False
         if interaction.guild is None and name not in {'apelar','ayuda','invite','time','calc','diagnostico','emojis'}:
             await interaction.response.send_message('Este comando necesita un servidor.',ephemeral=True)
@@ -407,7 +423,7 @@ class NexusTree(app_commands.CommandTree):
                 await send_access_denied(interaction,str(error) if str(error) and type(error) is app_commands.CheckFailure else 'No tienes permiso para ejecutar este comando.')
                 return
             send=interaction.followup.send if interaction.response.is_done() else interaction.response.send_message
-            await send(embed=studio_embed('No se pudo completar',message,kind='error',color=0xEF5675),ephemeral=True)
+            await themed_interaction_send(interaction,followup=interaction.response.is_done(),embed=studio_embed('No se pudo completar',message,kind='error',color=0xEF5675),ephemeral=True)
         except discord.HTTPException: pass
 
 class NexusBot(commands.Bot):

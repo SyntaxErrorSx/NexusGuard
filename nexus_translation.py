@@ -21,6 +21,30 @@ POOL=ThreadPoolExecutor(max_workers=2,thread_name_prefix='nexus-translation')
 LOCK=threading.Lock(); CACHE={}; INFLIGHT={}; LAST=0.; BLOCKED=0.
 # Core labels remain available even without Google.
 ROWS=[('Bitácora','Audit journal','Registro','Protokoll','Journal'),('Avisos','Notices','Avisos','Hinweise','Notifications'),('Lista de confianza','Trusted list','Lista de confiança','Vertrauensliste','Liste de confiance'),('Lista blanca','Allowlist','Lista de permissões','Positivliste','Liste blanche'),('Idioma del bot','Bot language','Idioma do bot','Bot-Sprache','Langue du bot'),('Copias de seguridad','Backups','Cópias de segurança','Sicherungen','Sauvegardes'),('Guardar cambios','Save changes','Salvar alterações','Änderungen speichern','Enregistrer les modifications'),('Sin entradas','No entries','Sem entradas','Keine Einträge','Aucune entrée'),('Encendido','Enabled','Ativado','Aktiviert','Activé'),('Apagado','Disabled','Desativado','Deaktiviert','Désactivé'),('Servidor','Server','Servidor','Server','Serveur'),('Propietario','Owner','Proprietário','Eigentümer','Propriétaire'),('Resultado confirmado','Confirmed result','Resultado confirmado','Bestätigtes Ergebnis','Résultat confirmé'),('Acción','Action','Ação','Aktion','Action'),('Responsable','Actor','Responsável','Verantwortlich','Responsable'),('Canal','Channel','Canal','Kanal','Salon'),('Miembro','Member','Membro','Mitglied','Membre'),('No disponible','Unavailable','Indisponível','Nicht verfügbar','Indisponible'),('No tienes permiso para ejecutar este comando.','You do not have permission to run this command.','Você não tem permissão para executar este comando.','Du hast keine Berechtigung für diesen Befehl.','Vous ne pouvez pas exécuter cette commande.'),('Acceso denegado','Access denied','Acesso negado','Zugriff verweigert','Accès refusé'),('Mantenimiento','Maintenance','Manutenção','Wartung','Maintenance'),('Vuelve en unos minutos.','Please try again in a few minutes.','Volte em alguns minutos.','Versuche es in ein paar Minuten erneut.','Réessayez dans quelques minutes.'),('Error','Error','Erro','Fehler','Erreur'),('Acción confirmada','Action confirmed','Ação confirmada','Aktion bestätigt','Action confirmée'),('Acción no completada','Action incomplete','Ação não concluída','Aktion nicht abgeschlossen','Action non terminée'),('Verificación','Verification','Verificação','Verifizierung','Vérification'),('Novedades','News','Novidades','Neuigkeiten','Nouveautés'),('Guía del panel','Panel guide','Guia do painel','Panel-Anleitung','Guide du panneau'),('Mapa','Map','Mapa','Karte','Carte'),('Confianza','Trust','Confiança','Vertrauen','Confiance')]
+ROWS += [
+ ('Acceso restringido','Restricted access','Acesso restrito','Zugriff eingeschränkt','Accès restreint'),
+ ('No se pudo completar','Could not complete','Não foi possível concluir','Nicht abgeschlossen','Impossible de terminer'),
+ ('No se pudo completar el comando. Comprueba los permisos y los parámetros.','Could not complete the command. Check permissions and parameters.','Não foi possível concluir o comando. Verifique as permissões e os parâmetros.','Der Befehl konnte nicht ausgeführt werden. Prüfe Berechtigungen und Parameter.','Impossible de terminer la commande. Vérifie les permissions et paramètres.'),
+ ('Este comando necesita un servidor.','This command requires a server.','Este comando precisa de um servidor.','Dieser Befehl benötigt einen Server.','Cette commande nécessite un serveur.'),
+ ('NexusGuard está preparando sus sistemas. Intenta de nuevo en unos segundos.','NexusGuard is preparing its systems. Try again in a few seconds.','NexusGuard está preparando seus sistemas. Tente novamente em alguns segundos.','NexusGuard bereitet seine Systeme vor. Versuche es in wenigen Sekunden erneut.','NexusGuard prépare ses systèmes. Réessaie dans quelques secondes.'),
+ ('Este juego no está habilitado en este canal. Consulta al staff.','This game is not enabled in this channel. Ask the staff.','Este jogo não está ativo neste canal. Consulte a equipe.','Dieses Spiel ist in diesem Kanal nicht aktiviert. Frage das Team.','Ce jeu est désactivé dans ce salon. Contacte le staff.'),
+ ('Termina tu partida anterior primero.','Finish your previous game first.','Termine a partida anterior primeiro.','Beende zuerst dein vorheriges Spiel.','Termine ta partie précédente.'),
+ ('Hay muchas partidas activas. Intenta más tarde.','Too many active games. Try again later.','Há muitas partidas ativas. Tente mais tarde.','Zu viele aktive Spiele. Versuche es später.','Trop de parties actives. Réessaie plus tard.'),
+ ('Esta partida pertenece a otro jugador.','This game belongs to another player.','Esta partida pertence a outro jogador.','Dieses Spiel gehört einem anderen Spieler.','Cette partie appartient à un autre joueur.'),
+ ('El juego está desactivado o cambió de canal.','The game is disabled or its channel changed.','O jogo foi desativado ou mudou de canal.','Das Spiel wurde deaktiviert oder der Kanal geändert.','Le jeu est désactivé ou a changé de salon.'),
+ ('Resultado','Result','Resultado','Ergebnis','Résultat'),
+ ('Partida terminada.','Game ended.','Partida encerrada.','Spiel beendet.','Partie terminée.'),
+ ('Terminar','End','Encerrar','Beenden','Terminer'),
+ ('Girar rueda','Spin wheel','Girar roda','Rad drehen','Tourner la roue'),
+ ('Lanzar dados','Roll dice','Lançar dados','Würfeln','Lancer les dés'),
+ ('Sí','Yes','Sim','Ja','Oui'),('No','No','Não','Nein','Non'),('No sé','I don’t know','Não sei','Ich weiß nicht','Je ne sais pas'),
+ ('Adivina el número','Guess the number','Adivinhe o número','Errate die Zahl','Devine le nombre'),
+ ('Adivina el personaje','Guess the character','Adivinhe o personagem','Errate die Figur','Devine le personnage'),
+ ('Rueda arcade','Arcade wheel','Roda arcade','Arcade-Rad','Roue arcade'),('Dados arcade','Arcade dice','Dados arcade','Arcade-Würfel','Dés arcade'),
+ ('Piedra','Rock','Pedra','Stein','Pierre'),('Papel','Paper','Papel','Papier','Papier'),('Tijera','Scissors','Tesoura','Schere','Ciseaux'),
+ ('Piedra, papel o tijera','Rock, paper, scissors','Pedra, papel ou tesoura','Schere, Stein, Papier','Pierre, papier, ciseaux'),
+ ('Mantenimiento','Maintenance','Manutenção','Wartung','Maintenance'),
+]
 LOCAL={lang:{r[0]:r[i] for r in ROWS} for i,lang in enumerate(('es','en','pt','de','fr'))}
 
 def safe_literal(s):
@@ -68,7 +92,11 @@ def remote(lang,text,mode):
 
 def lookup(lang,text,mode='normal',wait=0):
     global LAST,BLOCKED
-    if lang not in LANGS or lang=='es' or mode not in ('normal','soft') or not allowed(text):return text
+    if lang not in LANGS or lang=='es' or mode not in ('normal','soft') or not isinstance(text,str):return text
+    # Curated exact matches never need network or the source scanner.
+    curated=LOCAL.get(lang,{}).get(text)
+    if curated is not None:return curated
+    if not allowed(text):return text
     local=local_text(lang,text)
     if local!=text:return local
     key=(lang,text,mode)
@@ -108,7 +136,8 @@ async def translate_embed(embed,cfg):
                 if len(prefix+translated)<=limit and len(embed)+len(prefix+translated)-len(text)<=6000:setattr(embed,key,prefix+translated)
     for i,f in enumerate(embed.fields):
         title=lookup(lang,f.name,mode)
-        if title!=f.name and len(title)<=256 and len(embed)+len(title)-len(f.name)<=6000:embed.set_field_at(i,name=title,value=f.value,inline=f.inline)
+        value=lookup(lang,f.value,mode)
+        if (title!=f.name or value!=f.value) and len(title)<=256 and len(value)<=1024 and len(embed)+len(title)+len(value)-len(f.name)-len(f.value)<=6000:embed.set_field_at(i,name=title,value=value,inline=f.inline)
 
 WELCOME_TEMPLATES={
  'en':'Welcome {mencion} to **{server}**! Respect the community rules, treat everyone kindly and enjoy your stay.',

@@ -272,7 +272,15 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             return await manage(bot,guild,member,kw.get('payload'))
         if action in {'access_list','access_change'}:
             if member.id!=guild.owner_id: raise PermissionError()
-            if action=='access_list':return policy(gid)
+            def access_snapshot(p):
+                ids=set(p['admins'])|set(p['excluded'])
+                members={str(m.id):m for m in getattr(guild,'members',()) if not getattr(m,'bot',False) and m.id!=guild.owner_id}
+                rows=sorted(members.values(),key=lambda m:(m.display_name.casefold(),m.id))[:250]
+                for uid in ids:
+                    m=members.get(uid)
+                    if m and m not in rows:rows.append(m)
+                return {**p,'members':[{'id':str(m.id),'name':m.display_name,'username':m.name} for m in rows]}
+            if action=='access_list':return access_snapshot(policy(gid))
             payload=kw.get('payload')
             if not isinstance(payload,dict) or set(payload)!={'action','target'}:raise ValueError('Solicitud inválida / Invalid request.')
             if payload['action']=='add':
@@ -280,7 +288,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 try: target=await guild.fetch_member(int(snow(payload['target'])))
                 except discord.NotFound:raise ValueError('El usuario debe pertenecer al servidor / User must be a member.') from None
                 if getattr(target,'bot',False):raise ValueError('No puedes delegar a bots / Cannot delegate to bots.')
-            return dict(change(gid,payload['target'],payload['action'],guild.owner_id),saved=True,cloud_pending=bool(getattr(bot.storage,'enabled',False)))
+            return dict(access_snapshot(change(gid,payload['target'],payload['action'],guild.owner_id)),saved=True,cloud_pending=bool(getattr(bot.storage,'enabled',False)))
         channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if guild.me and c.permissions_for(guild.me).send_messages and c.permissions_for(guild.me).view_channel and c.permissions_for(member).view_channel]
         link_channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if guild.me and c.permissions_for(guild.me).view_channel and c.permissions_for(member).view_channel]
         cfg=get_cfg(gid)
@@ -516,7 +524,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
         if set(patch)&{'memes_enabled','memes_channel','memes_category','memes_recommendations'} and patch.get('memes_enabled',cfg.get('memes_enabled')):
             meme_channel=guild.get_channel(int(patch.get('memes_channel',cfg.get('memes_channel')) or 0))
             if not meme_channel or not guild.me or not meme_channel.permissions_for(guild.me).embed_links or not meme_channel.permissions_for(guild.me).send_messages or not meme_channel.permissions_for(guild.me).view_channel or not meme_channel.permissions_for(member).view_channel:raise ValueError('Selecciona un canal de memes visible con permisos de mensajes y embeds.')
-        if patch.get('games_enabled',cfg.get('games_enabled')) and set(patch)&{'games_enabled','games_channel','games_count','games_count_channel'}:
+        if patch.get('games_enabled',cfg.get('games_enabled')) and set(patch)&{'games_enabled','games_channel','games_count','games_count_channel','games_competitive','games_poker'}:
             if not patch.get('games_channel',cfg.get('games_channel')):raise ValueError('Selecciona el canal de juegos.')
             if patch.get('games_count',cfg.get('games_count')) and not patch.get('games_count_channel',cfg.get('games_count_channel')):raise ValueError('Selecciona el canal de conteo.')
         if set(patch)&LOG_KEYS: await validate_log_channels(guild,member,patch)

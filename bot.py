@@ -193,7 +193,7 @@ def _guild_cfg_default():
         "anti_nick_spam":  True,
         "captcha":         False,
         "captcha_method": "code",
-        "games_count":False,"games_count_channel":None,"votes_mode":"embed","games_akinator_engine":"online",
+        "games_count":False,"games_count_channel":None,"games_competitive":False,"games_poker":False,"votes_mode":"embed","games_akinator_engine":"online",
         # Anti-spam avanzado
         "anti_zalgo":      True,
         "anti_repeticion": True,
