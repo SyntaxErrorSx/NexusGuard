@@ -76,12 +76,21 @@ def image_bytes(raw):
     if len(b)>1048576 or not (b.startswith(b'\x89PNG\r\n\x1a\n') or b.startswith(b'\xff\xd8\xff') or b.startswith((b'GIF87a',b'GIF89a'))):raise ValueError('PNG, JPEG o GIF hasta 1 MB / up to 1 MB')
     return b
 
+def nickname_matches(member,value):
+    if member is None or not hasattr(member,'nick'):return False
+    return (member.nick or None)==(value or None)
+
 async def manage(bot,guild,member,p):
     import discord
     if member.id!=guild.owner_id:raise PermissionError('Solo el propietario del servidor puede gestionar Premium Studio / Only the server owner can manage Premium Studio.')
     if not isinstance(p,dict):raise ValueError('Solicitud inválida')
     action=p.get('action');gid=guild.id
-    if action=='list':return status(bot,guild)
+    if action=='list':
+        result=status(bot,guild)
+        if getattr(bot,'user',None):
+            try:result['profile']=profile_snapshot(bot,guild,await guild.fetch_member(bot.user.id))
+            except discord.HTTPException:pass
+        return result
     if action=='link':
         from nexus_commerce import load,assign,active_grants
         if any(g['product'].get('slots') for g in active_grants(load(),who=member.id)):
@@ -110,6 +119,12 @@ async def manage(bot,guild,member,p):
             try:updated=await guild.me.edit(**{field:value},reason='Nexus Premium guild branding')
             except discord.Forbidden:raise PermissionError('Discord rechazó el cambio de identidad. Revisa los permisos del bot / Discord denied the profile change. Check bot permissions.') from None
             except discord.HTTPException:raise ValueError('Discord rechazó el cambio de perfil / Discord rejected the profile change') from None
+            if field=='nick':
+                # Verify the actual nickname, not the dashboard draft or cached member.
+                if not nickname_matches(updated,value):
+                    try:updated=await guild.fetch_member(bot.user.id)
+                    except discord.HTTPException:raise ValueError('No se pudo verificar el apodo en Discord.') from None
+                if not nickname_matches(updated,value):raise ValueError('Discord no confirmó el apodo solicitado. Comprueba los permisos del bot.')
             if field=='bio':
                 row=record(gid);row['brand_bio']=value or '';save(gid,row)
             return {**status(bot,guild),'profile':profile_snapshot(bot,guild,updated)}

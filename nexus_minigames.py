@@ -130,7 +130,7 @@ class OnlineCharacter(Game):
 class Lobby(discord.ui.View):
     def __init__(self,start):
         super().__init__(timeout=None);self.start_game=start
-    @discord.ui.select(custom_id='nexus:games:lobby:v1',placeholder='Elige tu partida',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Adivina el número','numero','🔢'),('Trivia · 5 rondas','trivia','🧠'),('Adivina el personaje','personaje','🔮'),('Piedra, papel o tijera','ppt','✊'),('Rueda arcade','rueda','🎡'),('Dados arcade','dados','🎲')]])
+    @discord.ui.select(custom_id='nexus:games:lobby:v1',placeholder='Elige tu partida',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Adivina el número','numero','🔢'),('Trivia · 5 rondas','trivia','🧠'),('Adivina el personaje','personaje','🔮'),('Piedra, papel o tijera','ppt','✊'),('Rueda arcade','rueda','🎡'),('Dados arcade','dados','🎲'),('Póker competitivo · 5 cartas','poker','♠️')]])
     async def choose(self,i,select):
         await self.start_game(i,select.values[0])
 
@@ -164,6 +164,11 @@ def install(bot,get_cfg):
     async def start_game(i,game):
         from nexus_translation import local_text
         lang=get_cfg(i.guild.id).get('control_lang','es') if i.guild else 'es'
+        if game=='poker':
+            from nexus_arcade import blocked_reason
+            if not i.guild:return await i.response.send_message('Usa el panel en el servidor.',ephemeral=True)
+            error=blocked_reason(get_cfg(i.guild.id),i.channel_id,'poker',getattr(bot,'maintenance_check',lambda:False)())
+            return await i.response.send_message(error or '♠ Póker de cinco cartas: usa `/comunidad duelo`, elige un rival, Póker y los puntos de partida. Se abrirá un hilo público.',ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
         if game not in GAMES or not allowed(i,game):return await i.response.send_message(local_text(lang,'Este juego no está habilitado en este canal. Consulta al staff.'),ephemeral=True)
         if i.user.id in active:return await i.response.send_message(local_text(lang,'Termina tu partida anterior primero.'),ephemeral=True)
         if len(active)>=100:return await i.response.send_message(local_text(lang,'Hay muchas partidas activas. Intenta más tarde.'),ephemeral=True)

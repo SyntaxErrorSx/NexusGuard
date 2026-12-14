@@ -87,12 +87,23 @@ WORDS={
 
 def words(lang):return WORDS.get(lang,WORDS['es'])
 
+GAME_FLAGS={'poker':'games_poker','dice':'games_dice','wheel':'games_wheel'}
+
+def blocked_reason(cfg,channel,game,maintenance=False):
+    if maintenance or any(cfg.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):return 'Los juegos están pausados por mantenimiento o seguridad.'
+    if not cfg.get('games_enabled'):return 'Activa Minigames activos en el dashboard y guarda.'
+    if not cfg.get('games_competitive'):return 'Activa Duelos competitivos en Minijuegos y guarda.'
+    if not cfg.get(GAME_FLAGS.get(game,'')):return 'Activa '+{'poker':'Póker de cinco cartas','dice':'Dados arcade','wheel':'Rueda arcade'}.get(game,'este juego')+' en Minijuegos y guarda.'
+    dest=cfg.get('games_channel')
+    if not dest:return 'Selecciona y guarda el canal de juegos en Minijuegos.'
+    if str(dest)!=str(channel):return f'Usa el comando en el canal de juegos configurado: <#{dest}>.'
+    return None
+
 def install(bot,get_cfg,group):
     active={}
-    def enabled(gid,channel,game):
-        if getattr(bot,'maintenance_check',lambda:False)():return False
-        c=get_cfg(gid)
-        return bool(c.get('games_enabled') and c.get('games_competitive') and str(c.get('games_channel'))==str(channel) and c.get({'poker':'games_poker','dice':'games_dice','wheel':'games_wheel'}[game]) and not any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')))
+    def reason(gid,channel,game):
+        return blocked_reason(get_cfg(gid),channel,game,getattr(bot,'maintenance_check',lambda:False)())
+    def enabled(gid,channel,game):return reason(gid,channel,game) is None
     class Duel(discord.ui.View):
         def __init__(self,match,gid,channel,w):
             super().__init__(timeout=300);self.m=match;self.gid=gid;self.channel=channel;self.w=w;self.lock=asyncio.Lock();self.accepted=False;self.done=False;self.msg=None;self.thread=None;self.build()
@@ -173,11 +184,13 @@ def install(bot,get_cfg,group):
     @app_commands.choices(juego=[app_commands.Choice(name='Póker · 5 cartas',value='poker'),app_commands.Choice(name='Dados',value='dice'),app_commands.Choice(name='Rueda',value='wheel')])
     async def duel(i:discord.Interaction,rival:discord.Member,juego:app_commands.Choice[str],puntos:app_commands.Range[int,1,100]=10):
         w=words(get_cfg(i.guild_id).get('control_lang','es')) if i.guild_id else words('es')
-        if not i.guild or not isinstance(i.channel,discord.TextChannel) or not enabled(i.guild_id,i.channel_id,juego.value):return await i.response.send_message(w[18],ephemeral=True)
+        if not i.guild or not isinstance(i.channel,discord.TextChannel):return await i.response.send_message('Usa el comando en un canal de texto del servidor, no dentro de otro hilo.',ephemeral=True)
+        error=reason(i.guild_id,i.channel_id,juego.value)
+        if error:return await i.response.send_message(error,ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
         if rival.bot or rival.id==i.user.id:return await i.response.send_message(w[19],ephemeral=True)
         perms=i.channel.permissions_for(i.guild.me)
-        if not (perms.view_channel and perms.create_public_threads and perms.send_messages_in_threads and perms.embed_links and (juego.value!='poker' or perms.attach_files)):return await i.response.send_message(w[21],ephemeral=True)
-        if not i.channel.permissions_for(rival).view_channel or not i.channel.permissions_for(rival).send_messages_in_threads:return await i.response.send_message(w[18],ephemeral=True)
+        if not (perms.view_channel and perms.send_messages and perms.create_public_threads and perms.send_messages_in_threads and perms.embed_links and (juego.value!='poker' or perms.attach_files)):return await i.response.send_message(w[21],ephemeral=True)
+        if not i.channel.permissions_for(rival).view_channel or not i.channel.permissions_for(rival).send_messages_in_threads:return await i.response.send_message('El rival necesita acceso al canal y permiso para enviar mensajes en hilos.',ephemeral=True)
         if any((i.guild_id,u) in active for u in (i.user.id,rival.id)) or len(active)>=200:return await i.response.send_message(w[20],ephemeral=True)
         view=Duel(Match(i.user.id,rival.id,juego.value,puntos),i.guild_id,i.channel_id,w)
         for u in view.m.players:active[(i.guild_id,u)]=view

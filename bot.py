@@ -3808,7 +3808,7 @@ async def on_member_update(before: discord.Member, after: discord.Member):
     cfg = get_guild_cfg(after.guild.id)
     if not cfg["anti_nick_spam"]:
         return
-    if before.display_name == after.display_name or es_exento(after.id,after):
+    if after.id == bot.user.id or before.display_name == after.display_name or es_exento(after.id,after):
         return
     
     ahora = datetime.now(timezone.utc)
