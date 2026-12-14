@@ -410,6 +410,19 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             from nexus_dashboard_overview import module_map
             from nexus_defense import settings as defense_settings
             staff=staff_allowed(member,guild)
+            if staff:
+                from nexus_v14 import runtime
+                from nexus_community_plus import ACHIEVEMENTS
+                row=runtime(gid);uid=str(member.id)
+                vals['achievement_progress']={
+                    'levels':bool(cfg.get('v14',{}).get('levels',{}).get('enabled')),
+                    'enabled':bool(vals.get('achievements_enabled')),
+                    'counts':{kind:row.get('achievement_'+kind,{}).get(uid,{}).get('count',0) for kind in ACHIEVEMENTS},
+                    'pending':len(row.get('achievement_pending',{}).get(uid,[])),
+                    'notification_ok':not vals.get('achievements_channel') or str(vals['achievements_channel']) in {c['id'] for c in channels},
+                }
+                for k in ('achievements_allow_channels','achievements_ignore_channels'):
+                    vals[k]=[str(cid) for cid in (vals.get(k) or [])]
             available_sections=[section[0] for section in SECTIONS if access_level!='delegated' or section[0] in {'bienvenida','ia','public-showcase'}]
             if not staff:available_sections=[k for k in available_sections if k not in {'logs','minigames','memes','freegames','achievements','boost-notices','afk-notices','roleplay','invite-notices','selfroles'}]
             if not showcase_allowed:available_sections=[k for k in available_sections if k!='public-showcase']

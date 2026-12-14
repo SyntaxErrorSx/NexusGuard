@@ -231,8 +231,8 @@ async def boost(bot,b,a):
 # Lifetime milestones. Preserve the previous reaction record schema verbatim.
 ACHIEVEMENTS={
     'reactions':({5:10,25:20,100:40},3,'Reaccionaste a {count} mensajes distintos'),
-    'messages':({25:10,100:25,500:50},15,'Enviaste {count} mensajes'),
-    'replies':({5:10,25:20,100:40},20,'Respondiste a {count} mensajes distintos'),
+    'messages':({25:10,100:25,500:50},0,'Enviaste {count} mensajes'),
+    'replies':({5:10,25:20,100:40},0,'Respondiste a {count} mensajes distintos'),
     'edits':({5:5,20:10,50:20},60,'Editaste {count} mensajes distintos'),
 }
 
@@ -247,7 +247,7 @@ def advance_achievement(row,uid,kind,event_id,now,digest=None):
     milestones,cooldown,_=ACHIEVEMENTS[kind]
     users=row.setdefault('achievement_reactions' if kind=='reactions' else 'achievement_'+kind,{})
     record=users.setdefault(str(uid),{'ids':[],'count':0,'last':0})
-    if record['count']>=max(milestones) or str(event_id) in record['ids'] or now-record['last']<cooldown:return None
+    if record['count']>=max(milestones) or str(event_id) in record['ids'] or (cooldown and now-record['last']<cooldown):return None
     if digest and digest==record.get('digest'):return None
     record['ids'].append(str(event_id));record['count']+=1;record['last']=now
     if digest:record['digest']=digest
@@ -261,11 +261,11 @@ def activity_events(message,before=None):
     import discord
     if getattr(message,'webhook_id',None) or message.author.bot:return []
     body=' '.join((message.content or '').casefold().split())
-    if len(body)<3:return []
-    digest=hashlib.sha256(body.encode('utf-8')).hexdigest()
+    if not body and not getattr(message,'attachments',None) and not getattr(message,'stickers',None):return []
+    digest=hashlib.sha256(body.encode('utf-8')).hexdigest() if body else None
     if before is not None:
         old=' '.join((before.content or '').casefold().split())
-        if old==body or (discord.utils.utcnow()-message.created_at).total_seconds()>86400:return []
+        if len(body)<3 or old==body or (discord.utils.utcnow()-message.created_at).total_seconds()>86400:return []
         return [('edits',message.id,digest)]
     if message.type not in (discord.MessageType.default,discord.MessageType.reply):return []
     events=[('messages',message.id,digest)]
@@ -276,18 +276,61 @@ def activity_events(message,before=None):
         events.append(('replies',target.id,digest))
     return events
 
+# Prevent concurrent delivery attempts for the same member. XP and milestones
+# are persisted before any Discord/network await; only notices are retried.
+_achievement_delivering=set()
+
+def achievement_channel(g,raw):
+    try:return g.get_channel(int(raw or 0))
+    except (TypeError,ValueError):return None
+
+async def deliver_achievement_pending(g,m,ch,c):
+    from nexus_v14 import runtime,save_runtime
+    key=(g.id,m.id);uid=str(m.id)
+    if key in _achievement_delivering:return
+    _achievement_delivering.add(key)
+    try:
+        while True:
+            row=runtime(g.id); pending=row.get('achievement_pending',{}).get(uid,[])
+            if not pending:return
+            entry=pending[0];now=time.time()
+            if now-entry.get('attempt',0)<30:return
+            # Explicit destination is respected even if it becomes unavailable.
+            dest=achievement_channel(g,c.get('achievements_channel')) if c.get('achievements_channel') else ch
+            if not permitted(dest,g):
+                entry['attempt']=now;save_runtime(g.id,row)
+                LOG.warning('Achievement notice pending guild=%s: notification channel unavailable',g.id)
+                return
+            entry['attempt']=now;save_runtime(g.id,row)
+            try:await achievement_notice(dest,m,c,entry['count'],entry['reward'],entry['kind'])
+            except Exception:
+                LOG.exception('Achievement notice pending guild=%s',g.id);return
+            # Re-read after await so other messages/XP updates are not lost.
+            row=runtime(g.id); queue=row.get('achievement_pending',{}).get(uid,[])
+            queue[:]=[x for x in queue if (x['kind'],x['count'])!=(entry['kind'],entry['count'])]
+            if not queue:row.get('achievement_pending',{}).pop(uid,None)
+            save_runtime(g.id,row)
+    finally:_achievement_delivering.discard(key)
+
 async def award_activity(bot,g,m,ch,events):
     from nexus_v14 import runtime,save_runtime,cfg,level_for,apply_level_rewards,announce_level
     if not getattr(bot,'nexus_initialized',False) or not g or not m or m.bot or m.guild!=g or m.is_timed_out():return
     c=get_cfg(bot,g)
-    if not c['achievements_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')) or not permitted(ch,g) or not ch.permissions_for(g.default_role).view_channel:return
+    if not c['achievements_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')) or not ch or not g.me or getattr(ch,'guild',None)!=g or not ch.permissions_for(g.me).view_channel:return
     if c.get('captcha') and str(c.get('captcha_channel'))==str(ch.id):return
     s=cfg(bot,g).get('levels',{})
-    if not s.get('enabled') or (s.get('allow_channels') and str(ch.id) not in s['allow_channels']) or str(ch.id) in s.get('ignore_channels',[]) or any(str(r.id) in s.get('ignore_roles',[]) for r in m.roles):return
-    # Achievement filters are additional to the existing XP restrictions.
-    allowed={str(cid) for cid in (c.get('achievements_allow_channels') or [])}
-    ignored={str(cid) for cid in (c.get('achievements_ignore_channels') or [])}
-    if str(ch.id) in ignored or (allowed and str(ch.id) not in allowed):return
+    cid=str(ch.id)
+    xp_allowed={str(x) for x in (s.get('allow_channels') or [])}
+    xp_ignored={str(x) for x in (s.get('ignore_channels') or [])}
+    ignored_roles={str(x) for x in (s.get('ignore_roles') or [])}
+    if not s.get('enabled') or cid in xp_ignored or any(str(r.id) in ignored_roles for r in m.roles):return
+    allowed={str(x) for x in (c.get('achievements_allow_channels') or [])}
+    ignored={str(x) for x in (c.get('achievements_ignore_channels') or [])}
+    if cid in ignored or (allowed and cid not in allowed):return
+    # An explicit achievement allow-list is independent of the XP allow-list.
+    # XP exclusions and ignored roles remain hard restrictions. Private channels
+    # never count by default; a staff member must explicitly select them.
+    if not allowed and ((xp_allowed and cid not in xp_allowed) or not ch.permissions_for(g.default_role).view_channel):return
     events=[e for e in events if c.get('achievements_'+e[0],True)]
     if not events:return
     row=runtime(g.id);now=time.time();earned=[];changed=False
@@ -296,22 +339,19 @@ async def award_activity(bot,g,m,ch,events):
         if result is None:continue
         changed=True;count,reward=result
         if reward:earned.append((kind,count,reward))
-    if not changed:return
     old=new=xp=0
     if earned:
         x=row.setdefault('xp',{}).setdefault(str(m.id),{'xp':0,'last':0,'last_voice':0})
         old=level_for(x['xp']);x['xp']+=sum(e[2] for e in earned);xp=x['xp'];new=level_for(xp)
-    # No await between load, increment and save: same single writer as normal XP.
-    save_runtime(g.id,row)
-    if not earned:return
-    dest=g.get_channel(c['achievements_channel'] or 0) or ch
-    if not permitted(dest,g):dest=ch
-    for kind,count,reward in earned:
-        try:await achievement_notice(dest,m,c,count,reward,kind)
-        except Exception:LOG.exception('Achievement delivery failed guild=%s',g.id)
+        queue=row.setdefault('achievement_pending',{}).setdefault(str(m.id),[])
+        queue.extend({'kind':kind,'count':count,'reward':reward,'attempt':0} for kind,count,reward in earned)
+    if changed:save_runtime(g.id,row)
+    if row.get('achievement_pending',{}).get(str(m.id)):
+        await deliver_achievement_pending(g,m,ch,c)
     if new>old:
         await apply_level_rewards(m,s,new)
-        target=g.get_channel(int(s['channel'])) if s.get('channel') else dest
+        dest=achievement_channel(g,c.get('achievements_channel')) if c.get('achievements_channel') else ch
+        target=achievement_channel(g,s['channel']) if s.get('channel') else dest
         if permitted(target,g):await announce_level(bot,target,m,old,new,xp)
 
 async def reaction(bot,payload):
@@ -331,24 +371,36 @@ def achievement_card(name,avatar,count,reward,kind='reactions'):
     im=Image.new('RGB',(1000,360),'#101816');a=Image.new('RGBA',im.size);d=ImageDraw.Draw(a);d.ellipse((-180,-180,620,480),fill=(43,106,78,160));im=Image.alpha_composite(im.convert('RGBA'),a.filter(ImageFilter.GaussianBlur(95)));d=ImageDraw.Draw(im);d.rounded_rectangle((12,12,987,347),radius=30,outline='#688D7B',width=2);circle_avatar(im,load_image(avatar,(220,220)),name,48,70,220);d=ImageDraw.Draw(im);textfit(d,'NEXUS / ACHIEVEMENT UNLOCKED',(315,62),620,22,'#9DD6B6',True);textfit(d,name,(315,132),640,52,'white',True);textfit(d,achievement_label(kind,count),(315,207),640,33,'#DFEAE4');d.rounded_rectangle((315,252,940,312),radius=24,fill='#203D30');textfit(d,f'+{reward} XP  ·  LOGRO DESBLOQUEADO',(627,282),590,27,'#B4E8C6',True,'mm');out=io.BytesIO();im.convert('RGB').save(out,'PNG');return out.getvalue()
 async def achievement_notice(dest,m,c,count,reward,kind='reactions'):
     import discord
-    from nexus_rank_card import avatar_bytes
-    from nexus_embed_studio import validate_upload
-    avatar=await avatar_bytes(m);raw=await asyncio.to_thread(achievement_card,m.display_name,avatar,count,reward,kind);file=discord.File(io.BytesIO(raw),filename='nexus-achievement.png');extra=None
     mention=discord.AllowedMentions(everyone=False,roles=False,users=[m],replied_user=False)
     body=f'✦ ¡Logro desbloqueado, {m.mention}! {achievement_label(kind,count)}. **+{reward} XP**.'
+    permissions=dest.permissions_for(m.guild.me)
+    files=[];card=None;extra=None;url=https(c.get('achievements_banner'))
     try:
-        if c.get('achievements_upload'):
-            data=validate_upload(c['achievements_upload']);ext='gif' if data.startswith(b'GIF') else 'png' if data.startswith(b'\x89PNG') else 'jpg';extra=discord.File(io.BytesIO(data),filename='nexus-achievement-banner.'+ext)
-        url=https(c.get('achievements_banner'));files=[file]+([extra] if extra else [])
-        if not dest.permissions_for(m.guild.me).attach_files:files=[]
-        if c['achievements_mode']=='embed' and dest.permissions_for(m.guild.me).embed_links:
-            e=discord.Embed(title='✦ Nuevo logro',description=f'{achievement_label(kind,count)}\n**+{reward} XP**',color=0x87BBA2);e.set_thumbnail(url=m.display_avatar.url)
-            if files:e.set_image(url='attachment://nexus-achievement.png')
-            embeds=[e]
-            if (extra and files) or url:
-                banner=discord.Embed(color=0x87BBA2);banner.set_image(url='attachment://'+extra.filename if extra and files else url);embeds.append(banner)
-            await dest.send(content=m.mention,embeds=embeds,files=files,allowed_mentions=mention)
-        else:await dest.send(content=body+('\n'+url if url else ''),files=files,allowed_mentions=mention)
+        if permissions.attach_files:
+            try:
+                from nexus_rank_card import avatar_bytes
+                avatar=await avatar_bytes(m)
+                raw=await asyncio.to_thread(achievement_card,m.display_name,avatar,count,reward,kind)
+                card=discord.File(io.BytesIO(raw),filename='nexus-achievement.png');files.append(card)
+            except Exception:LOG.exception('Achievement card unavailable; sending notice without card')
+            if c.get('achievements_upload'):
+                try:
+                    from nexus_embed_studio import validate_upload
+                    data=validate_upload(c['achievements_upload']);ext='gif' if data.startswith(b'GIF') else 'png' if data.startswith(b'\x89PNG') else 'jpg'
+                    extra=discord.File(io.BytesIO(data),filename='nexus-achievement-banner.'+ext);files.append(extra)
+                except Exception:LOG.exception('Achievement banner unavailable; sending notice without banner')
+        try:
+            if c['achievements_mode']=='embed' and permissions.embed_links:
+                e=discord.Embed(title='✦ Nuevo logro',description=f'{achievement_label(kind,count)}\n**+{reward} XP**',color=0x87BBA2);e.set_thumbnail(url=m.display_avatar.url)
+                if card:e.set_image(url='attachment://nexus-achievement.png')
+                embeds=[e]
+                if extra or url:
+                    banner=discord.Embed(color=0x87BBA2);banner.set_image(url='attachment://'+extra.filename if extra else url);embeds.append(banner)
+                await dest.send(content=m.mention,embeds=embeds,files=files,allowed_mentions=mention)
+            else:await dest.send(content=body+('\n'+url if url else ''),files=files,allowed_mentions=mention)
+        except discord.HTTPException as exc:
+            # Only retry definite client rejections, not ambiguous network/5xx errors.
+            if exc.status not in (400,403,413) or (not files and c['achievements_mode']!='embed'):raise
+            await dest.send(content=body,allowed_mentions=mention)
     finally:
-        file.close()
-        if extra:extra.close()
+        for file in files:file.close()

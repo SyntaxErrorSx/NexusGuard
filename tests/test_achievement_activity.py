@@ -112,3 +112,88 @@ def test_achievement_channel_lists_config():
         assert cp.DEFAULTS[key]==[]
         assert validate_patch({key:[cid,cid]})=={key:[cid]}
         with pytest.raises(ValueError):validate_patch({key:['invalid']})
+
+
+def test_fast_distinct_messages_and_replies():
+    row={}
+    for n in range(1,26):
+        assert cp.advance_achievement(row,7,'messages',n,100+n*.2,str(n))==(n,10 if n==25 else 0)
+    assert cp.advance_achievement(row,7,'messages',26,106,'25') is None
+    for n in range(1,6):
+        assert cp.advance_achievement(row,7,'replies',n,100+n*.2,str(n))==(n,10 if n==5 else 0)
+
+
+def test_short_messages_and_attachments(fake_discord):
+    d,now=fake_discord
+    m=d.Message();m.author=types.SimpleNamespace(bot=False);m.id=1;m.type=0;m.content='ok';m.created_at=now
+    assert cp.activity_events(m)[0][:2]==('messages',1)
+    m.content='';m.attachments=[object()]
+    assert cp.activity_events(m)==[('messages',1,None)]
+    m.attachments=[];assert cp.activity_events(m)==[]
+
+
+@pytest.mark.parametrize('mode',['public','explicit_private','explicit_independent','xp_excluded','wrong_channel','pending_retry'])
+def test_real_message_flow(monkeypatch,fake_discord,mode):
+    d,now=fake_discord;state={};calls=[];clock=[1000.0]
+    monkeypatch.setattr(cp.time,'time',lambda:clock[0])
+    g=types.SimpleNamespace(id=1,me=object(),default_role=object())
+    m=types.SimpleNamespace(id=7,guild=g,bot=False,roles=[],is_timed_out=lambda:False)
+    ch=types.SimpleNamespace(id=3,guild=g,permissions_for=lambda actor:types.SimpleNamespace(view_channel=not(mode=='explicit_private' and actor is g.default_role),send_messages=True))
+    dest=types.SimpleNamespace(id=4,guild=g,permissions_for=lambda actor:types.SimpleNamespace(view_channel=True,send_messages=True))
+    g.get_channel=lambda cid:{3:ch,4:dest}.get(cid)
+    conf={'achievements_enabled':True,'achievements_channel':'4'};levels={'enabled':True}
+    if mode in ('explicit_private','explicit_independent','xp_excluded'):conf['achievements_allow_channels']=['3']
+    if mode=='explicit_independent':levels['allow_channels']=['9']
+    if mode=='xp_excluded':levels['ignore_channels']=[3]
+    if mode=='wrong_channel':conf['achievements_allow_channels']=['9']
+    bot=types.SimpleNamespace(nexus_initialized=True,v12_get_cfg=lambda _:conf)
+    def save(gid,row):state.clear();state.update(copy.deepcopy(row))
+    async def no_op(*args):pass
+    async def notice(target,member,c,count,reward,kind):
+        assert target is dest and member is m
+        calls.append((kind,count,reward))
+        if mode=='pending_retry' and len(calls)==1:raise RuntimeError('temporarily unavailable')
+    monkeypatch.setitem(sys.modules,'nexus_v14',types.SimpleNamespace(runtime=lambda _:copy.deepcopy(state),save_runtime=save,cfg=lambda *_:{'levels':levels},level_for=lambda x:0,apply_level_rewards=no_op,announce_level=no_op))
+    monkeypatch.setattr(cp,'achievement_notice',notice)
+    async def scenario():
+        for n in range(1,26):
+            msg=d.Message();msg.guild=g;msg.author=m;msg.channel=ch;msg.id=n;msg.type=0;msg.content=f'Mensaje {n}';msg.created_at=now
+            clock[0]+=.5;await cp.message_activity(bot,msg)
+        if mode in ('xp_excluded','wrong_channel'):
+            assert state=={} and not calls;return
+        assert state['achievement_messages']['7']['count']==25
+        assert state['xp']['7']['xp']==10 and calls==[('messages',25,10)]
+        if mode=='pending_retry':
+            assert len(state['achievement_pending']['7'])==1
+            clock[0]+=31;await cp.message_activity(bot,msg)
+            assert calls==[('messages',25,10)]*2 and not state['achievement_pending']
+            assert state['xp']['7']['xp']==10
+        else:assert not state['achievement_pending']
+        await cp.message_activity(bot,msg);assert state['xp']['7']['xp']==10
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('attach,fail_card,fail_rich',[(False,False,False),(True,True,False),(True,False,True)])
+def test_notice_fallback(monkeypatch,attach,fail_card,fail_rich):
+    class HTTPException(Exception):
+        status=400
+    class File:
+        def __init__(self,fp,filename):self.fp=fp;self.filename=filename
+        def close(self):self.fp.close()
+    calls=[]
+    async def avatar(m):return None
+    def card(*args):
+        if fail_card:raise RuntimeError('PIL error')
+        return b'png'
+    async def send(**kwargs):
+        calls.append(kwargs)
+        if fail_rich and len(calls)==1:raise HTTPException()
+    monkeypatch.setitem(sys.modules,'discord',types.SimpleNamespace(AllowedMentions=lambda **_:None,File=File,HTTPException=HTTPException))
+    monkeypatch.setitem(sys.modules,'nexus_rank_card',types.SimpleNamespace(avatar_bytes=avatar))
+    monkeypatch.setattr(cp,'achievement_card',card)
+    m=types.SimpleNamespace(mention='<@7>',display_name='Miembro',guild=types.SimpleNamespace(me=object()))
+    dest=types.SimpleNamespace(permissions_for=lambda _:types.SimpleNamespace(attach_files=attach,embed_links=False),send=send)
+    asyncio.run(cp.achievement_notice(dest,m,{'achievements_mode':'text'},25,10,'messages'))
+    assert '+10 XP' in calls[-1]['content']
+    if fail_rich:assert len(calls)==2 and 'files' not in calls[-1]
+    else:assert len(calls)==1 and not calls[-1]['files']
