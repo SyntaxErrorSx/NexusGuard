@@ -10,10 +10,10 @@ from urllib.parse import urlsplit, quote
 import aiohttp
 
 LOG=logging.getLogger(__name__)
-CATEGORIES={'mix':('memes','wholesomememes','me_irl','gamingmemes'),'wholesome':('wholesomememes',),'animals':('AnimalMemes','catmemes'),'gaming':('gamingmemes','gaming')}
+CATEGORIES={'mix':('memes','wholesomememes','me_irl','gamingmemes'),'wholesome':('wholesomememes',),'animals':('AnimalMemes','catmemes'),'gaming':('gamingmemes','gaming'),'tech':('ProgrammerHumor',),'cats':('catmemes',)}
 SITE_LINKS=(('Memedroid','https://es.memedroid.com/','Memes en español'),('Reddit','https://www.reddit.com/r/memes/','Comunidades y humor diario'),('Imgflip','https://imgflip.com/','Crea memes con plantillas'),('Know Your Meme','https://knowyourmeme.com/','Historia y tendencias de memes'),('GIPHY','https://giphy.com/','GIFs y reacciones'))
 # Original Spanish captions, rendered by the open Memegen API if Reddit is unavailable.
-LOCAL_CAPTIONS=(('drake','Reiniciar el servidor sin backup','Hacer backup antes de tocar nada'),('drake','Dormir temprano','Un meme más y ya'),('fine','Cuando dices que solo vas a cambiar una línea','Todo está bien'),('success','Por fin funciona','Y no tuve que reiniciar'),('buzz','Memes','Memes por todas partes'),('doge','Mucho meme','Muy comunidad'))
+LOCAL_CAPTIONS=(('drake','Reiniciar el servidor sin backup','Hacer backup antes de tocar nada'),('drake','Dormir temprano','Un meme más y ya'),('fine','Cuando dices que solo vas a cambiar una línea','Todo está bien'),('success','Por fin funciona','Y no tuve que reiniciar'),('buzz','Memes','Memes por todas partes'),('doge','Mucho meme','Muy comunidad'),('drake','Abrir veinte tickets','Leer las preguntas frecuentes'),('fine','Cuando el ping sube','Era mi conexión'),('success','El bot por fin responde','Momento de celebrar'),('buzz','Roles','Roles por todas partes'),('doge','Mucho código','Poco sueño'))
 _cache={};_recent=OrderedDict();_cooldown=OrderedDict();_lock=asyncio.Lock();_last_fetch=0;_blocked_until=0
 
 def safe_url(value,hosts):
@@ -36,7 +36,7 @@ def clean_meme(row,subreddit):
 def fallback(category):
     # Retain the previous reaction GIFs as a separate, keyless fallback.
     from nexus_meme_pool import FALLBACK_GIFS
-    if category=='animals':
+    if category in ('animals','cats'):
         gifs=FALLBACK_GIFS[24:29]+FALLBACK_GIFS[44:49]
         return {'url':random.choice(gifs or FALLBACK_GIFS),'post':'https://giphy.com/','title':'Una reacción para tu día','source':'GIPHY · colección de NexusGuard'}
     template,top,bottom=random.choice(LOCAL_CAPTIONS)

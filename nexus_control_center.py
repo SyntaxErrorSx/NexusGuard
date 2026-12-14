@@ -93,7 +93,7 @@ async def manage(bot,guild,actor,cfg,payload,save,legacy=None):
     if not staff_allowed(actor,guild):raise PermissionError()
     owner=actor.id==guild.owner_id
     def snapshot():
-        return dict(owner=owner,global_owner=actor.id in OWNER_IDS,enabled=cfg.get('control_audit_enabled',True),categories=cfg.get('control_audit_categories',list(GROUPS)),log_channel=str(cfg.get('audit_log_general',legacy) or ''),notice_channel=str(cfg.get('control_notice_channel') or ''),trust=cfg.get('control_trust',{'users':[],'roles':[]}),trust_only=cfg.get('control_trust_only',False),whitelist=cfg.get('control_whitelist',{'users':[],'roles':[]}),lang=cfg.get('control_lang','es'),translation=cfg.get('control_translation','normal'),invite=cfg.get('control_share_invite',False),join_mode=cfg.get('control_join_mode','embed'),global_log=global_config() if actor.id in OWNER_IDS else {},join_channel=str(cfg.get('nexus_join_channel') or '') if actor.id in OWNER_IDS else '',channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if staff_channel(guild,c,actor)],owner_channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if owner_destination(guild,c,actor)],roles=[{'id':str(r.id),'name':r.name} for r in guild.roles if not r.is_default() and not r.managed])
+        return dict(owner=owner,global_owner=actor.id in OWNER_IDS,enabled=cfg.get('control_audit_enabled',True),categories=cfg.get('control_audit_categories',list(GROUPS)),log_channel=str(cfg.get('audit_log_general',legacy) or ''),notice_channel=str(cfg.get('control_notice_channel') or ''),trust=cfg.get('control_trust',{'users':[],'roles':[]}),trust_only=cfg.get('control_trust_only',False),trust_links=cfg.get('control_trust_links',False),trust_invites=cfg.get('control_trust_invites',False),whitelist=cfg.get('control_whitelist',{'users':[],'roles':[]}),lang=cfg.get('control_lang','es'),translation=cfg.get('control_translation','normal'),invite=cfg.get('control_share_invite',False),join_mode=cfg.get('control_join_mode','embed'),global_log=global_config() if actor.id in OWNER_IDS else {},join_channel=str(cfg.get('nexus_join_channel') or '') if actor.id in OWNER_IDS else '',channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if staff_channel(guild,c,actor)],owner_channels=[{'id':str(c.id),'name':c.name} for c in guild.text_channels if owner_destination(guild,c,actor)],roles=[{'id':str(r.id),'name':r.name} for r in guild.roles if not r.is_default() and not r.managed])
     if payload is None:return snapshot()
     if not isinstance(payload,dict):raise ValueError('Solicitud inválida.')
     op=payload.get('action')
@@ -163,6 +163,7 @@ async def manage(bot,guild,actor,cfg,payload,save,legacy=None):
         else:row[kind]=[x for x in items if x!=uid]
         patch={key:row}
     elif op=='trust_only' and set(payload)=={'action','enabled'} and type(payload['enabled']) is bool:patch={'control_trust_only':payload['enabled']}
+    elif op=='trust_permissions' and set(payload)=={'action','links','invites'} and type(payload['links']) is bool and type(payload['invites']) is bool:patch={'control_trust_links':payload['links'],'control_trust_invites':payload['invites']}
     elif op=='language' and set(payload)=={'action','lang','mode'}:
         if payload['lang'] not in LANGS or payload['mode'] not in ('normal','soft'):raise ValueError('Idioma o modo inválido.')
         patch={'control_lang':payload['lang'],'control_translation':payload['mode']}
@@ -223,13 +224,17 @@ async def publish_news_notice(bot,get_cfg,news):
     for guild in list(bot.guilds):
         try:
             if DISCORD_COOLDOWN.remaining():return
-            cid=get_cfg(guild.id).get('control_notice_channel')
-            if not cid:continue
-            ch=guild.get_channel(int(cid))
-            if not staff_channel(guild,ch):continue
+            dest=news.get('destination','staff')
+            name='nexus-avisos-staff' if dest=='staff' else 'avisos-nexus'
+            ch=next((c for c in guild.text_channels if c.name==name),None)
+            if not ch or not guild.me:continue
+            perms=ch.permissions_for(guild.me)
+            if not (perms.view_channel and perms.send_messages and perms.embed_links):continue
+            if dest=='staff' and not staff_channel(guild,ch):continue
             e=discord.Embed(title=news['title'][:256],description=news['body'][:4000],color=0xD4AF60)
             e.set_footer(text='Nexus Studios · '+(news['version'] or 'Novedades'))
             event_style(e,bot,guild,'evento avisos')
+            e.set_image(url=news.get('banner') or 'https://www.nexusforms.lat/static/news-default.png')
             await ch.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
         except Exception:LOG.warning('News notice delivery failed for %s',guild.id)
         finally:await asyncio.sleep(.8)

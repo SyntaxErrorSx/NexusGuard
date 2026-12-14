@@ -143,7 +143,7 @@ def validate_item(g,a,k,p):
     if k=='voice':return dict(trigger=channel(g,a,p.get('trigger'),'voice'),category=channel(g,a,p.get('category',''),'category',True),name=text(p.get('name','Canal de {username}'),80,True),limit=integer(p.get('limit',0),0,99))
     if k=='stats':return dict(channel=channel(g,a,p.get('channel'),'voice',True),metric=choice(p.get('metric'),('members','humans','bots','channels','roles')),name=text(p.get('name','Miembros: {count}'),80,True))
     if k=='autoroles':return dict(role=autorole(g,a,p.get('role')),target=choice(p.get('target'),('humans','bots','all')),remove=flag(p.get('remove',False)),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),delay=integer(p.get('delay',0),0,3600))
-    if k=='nicknames':return dict(name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
+    if k=='nicknames':return dict(name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),enforce=flag(p.get('enforce',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
     raise ValueError('Módulo inválido.')
 
 def xp_channel(g,a,x):
@@ -468,11 +468,16 @@ async def member_join(bot,m):
                 asyncio.create_task(delayed_role(bot,m,r));continue
             try:await m.add_roles(obj,reason='Nexus autorole')
             except discord.HTTPException:pass
+    await apply_nickname(bot,m,joining=True)
+
+async def apply_nickname(bot,m,joining=False,previous=None):
+    import discord
     for r in records(bot,m.guild,'nicknames'):
-        if (r.get('on_join',True) or (r.get('keep') and runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick'))) and target_matches(m,r['target']) and (not r.get('roles') or any(str(x.id) in r['roles'] for x in m.roles)) and m.id!=m.guild.owner_id and m.guild.me and m.top_role<m.guild.me.top_role:
+        if ((joining and (r.get('on_join',True) or (r.get('keep') and runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick')))) or (not joining and (r.get('enforce') or (previous is not None and r.get('roles') and not any(str(x.id) in r['roles'] for x in previous.roles))))) and target_matches(m,r['target']) and (not r.get('roles') or any(str(x.id) in r['roles'] for x in m.roles)) and m.id!=m.guild.owner_id and m.guild.me and m.top_role<m.guild.me.top_role:
             try:
-                old=runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick') if r.get('keep') else None
-                await m.edit(nick=(old or r['name'].replace('{username}',m.name))[:32],reason='Nexus auto nickname')
+                old=runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick') if r.get('keep') and joining else None
+                desired=(old or r['name'].replace('{username}',m.name))[:32]
+                if m.nick!=desired and m.guild.me.guild_permissions.manage_nicknames:await m.edit(nick=desired,reason='Nexus auto nickname')
             except discord.HTTPException:pass
             break
 async def delayed_role(bot,m,rule):
@@ -489,6 +494,7 @@ async def delayed_role(bot,m,rule):
 async def member_update(bot,b,a):
     import discord
     from nexus_premium_features import safe_role
+    if b.nick!=a.nick or b.roles!=a.roles:await apply_nickname(bot,a,previous=b)
     added={r.id for r in a.roles}-{r.id for r in b.roles}
     if not added:return
     configured={int(r['role']) for r in records(bot,a.guild,'autoroles')}

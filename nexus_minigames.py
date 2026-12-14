@@ -1,10 +1,12 @@
 """Local games, no extra credentials, network calls or persistent user data."""
 import random
 import asyncio
+import logging
+LOG=logging.getLogger(__name__)
 import discord
 from discord import app_commands
 
-GAMES={'numero':'games_guess','trivia':'games_trivia','personaje':'games_akinator','ppt':'games_rps'}
+GAMES={'numero':'games_guess','trivia':'games_trivia','personaje':'games_akinator','ppt':'games_rps','rueda':'games_wheel','dados':'games_dice'}
 TRIVIA=[('¿Qué planeta es conocido como el planeta rojo?',('Marte','Venus','Júpiter'),0),('¿Cuántos lados tiene un hexágono?',('Cinco','Seis','Ocho'),1),('¿Qué lenguaje utiliza NexusGuard?',('Python','Lua','Swift'),0),('¿Cuál es el océano más grande?',('Atlántico','Índico','Pacífico'),2),('¿Qué unidad mide la frecuencia?',('Watt','Hertz','Volt'),1),('¿Cuál es el símbolo químico del oro?',('Ag','Au','Fe'),1),('¿Cuántos bits tiene un byte?',('8','16','32'),0)]
 QUESTIONS=['¿Es un personaje ficticio?','¿Es humano o humanoide?','¿Tiene poderes sobrenaturales?','¿Se originó principalmente en un videojuego?','¿Es conocido por vestir de rojo?','¿Está asociado al espacio?','¿Es un animal?','¿Usa una espada?','¿Es conocido por la ciencia?','¿Es un detective?','¿Tiene relación con el mundo de la magia?','¿Es conocido por el fútbol?']
 CHARACTERS=[('Mario',(1,1,0,1,1,0,0,0,0,0,0,0)),('Sonic',(1,0,1,1,0,0,1,0,0,0,0,0)),('Link',(1,1,0,1,0,0,0,1,0,0,1,0)),('Pikachu',(1,0,1,1,0,0,1,0,0,0,0,0)),('Harry Potter',(1,1,1,0,0,0,0,0,0,0,1,0)),('Darth Vader',(1,1,1,0,0,1,0,1,0,0,0,0)),('Superman',(1,1,1,0,1,1,0,0,0,0,0,0)),('Sherlock Holmes',(1,1,0,0,0,0,0,0,0,1,0,0)),('Albert Einstein',(0,1,0,0,0,0,0,0,1,0,0,0)),('Lionel Messi',(0,1,0,0,0,0,0,0,0,0,0,1)),('Spider-Man',(1,1,1,0,1,0,0,0,1,0,0,0)),('Batman',(1,1,0,0,0,0,0,0,0,1,0,0)),('Yoda',(1,1,1,0,0,1,0,1,0,0,0,0)),('Elsa',(1,1,1,0,0,0,0,0,0,0,1,0)),('Mickey Mouse',(1,0,0,0,1,0,1,0,0,0,0,0))]
@@ -32,6 +34,8 @@ class Game(discord.ui.View):
             for k,x in enumerate(self.trivia[1]):self.button(x,self.answer,k)
         elif self.game=='ppt':
             for x in ('Piedra','Papel','Tijera'):self.button(x,self.rps,x)
+        elif self.game=='rueda':self.button('Girar rueda',self.wheel)
+        elif self.game=='dados':self.button('Lanzar dados',self.dice)
         else:
             self.q=self.next_question()
             for x,v in [('Sí',1),('No',0),('No sé',None)]:self.button(x,self.character,v)
@@ -43,6 +47,8 @@ class Game(discord.ui.View):
         if self.game=='numero':return card('Adivina el número','Elegí un número entre 1 y 10. Tienes 5 intentos.')
         if self.game=='trivia':return card('Trivia · 1/5',self.trivia[0])
         if self.game=='ppt':return card('Piedra, papel o tijera','Mejor de 5 rondas. Elige tu jugada.')
+        if self.game=='rueda':return card('Rueda arcade','Gira la rueda de puntos de la partida. No utiliza saldos de NexusGuard.')
+        if self.game=='dados':return card('Dados arcade','Lanza dos dados contra NexusGuard. Sin apuestas ni cambios de saldo.')
         return card('Adivina el personaje','Piensa en un personaje popular de videojuegos, películas, ciencia o fútbol.\n\n'+QUESTIONS[self.q])
     async def end(self,i,text):
         if self.finished:return
@@ -66,6 +72,12 @@ class Game(discord.ui.View):
         if self.rounds>=5 or max(self.score,self.bot_score)>=3:
             return await self.end(i,detail+'\n'+('Empate' if self.score==self.bot_score else '¡Ganaste!' if self.score>self.bot_score else 'Ganó NexusGuard.'))
         await i.response.edit_message(embed=card(f'Ronda {self.rounds+1}/5',detail),view=self)
+    async def wheel(self,i,_):
+        points=random.choice((0,10,20,30,50,100));await self.end(i,f'🎡 La rueda se detuvo en **{points} puntos arcade**. Puntuación de esta partida; no se abona a la cartera.')
+    async def dice(self,i,_):
+        a=[random.randint(1,6) for _ in range(2)];b=[random.randint(1,6) for _ in range(2)]
+        result='¡Ganaste!' if sum(a)>sum(b) else 'Empate' if sum(a)==sum(b) else 'Ganó NexusGuard.'
+        await self.end(i,f'🎲 Tú: {a[0]} + {a[1]} = **{sum(a)}**\nNexusGuard: {b[0]} + {b[1]} = **{sum(b)}**\n{result}')
     async def character(self,i,x):
         self.asked.add(self.q)
         if x is not None:self.candidates=[row for row in self.candidates if row[1][self.q]==x]
@@ -100,9 +112,11 @@ class OnlineCharacter(Game):
             await i.response.defer()
             try:
                 await asyncio.wait_for(self.client.answer(value),timeout=12);self.rounds+=1
-                if self.client.finished or self.rounds>=40:
-                    await asyncio.wait_for(self.client.win(),timeout=12)
-                    result=card('Resultado',f'Creo que pensaste en **{self.client.name_proposition}**. ¿Acerté?')
+                if self.client.finished or self.client.win or self.rounds>=40:
+                    name=getattr(self.client,'name_proposition',None)
+                    result=card('Resultado',f'Creo que pensaste en **{name}**. ¿Acerté?' if name else 'No hubo una propuesta confirmada en esta partida.')
+                    photo=getattr(self.client,'photo',None)
+                    if isinstance(photo,str) and photo.startswith('https://'):result.set_thumbnail(url=photo)
                     self.finished=True;self.active.pop(self.uid,None);self.stop()
                     return await i.edit_original_response(embed=result,view=None)
                 await i.edit_original_response(embed=self.start(),view=self)
@@ -113,7 +127,7 @@ class OnlineCharacter(Game):
 class Lobby(discord.ui.View):
     def __init__(self,start):
         super().__init__(timeout=None);self.start_game=start
-    @discord.ui.select(custom_id='nexus:games:lobby:v1',placeholder='Elige tu partida',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Adivina el número','numero','🔢'),('Trivia · 5 rondas','trivia','🧠'),('Adivina el personaje','personaje','🔮'),('Piedra, papel o tijera','ppt','✊')]])
+    @discord.ui.select(custom_id='nexus:games:lobby:v1',placeholder='Elige tu partida',options=[discord.SelectOption(label=n,value=v,emoji=e) for n,v,e in [('Adivina el número','numero','🔢'),('Trivia · 5 rondas','trivia','🧠'),('Adivina el personaje','personaje','🔮'),('Piedra, papel o tijera','ppt','✊'),('Rueda arcade','rueda','🎡'),('Dados arcade','dados','🎲')]])
     async def choose(self,i,select):
         await self.start_game(i,select.values[0])
 
@@ -151,14 +165,17 @@ def install(bot,get_cfg):
         v=Game(i.user.id,game,active,allowed);active[i.user.id]=v
         deferred=False;fallback=False
         try:
-            if game=='personaje' and get_cfg(i.guild.id).get('games_akinator_engine')=='online':
+            if game=='personaje' and get_cfg(i.guild.id).get('games_akinator_engine','online')=='online':
                 await i.response.defer(thinking=True);deferred=True
                 try:
                     from akinator import AsyncClient
                     client=AsyncClient();await asyncio.wait_for(client.start_game(language='es',child_mode=True,theme='c'),timeout=12)
                     if not client.question:raise ValueError('No question')
                     v=OnlineCharacter(i.user.id,active,allowed,client);active[i.user.id]=v
-                except Exception:fallback=True
+                except Exception as exc:
+                    LOG.warning('Akinator online start failed: %s',type(exc).__name__)
+                    active.pop(i.user.id,None);v.stop()
+                    return await i.followup.send(embed=card('Akinator online no disponible','El proveedor no respondió. Vuelve a intentar o selecciona el motor local explícitamente en el dashboard.'),ephemeral=True)
             e=v.start()
             if fallback:e.description='Motor online no disponible. Partida local de respaldo.\n\n'+e.description
             if deferred: v.message=await i.followup.send(embed=e,view=v,wait=True,allowed_mentions=discord.AllowedMentions.none())
@@ -171,7 +188,7 @@ def install(bot,get_cfg):
         if not getattr(bot,'nexus_games_view_registered',False):
             bot.add_view(Lobby(start_game));bot.nexus_games_view_registered=True
     @group.command(name='jugar',description='Juega minigames de NexusGuard en el canal configurado')
-    @app_commands.choices(juego=[app_commands.Choice(name=n,value=v) for n,v in [('Adivina el número','numero'),('Trivia','trivia'),('Adivina el personaje (estilo Akinator)','personaje'),('Piedra, papel o tijera','ppt')]])
+    @app_commands.choices(juego=[app_commands.Choice(name=n,value=v) for n,v in [('Adivina el número','numero'),('Trivia','trivia'),('Adivina el personaje (estilo Akinator)','personaje'),('Piedra, papel o tijera','ppt'),('Rueda arcade','rueda'),('Dados arcade','dados')]])
     async def jugar(i:discord.Interaction,juego:app_commands.Choice[str]):
         await start_game(i,juego.value)
     return jugar

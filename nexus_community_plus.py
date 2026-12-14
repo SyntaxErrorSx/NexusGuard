@@ -15,7 +15,9 @@ for n,p in enumerate(PROMPTS,1):DEFAULTS.update({f'roleplay_channel_{n}':None,f'
 def settings():return {'freegames':True,'roleplay_provider':'nexus',**read_json(GLOBAL,{})}
 def get_cfg(bot,g):return {**DEFAULTS,**bot.v12_get_cfg(g.id)}
 def permitted(c,g):
-    return bool(c and g.me and getattr(c,'guild',None)==g and c.permissions_for(g.me).view_channel and c.permissions_for(g.me).send_messages)
+    if not c or not g.me or getattr(c,'guild',None)!=g:return False
+    perms=c.permissions_for(g.me)
+    return bool(perms.view_channel and (getattr(perms,'send_messages_in_threads',False) if getattr(c,'parent_id',None) and hasattr(c,'archived') else perms.send_messages))
 def https(v):
     if not isinstance(v,str) or len(v)>1000:return None
     try:
@@ -41,6 +43,8 @@ async def global_save(bot,uid,p):
 # Games: check actual live promotion dates, not upcoming or permanently F2P items.
 EPIC='https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=es-CO&country=CO&allowCountries=CO'
 GP='https://www.gamerpower.com/api/giveaways?type=game'
+DEALS='https://www.cheapshark.com/api/1.0/deals?pageSize=30&upperPrice=30&onSale=1'
+DEAL_STORES={'1':'Steam','7':'GOG','8':'Origin','13':'Ubisoft','25':'Epic Games'}
 STORES=('steam','gog','itch.io','ubisoft','origin','ea','epic games','epic-games-store')
 def timestamp(v):
     try:
@@ -77,6 +81,18 @@ def gp_rows(data,now):
         out.append(dict(id='gp:'+str(g['id']),store=platform[:150],title=str(g.get('title','Juego gratis'))[:200],url=url,image=https(g.get('image')),end=end,price=str(g.get('worth','No informado'))[:80],source='GamerPower · comprueba disponibilidad regional y condiciones'))
     return out
 
+def deal_rows(data,now):
+    rows=[]
+    for g in data if isinstance(data,list) else []:
+        if not isinstance(g,dict):continue
+        store=DEAL_STORES.get(str(g.get('storeID')))
+        try: sale=float(g['salePrice']);normal=float(g['normalPrice'])
+        except (ValueError,TypeError,KeyError):continue
+        if not store or not 0<sale<normal or not g.get('dealID'):continue
+        from urllib.parse import quote,unquote
+        rows.append(dict(id=f"deal:{g['storeID']}:{g.get('gameID',g['dealID'])}:{sale:.2f}",store=store,title=str(g.get('title','Oferta'))[:200],url='https://www.cheapshark.com/redirect?dealID='+quote(unquote(str(g['dealID'])),safe=''),image=https(g.get('thumb')),end=None,price=f'US${normal:.2f}',sale=f'US${sale:.2f}',source='CheapShark · precios de referencia EE. UU.; confirma región y vigencia'))
+    return rows
+
 _cache=[]; _fetched=0; _fetch_lock=asyncio.Lock()
 async def games_now():
     global _cache,_fetched
@@ -85,7 +101,7 @@ async def games_now():
         if now-_fetched<300:return [g for g in _cache if not g['end'] or g['end']>now]
         rows=[]; ok=False
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=12),headers={'User-Agent':'NexusGuard Free Games/1.0'}) as session:
-            for url,parse in ((EPIC,epic_rows),(GP,gp_rows)):
+            for url,parse in ((EPIC,epic_rows),(GP,gp_rows),(DEALS,deal_rows)):
                 try:
                     async with session.get(url,allow_redirects=False) as r:
                         if r.status==204:ok=True;continue
@@ -104,8 +120,9 @@ async def games_now():
 def game_matches(g,c):return c.get('freegames_stores','all')=='all' or c['freegames_stores'] in g['store'].lower()
 async def send_game(dest,game,role=None):
     import discord
-    e=discord.Embed(title='✦ '+game['title'],url=game['url'],description='Oferta de juego gratuito por tiempo limitado o mientras haya claves. Revisa las condiciones en la tienda.',color=0x87BBA2)
+    e=discord.Embed(title='✦ '+game['title'],url=game['url'],description=('Rebaja detectada. Comprueba el precio final en la tienda.' if game.get('sale') else 'Juego gratuito por tiempo limitado o mientras haya claves. Revisa las condiciones en la tienda.'),color=0x87BBA2)
     e.set_author(name='NEXUSGUARD / FREE GAME WATCH');e.add_field(name='Tienda',value=game['store']);e.add_field(name='Valor habitual',value=game['price']);e.add_field(name='Finaliza',value=f'<t:{int(game["end"])}:F>' if game['end'] else 'Sin fecha confirmada',inline=False)
+    if game.get('sale'):e.add_field(name='Precio en oferta',value=game['sale'])
     if game['image']:e.set_image(url=game['image'])
     e.set_footer(text=game['source']);v=discord.ui.View();v.add_item(discord.ui.Button(label='Ver oferta',url=game['url']))
     await dest.send(content=role.mention if role else None,embed=e,view=v,allowed_mentions=discord.AllowedMentions(everyone=False,users=False,roles=[role] if role else False,replied_user=False))
@@ -137,7 +154,7 @@ async def games_worker(bot):
         try:
             if bot.is_ready() and getattr(bot,'nexus_initialized',False) and not bot.nexus_maintenance_state():await games_tick(bot)
         except Exception:LOG.exception('Free games worker failed')
-        await asyncio.sleep(45*60)
+        await asyncio.sleep(10*60)
 
 async def roleplay(bot,m):
     import discord,re
@@ -210,14 +227,47 @@ def install(bot,maintenance):
         if len(notices)>1000:notices.pop(next(iter(notices)))
         return True
     bot.nexus_roleplay_notice=notice
-    @bot.hybrid_command(name='freegames_now',description='Consulta juegos gratuitos activos')
+    from discord import app_commands
+    group=app_commands.Group(name='logros',description='Consulta tus logros y experiencia')
+    @group.command(name='personales',description='Muestra tus logros personales y el progreso de este servidor')
+    @app_commands.guild_only()
+    async def personales(i:discord.Interaction):
+        from nexus_v14 import runtime
+        row=runtime(i.guild.id);uid=str(i.user.id);c=get_cfg(bot,i.guild)
+        lines=['# 🏆 NEXUSGUARD · LOGROS PERSONALES',f'**{discord.utils.escape_markdown(i.user.display_name)}** · {discord.utils.escape_markdown(i.guild.name)}','']
+        unlocked=total=0
+        for kind,label in [('messages','Mensajes'),('replies','Respuestas'),('edits','Ediciones'),('reactions','Reacciones')]:
+            count=int(row.get('achievement_'+kind,{}).get(uid,{}).get('count',0));steps=ACHIEVEMENTS[kind][0]
+            unlocked+=sum(count>=n for n in steps);total+=sum(x for n,x in steps.items() if count>=n)
+            nxt=next((n for n in steps if count<n),max(steps));filled=min(10,count*10//nxt)
+            lines.extend([f'**{label}** · {count}/{nxt} '+('· desactivado' if not c.get('achievements_'+kind,True) else ''),'`'+('█'*filled+'░'*(10-filled))+'`',' · '.join(('✓' if count>=n else '○')+f' {n} (+{xp} XP)' for n,xp in steps.items()),''])
+        why=achievement_status(bot,i.guild,i.user,i.channel)
+        last=_achievement_trace.get((i.guild.id,i.user.id))
+        if last:lines.append(f'**Último mensaje recibido:** <t:{int(last[0])}:R> · {last[1]}')
+        lines.extend([f'**Desbloqueados:** {unlocked}/12 · **XP de hitos:** {total}',f'**Canal actual:** {why or "Válido para logros"}',f'**Avisos pendientes:** {len(row.get("achievement_pending",{}).get(uid,[]))}','-# Progreso real guardado · Los mensajes bloqueados por moderación no cuentan.'])
+        lang=c.get('control_lang','es')
+        translations={
+            'en':('PERSONAL ACHIEVEMENTS','Messages','Replies','Edits','Reactions','Unlocked','Milestone XP','Current channel','Pending notices','Valid for achievements','disabled'),
+            'pt':('CONQUISTAS PESSOAIS','Mensagens','Respostas','Edições','Reações','Desbloqueadas','XP de conquistas','Canal atual','Avisos pendentes','Válido para conquistas','desativado'),
+            'fr':('SUCCÈS PERSONNELS','Messages','Réponses','Modifications','Réactions','Débloqués','XP des succès','Canal actuel','Notifications en attente','Valide pour les succès','désactivé'),
+            'de':('PERSÖNLICHE ERFOLGE','Nachrichten','Antworten','Bearbeitungen','Reaktionen','Freigeschaltet','Erfolgs-XP','Aktueller Kanal','Ausstehende Meldungen','Für Erfolge gültig','deaktiviert')}
+        source=('LOGROS PERSONALES','Mensajes','Respuestas','Ediciones','Reacciones','Desbloqueados','XP de hitos','Canal actual','Avisos pendientes','Válido para logros','desactivado')
+        if lang in translations:
+            pairs=dict(zip(source,translations[lang]));lines=[__import__('re').sub('|'.join(map(__import__('re').escape,source)),lambda m:pairs[m.group()],line) if n!=1 else line for n,line in enumerate(lines)]
+        await i.response.send_message('\n'.join(lines),ephemeral=True,allowed_mentions=discord.AllowedMentions.none())
+    bot.tree.add_command(group)
+    @bot.listen('on_ready')
+    async def achievement_ready():
+        task=getattr(bot,'nexus_achievement_retry_task',None)
+        if task is None or task.done():bot.nexus_achievement_retry_task=asyncio.create_task(achievement_retry_worker(bot))
+    @bot.hybrid_command(name="freegames_now",description='Consulta juegos gratuitos activos')
     async def freegames_now(ctx):
         if not settings()['freegames'] or maintenance():return await ctx.send('Free Game Watch está desactivado temporalmente.',ephemeral=True)
         if ctx.interaction and not ctx.interaction.response.is_done():await ctx.defer()
         rows=await games_now()
         if not rows:return await ctx.send('No hay ofertas verificadas disponibles o las fuentes están temporalmente fuera de servicio.')
-        e=discord.Embed(title='✦ Juegos gratuitos ahora',description='Consulta las condiciones y disponibilidad regional.',color=0x87BBA2)
-        for game in rows[:10]:e.add_field(name=game['title'],value=f'[{game["store"]}]({game["url"]})'+(f' · Hasta <t:{int(game["end"])}:R>' if game['end'] else ''),inline=False)
+        e=discord.Embed(title='✦ Juegos gratuitos y rebajas',description='Consulta las condiciones y disponibilidad regional.',color=0x87BBA2)
+        for game in rows[:10]:e.add_field(name=game['title'],value=f'[{game["store"]}]({game["url"]}) · '+(game.get('sale') or 'Gratis')+(f' · Hasta <t:{int(game["end"])}:R>' if game['end'] else ''),inline=False)
         await ctx.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
 
 async def boost(bot,b,a):
@@ -248,7 +298,7 @@ def advance_achievement(row,uid,kind,event_id,now,digest=None):
     users=row.setdefault('achievement_reactions' if kind=='reactions' else 'achievement_'+kind,{})
     record=users.setdefault(str(uid),{'ids':[],'count':0,'last':0})
     if record['count']>=max(milestones) or str(event_id) in record['ids'] or (cooldown and now-record['last']<cooldown):return None
-    if digest and digest==record.get('digest'):return None
+    if digest and digest==record.get('digest') and (kind not in ('messages','replies') or now-record.get('last',0)<10):return None
     record['ids'].append(str(event_id));record['count']+=1;record['last']=now
     if digest:record['digest']=digest
     count=record['count']
@@ -281,7 +331,7 @@ def activity_events(message,before=None):
 _achievement_delivering=set()
 
 def achievement_channel(g,raw):
-    try:return g.get_channel(int(raw or 0))
+    try:return (getattr(g,'get_channel_or_thread',g.get_channel))(int(raw or 0))
     except (TypeError,ValueError):return None
 
 async def deliver_achievement_pending(g,m,ch,c):
@@ -296,7 +346,7 @@ async def deliver_achievement_pending(g,m,ch,c):
             entry=pending[0];now=time.time()
             if now-entry.get('attempt',0)<30:return
             # Explicit destination is respected even if it becomes unavailable.
-            dest=achievement_channel(g,c.get('achievements_channel')) if c.get('achievements_channel') else ch
+            dest=achievement_channel(g,c.get('achievements_channel')) if c.get('achievements_channel') else (achievement_channel(g,entry.get('channel')) or ch)
             if not permitted(dest,g):
                 entry['attempt']=now;save_runtime(g.id,row)
                 LOG.warning('Achievement notice pending guild=%s: notification channel unavailable',g.id)
@@ -312,25 +362,58 @@ async def deliver_achievement_pending(g,m,ch,c):
             save_runtime(g.id,row)
     finally:_achievement_delivering.discard(key)
 
+def achievement_status(bot,g,m,ch):
+    from nexus_v14 import cfg
+    if not getattr(bot,'nexus_initialized',False):return 'El bot está iniciando.'
+    if not g or not m or m.bot or m.guild!=g:return 'Solo miembros humanos del servidor.'
+    if m.is_timed_out():return 'Tu cuenta tiene un timeout activo.'
+    c=get_cfg(bot,g)
+    if not c['achievements_enabled']:return 'Logros desactivados.'
+    if any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):return 'Modo de seguridad activo.'
+    if not ch or not g.me or getattr(ch,'guild',None)!=g or not ch.permissions_for(g.me).view_channel:return 'NexusGuard no puede ver este canal.'
+    ids={str(ch.id)}
+    parent=getattr(ch,'parent_id',None)
+    if parent:ids.add(str(parent))
+    if c.get('captcha') and str(c.get('captcha_channel')) in ids:return 'Canal de verificación.'
+    s=cfg(bot,g).get('levels',{})
+    if not s.get('enabled'):return 'Niveles y XP desactivados.'
+    if ids.intersection(map(str,s.get('ignore_channels') or [])):return 'Canal excluido de XP.'
+    if {str(r.id) for r in m.roles}.intersection(map(str,s.get('ignore_roles') or [])):return 'Tu rol está excluido de XP.'
+    allowed=set(map(str,c.get('achievements_allow_channels') or []))
+    ignored=set(map(str,c.get('achievements_ignore_channels') or []))
+    if ids & ignored:return 'Canal excluido de logros.'
+    if allowed and not ids & allowed:return 'Canal no incluido en logros.'
+    xp_allowed=set(map(str,s.get('allow_channels') or []))
+    if not allowed and xp_allowed and not ids & xp_allowed:return 'Canal no incluido en XP.'
+    if not allowed and not ch.permissions_for(g.default_role).view_channel:return 'Canal privado: selecciónalo explícitamente en Logros.'
+    return None
+
+async def achievement_retry_worker(bot):
+    from nexus_v14 import RUNTIME
+    from nexus_rate_limits import DISCORD_COOLDOWN
+    while not bot.is_closed():
+        await asyncio.sleep(45)
+        if not bot.is_ready() or not getattr(bot,'nexus_initialized',False) or bot.nexus_maintenance_state() or DISCORD_COOLDOWN.remaining():continue
+        try:
+            rows=read_json(RUNTIME,{})
+            budget=25
+            for g in bot.guilds:
+                c=get_cfg(bot,g)
+                if not c['achievements_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):continue
+                for uid,queue in rows.get(str(g.id),{}).get('achievement_pending',{}).items():
+                    if budget<=0 or DISCORD_COOLDOWN.remaining():break
+                    if not queue:continue
+                    m=g.get_member(int(uid));ch=achievement_channel(g,queue[0].get('channel'))
+                    if not m or (not c.get('achievements_channel') and not ch):continue
+                    budget-=1
+                    await deliver_achievement_pending(g,m,ch,c)
+                    await asyncio.sleep(.3)
+        except Exception:LOG.exception('Achievement retry worker')
+
 async def award_activity(bot,g,m,ch,events):
     from nexus_v14 import runtime,save_runtime,cfg,level_for,apply_level_rewards,announce_level
-    if not getattr(bot,'nexus_initialized',False) or not g or not m or m.bot or m.guild!=g or m.is_timed_out():return
-    c=get_cfg(bot,g)
-    if not c['achievements_enabled'] or any(c.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')) or not ch or not g.me or getattr(ch,'guild',None)!=g or not ch.permissions_for(g.me).view_channel:return
-    if c.get('captcha') and str(c.get('captcha_channel'))==str(ch.id):return
-    s=cfg(bot,g).get('levels',{})
-    cid=str(ch.id)
-    xp_allowed={str(x) for x in (s.get('allow_channels') or [])}
-    xp_ignored={str(x) for x in (s.get('ignore_channels') or [])}
-    ignored_roles={str(x) for x in (s.get('ignore_roles') or [])}
-    if not s.get('enabled') or cid in xp_ignored or any(str(r.id) in ignored_roles for r in m.roles):return
-    allowed={str(x) for x in (c.get('achievements_allow_channels') or [])}
-    ignored={str(x) for x in (c.get('achievements_ignore_channels') or [])}
-    if cid in ignored or (allowed and cid not in allowed):return
-    # An explicit achievement allow-list is independent of the XP allow-list.
-    # XP exclusions and ignored roles remain hard restrictions. Private channels
-    # never count by default; a staff member must explicitly select them.
-    if not allowed and ((xp_allowed and cid not in xp_allowed) or not ch.permissions_for(g.default_role).view_channel):return
+    if achievement_status(bot,g,m,ch):return
+    c=get_cfg(bot,g);s=cfg(bot,g).get('levels',{})
     events=[e for e in events if c.get('achievements_'+e[0],True)]
     if not events:return
     row=runtime(g.id);now=time.time();earned=[];changed=False
@@ -344,7 +427,7 @@ async def award_activity(bot,g,m,ch,events):
         x=row.setdefault('xp',{}).setdefault(str(m.id),{'xp':0,'last':0,'last_voice':0})
         old=level_for(x['xp']);x['xp']+=sum(e[2] for e in earned);xp=x['xp'];new=level_for(xp)
         queue=row.setdefault('achievement_pending',{}).setdefault(str(m.id),[])
-        queue.extend({'kind':kind,'count':count,'reward':reward,'attempt':0} for kind,count,reward in earned)
+        queue.extend({'kind':kind,'count':count,'reward':reward,'attempt':0,'channel':str(ch.id)} for kind,count,reward in earned)
     if changed:save_runtime(g.id,row)
     if row.get('achievement_pending',{}).get(str(m.id)):
         await deliver_achievement_pending(g,m,ch,c)
@@ -357,12 +440,32 @@ async def award_activity(bot,g,m,ch,events):
 async def reaction(bot,payload):
     g=bot.get_guild(payload.guild_id or 0)
     if not g:return
-    await award_activity(bot,g,getattr(payload,'member',None),g.get_channel(payload.channel_id),[('reactions',payload.message_id,None)])
+    await award_activity(bot,g,getattr(payload,'member',None),achievement_channel(g,payload.channel_id),[('reactions',payload.message_id,None)])
+
+_achievement_trace={}
+def trace_activity(message,status):
+    if not getattr(message,'guild',None) or getattr(message.author,'bot',False):return
+    key=(message.guild.id,message.author.id)
+    _achievement_trace[key]=(time.time(),status)
+    if len(_achievement_trace)>10000:_achievement_trace.pop(next(iter(_achievement_trace)))
 
 async def message_activity(bot,message,before=None):
-    if not message.guild or not get_cfg(bot,message.guild)['achievements_enabled']:return
+    if not message.guild:return
+    why=achievement_status(bot,message.guild,message.author,message.channel)
+    if why:
+        if before is None:trace_activity(message,why)
+        return
     events=activity_events(message,before)
-    if events:await award_activity(bot,message.guild,message.author,message.channel,events)
+    if not events:
+        if before is None:trace_activity(message,'Mensaje sin actividad válida (tipo de mensaje o contenido).')
+        return
+    from nexus_v14 import runtime
+    uid=str(message.author.id)
+    old=runtime(message.guild.id).get('achievement_messages',{}).get(uid,{}).get('count',0) if before is None else 0
+    await award_activity(bot,message.guild,message.author,message.channel,events)
+    if before is None:
+        count=runtime(message.guild.id).get('achievement_messages',{}).get(uid,{}).get('count',0)
+        trace_activity(message,f'Mensaje registrado: {count}.' if count>old else 'No sumó: categoría desactivada, mensaje repetido o meta final completada.')
 
 def achievement_card(name,avatar,count,reward,kind='reactions'):
     from PIL import Image,ImageDraw,ImageFilter

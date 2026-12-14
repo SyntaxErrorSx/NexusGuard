@@ -9,7 +9,7 @@ LOG = logging.getLogger(__name__)
 DEFAULTS = {
     'invite_notice_enabled': False, 'invite_notice_channel': None,
     'invite_notice_message': '✦ {inviter} invitó a {member} a **{server}**. ¡Gracias por hacer crecer nuestra comunidad!',
-    'selfroles_enabled': False, 'selfroles_channel': None, 'selfroles_ids': [],
+    'selfroles_enabled': False, 'selfroles_channel': None, 'selfroles_ids': [], 'selfroles_custom_buttons':False, 'selfroles_button_style':'', 'selfroles_use_stickers':False, 'selfroles_sticker_ids':[],
     'selfroles_title': 'Elige tus roles', 'selfroles_description': 'Pulsa un botón para añadir o quitar un rol. También puedes escribir Nexx dame este rol seguido del nombre.',
     'captcha_display_mode': 'embed',
 }
@@ -190,10 +190,34 @@ class CommunityAccess:
         roles=[g.get_role(int(x)) for x in cfg.get('selfroles_ids',[])];roles=[r for r in roles if safe_self_role(g,r,cfg) and (actor.id==g.owner_id or r<actor.top_role)]
         if not roles:raise ValueError('Selecciona al menos un rol seguro.')
         view=discord.ui.View(timeout=None)
-        for r in roles[:25]:view.add_item(discord.ui.Button(label=r.name[:80],style=discord.ButtonStyle.secondary,custom_id=ROLE_PREFIX+str(r.id)))
+        from nexus_v12 import rank
+        custom=cfg.get('selfroles_custom_buttons') and rank(self.bot,g)>=1
+        styles={}
+        if custom:
+            for line in cfg.get('selfroles_button_style','').splitlines():
+                parts=line.split('|',2)
+                if len(parts)>=2 and parts[0].strip().isdigit():styles[parts[0].strip()]=(parts[1].strip(),parts[2].strip() if len(parts)>2 else '')
+        for r in roles[:25]:
+            label,raw=styles.get(str(r.id),(r.name,''));emoji=None
+            if raw:
+                parsed=discord.PartialEmoji.from_str(raw)
+                if parsed.id:
+                    emoji=next((x for x in g.emojis if x.id==parsed.id and x.available and x.is_usable()),None)
+                elif len(raw)<=16 and any(ord(c)>127 for c in raw) and not any(c.isascii() and c.isalpha() for c in raw):emoji=raw
+            view.add_item(discord.ui.Button(label=(label or r.name)[:80],emoji=emoji,style=discord.ButtonStyle.secondary,custom_id=ROLE_PREFIX+str(r.id)))
         e=discord.Embed(title=cfg.get('selfroles_title') or DEFAULTS['selfroles_title'],description=cfg.get('selfroles_description') or DEFAULTS['selfroles_description'],color=0x709381);e.set_footer(text='NexusGuard · Roles de comunidad')
-        if c.permissions_for(g.me).embed_links:msg=await c.send(embed=e,view=view,allowed_mentions=discord.AllowedMentions.none())
-        else:msg=await c.send(f'**{e.title}**\n{e.description}',view=view,allowed_mentions=discord.AllowedMentions.none())
+        stickers=[]
+        if cfg.get('selfroles_use_stickers') and rank(self.bot,g)>=1:
+            ids=set(cfg.get('selfroles_sticker_ids',[]))
+            stickers=[st for st in g.stickers if st.available and str(st.id) in ids][:3]
+        opts={'view':view,'allowed_mentions':discord.AllowedMentions.none()}
+        if stickers:opts['stickers']=stickers
+        if c.permissions_for(g.me).embed_links:opts['embed']=e
+        else:opts['content']=f'**{e.title}**\n{e.description}'
+        try:msg=await c.send(**opts)
+        except discord.HTTPException as exc:
+            if exc.status not in (400,403) or not stickers:raise
+            opts.pop('stickers',None);msg=await c.send(**opts)
         old=cfg.get('selfroles_panel_id');cfg['selfroles_panel_id']=str(msg.id)
         try:self.save()
         except OSError:

@@ -193,7 +193,7 @@ def _guild_cfg_default():
         "anti_nick_spam":  True,
         "captcha":         False,
         "captcha_method": "code",
-        "games_count":False,"games_count_channel":None,"votes_mode":"embed","games_akinator_engine":"local",
+        "games_count":False,"games_count_channel":None,"votes_mode":"embed","games_akinator_engine":"online",
         # Anti-spam avanzado
         "anti_zalgo":      True,
         "anti_repeticion": True,
@@ -2844,6 +2844,8 @@ async def on_message(message: discord.Message):
     contenido = message.content or ""
     ahora = datetime.now(timezone.utc)
     cfg = get_cached_guild_cfg(gid)
+    from nexus_community_plus import trace_activity
+    if cfg.get('achievements_enabled'):trace_activity(message,'Recibido; no llegó al contador todavía (moderación, verificación o procesamiento).')
     from nexus_v142_guard import protect_message, detect_scam
     if await protect_message(message,cfg,lambda title,body: log_guild(bot,message.guild,title,body,color=0xB93346,miembro=message.author)):return
     from nexus_v12 import enforce as enforce_links
@@ -3128,7 +3130,8 @@ async def on_message(message: discord.Message):
             from nexus_community_plus import message_activity
             await message_activity(bot,message)
         except Exception as exc:
-            print(f'[Achievements] guild={gid} error={type(exc).__name__}')
+            trace_activity(message,'Error interno del contador: '+type(exc).__name__)
+            logging.getLogger(__name__).exception('[Achievements] guild=%s',gid)
     try:
         await afk_message(bot,message)
     except Exception as exc:

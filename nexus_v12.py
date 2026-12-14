@@ -81,9 +81,12 @@ async def enforce(bot,message,cfg,notice,audit):
     if not (cfg.get('anti_links',False) or cfg.get('anti_invite',True)):return False
     if not (LINK.search(message.content or '') or INVITE.search(message.content or '')):return False
     staff=message.author.id==message.guild.owner_id or getattr(getattr(message.author,'guild_permissions',None),'administrator',False)
-    from nexus_control_center import exempt
+    from nexus_control_center import exempt,trusted
     if staff or exempt(message.author,cfg):return False
-    hit=violation(message.content,cfg,rank(bot,message.guild),staff)
+    effective=cfg
+    if trusted(message.author,cfg):
+        effective={**cfg,'anti_links':cfg.get('anti_links',False) and not cfg.get('control_trust_links',False),'anti_invite':cfg.get('anti_invite',True) and not cfg.get('control_trust_invites',False)}
+    hit=violation(message.content,effective,rank(bot,message.guild),staff)
     if not hit:return False
     import discord
     try:await message.delete()

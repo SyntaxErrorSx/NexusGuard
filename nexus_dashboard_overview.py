@@ -78,11 +78,16 @@ def news_action(uid,payload,owner_ids,path=None):
     if payload is None:return {'items':list(reversed(rows)),'owner':uid in owner_ids}
     if uid not in owner_ids:raise PermissionError('Solo el owner de NexusGuard puede publicar novedades.')
     if not isinstance(payload,dict):raise ValueError('Solicitud inválida.')
-    if payload.get('action')=='publish' and set(payload)=={'action','title','body','version'}:
+    if payload.get('action')=='publish' and {'action','title','body','version'}<=set(payload)<= {'action','title','body','version','banner','broadcast','destination'}:
         for key,limit,required in [('title',120,True),('body',4000,True),('version',40,False)]:
             val=payload[key]
             if not isinstance(val,str) or len(val)>limit or (required and not val.strip()):raise ValueError('Texto inválido o demasiado largo.')
-        rows.append(dict(id=uuid4().hex,title=payload['title'].strip(),body=payload['body'].strip(),version=payload['version'].strip(),at=datetime.now(timezone.utc).isoformat()))
+        from urllib.parse import urlsplit
+        banner=payload.get('banner','')
+        if not isinstance(banner,str) or len(banner)>500 or (banner and (urlsplit(banner).scheme!='https' or not urlsplit(banner).hostname or urlsplit(banner).username or urlsplit(banner).password)):raise ValueError('Banner HTTPS inválido.')
+        broadcast=payload.get('broadcast',False);destination=payload.get('destination','staff')
+        if type(broadcast) is not bool or destination not in ('public','staff'):raise ValueError('Destino inválido.')
+        rows.append(dict(banner=banner,broadcast=broadcast,destination=destination,id=uuid4().hex,title=payload['title'].strip(),body=payload['body'].strip(),version=payload['version'].strip(),at=datetime.now(timezone.utc).isoformat()))
         rows=rows[-100:]
     elif payload.get('action')=='delete' and set(payload)=={'action','id'}:
         if not any(x['id']==payload['id'] for x in rows):raise ValueError('Novedad inexistente.')

@@ -205,7 +205,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             from config import OWNER_IDS
             from nexus_dashboard_overview import news_action
             result=news_action(member.id,kw.get('payload'),OWNER_IDS)
-            if (kw.get('payload') or {}).get('action')=='publish':
+            if (kw.get('payload') or {}).get('action')=='publish' and result['items'][0].get('broadcast'):
                 from nexus_control_center import publish_news_notice
                 import asyncio
                 asyncio.create_task(publish_news_notice(bot,get_cfg,result['items'][0]))
@@ -399,7 +399,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             vals.update(ai_shared_enabled=cfg.get('ai_shared_enabled') is True and str(cfg.get('ai_shared_owner',''))==str(guild.owner_id),ai_shared_scope=cfg.get('ai_shared_scope') or 'all',ai_shared_roles=cfg.get('ai_shared_roles') or [],ai_shared_daily=str(cfg.get('ai_shared_daily') or '10'))
             from nexus_commerce import shared_summary
             ai_community=shared_summary(bot,guild,cfg) if member.id==guild.owner_id else None
-            for key,default in {'welcome_title':'✦ ¡Bienvenido a la comunidad!','welcome_button_emoji':'','welcome_mode':'embed','goodbye_mode':'embed','votes_mode':'embed','games_akinator_engine':'local','memes_category':'mix','captcha_method':'code','captcha_length':'6','captcha_pending_role':'','captcha_verified_role':'','trap_dm_title':'','trap_dm_body':'','trap_dm_banner':''}.items():vals[key]=cfg.get(key) or default
+            for key,default in {'welcome_title':'✦ ¡Bienvenido a la comunidad!','welcome_button_emoji':'','welcome_mode':'embed','goodbye_mode':'embed','votes_mode':'embed','games_akinator_engine':'online','memes_category':'mix','captcha_method':'code','captcha_length':'6','captcha_pending_role':'','captcha_verified_role':'','trap_dm_title':'','trap_dm_body':'','trap_dm_banner':''}.items():vals[key]=cfg.get(key) or default
             for k in ('welcome_channel','goodbye_channel','ai_channel_id','bot_join_channel','trap_channel','captcha_channel','ai_review_channel','games_channel','games_count_channel','memes_channel',*WELCOME_LINK_CHANNELS,*LOG_CHANNELS):
                 if vals[k] is not None: vals[k]=str(vals[k])
             for k in {*COMMUNITY_DEFAULTS,*ACCESS_DEFAULTS}:
@@ -431,7 +431,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             from nexus_event_studio import allowed as event_studio_allowed
             try:event_studio=event_studio_allowed(bot,guild,member)
             except (ValueError,OSError,RuntimeError):event_studio=False
-            return dict(selfroles_options=[dict(id=str(r.id),name=r.name) for r in guild.roles if safe_self_role(guild,r,cfg) and (member.id==guild.owner_id or r<member.top_role)] if staff else [],event_studio=event_studio,module_map=map_data,ai_community=ai_community,ai_roles=[dict(id=str(r.id),name=r.name) for r in getattr(guild,'roles',()) if r.id!=guild.id] if member.id==guild.owner_id else [],verification_roles=roles,filter_rank=rank(bot,guild),access_level=access_level,access_owner=member.id==guild.owner_id,showcase_allowed=showcase_allowed,moderation=staff_allowed(member,guild),embed_publish=staff_allowed(member,guild),premium=bot.premium.snapshot(member.id) if getattr(bot,'premium',None) else {'name':'No VIP','active':False},id=str(gid),name=guild.name,icon=str(guild.icon.url) if guild.icon else '',members=guild.member_count,channels=channels,link_channels=link_channels,config=vals,embed_studio=staff_allowed(member,guild) or access_level=='delegated')
+            return dict(selfroles_stickers=[dict(id=str(st.id),name=st.name) for st in getattr(guild,'stickers',()) if st.available] if staff else [],selfroles_options=[dict(id=str(r.id),name=r.name) for r in guild.roles if safe_self_role(guild,r,cfg) and (member.id==guild.owner_id or r<member.top_role)] if staff else [],event_studio=event_studio,module_map=map_data,ai_community=ai_community,ai_roles=[dict(id=str(r.id),name=r.name) for r in getattr(guild,'roles',()) if r.id!=guild.id] if member.id==guild.owner_id else [],verification_roles=roles,filter_rank=rank(bot,guild),access_level=access_level,access_owner=member.id==guild.owner_id,showcase_allowed=showcase_allowed,moderation=staff_allowed(member,guild),embed_publish=staff_allowed(member,guild),premium=bot.premium.snapshot(member.id) if getattr(bot,'premium',None) else {'name':'No VIP','active':False},id=str(gid),name=guild.name,icon=str(guild.icon.url) if guild.icon else '',members=guild.member_count,channels=channels,link_channels=link_channels,config=vals,embed_studio=staff_allowed(member,guild) or access_level=='delegated')
         if action=='guild': return snapshot()
         if action!='save': raise ValueError('Acción inválida')
         # Validate twice, and verify channel ownership and bot access.
@@ -463,6 +463,18 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             if set(patch)&{'invite_notice_enabled','invite_notice_channel'} and merged['invite_notice_enabled']:
                 if not merged['invite_notice_channel']:raise ValueError('Selecciona el canal de invitaciones.')
                 if not guild.me or not guild.me.guild_permissions.manage_guild:raise ValueError('NexusGuard necesita Gestionar servidor para contar invitaciones.')
+            if (set(patch)&{'selfroles_custom_buttons','selfroles_button_style'}) and merged.get('selfroles_custom_buttons'):
+                from nexus_v12 import rank
+                if rank(bot,guild)<1:raise PermissionError('Personalizar botones requiere Premium de servidor vinculado.')
+                for line in merged.get('selfroles_button_style','').splitlines():
+                    parts=line.split('|',2)
+                    if len(parts)<2 or not parts[0].strip().isdigit() or not guild.get_role(int(parts[0].strip())) or not 1<=len(parts[1].strip())<=80:raise ValueError('Formato: ID del rol | Nombre | emoji.')
+                    if len(parts)==3 and len(parts[2].strip())>100:raise ValueError('Emoji inválido.')
+            if set(patch)&{'selfroles_use_stickers','selfroles_sticker_ids'} and merged.get('selfroles_use_stickers'):
+                from nexus_v12 import rank
+                if rank(bot,guild)<1:raise PermissionError('Los stickers requieren Premium de servidor vinculado.')
+                available={str(st.id) for st in guild.stickers if st.available}
+                if not set(merged.get('selfroles_sticker_ids',[]))<=available:raise ValueError('Selecciona stickers disponibles de tu servidor.')
             if 'selfroles_ids' in patch:
                 for rid in patch['selfroles_ids']:
                     role=guild.get_role(int(rid))

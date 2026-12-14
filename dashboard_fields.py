@@ -22,7 +22,7 @@ SECTIONS = [
  ('ia','Inteligencia artificial','Configura el asistente Nexus AI.',[
  ('ai_enabled','IA activa','bool','Permite conversar con acceso personal o comunitario.'),('ai_shared_enabled','Compartir IA con tu servidor','bool','Solo el propietario. Business, packs y planes compatibles vinculados; la cuota mensual se comparte y no se gastan créditos permanentes del propietario.'),('ai_shared_scope','Acceso comunitario','select','Todos los miembros o únicamente los roles autorizados.', ['all','roles']),('ai_shared_roles','Roles autorizados','ids','Selecciona uno o varios roles (Ctrl/Cmd para selección múltiple). Solo en modo roles.'),('ai_shared_daily','Consultas comunitarias por miembro y día','select','Reinicio a medianoche UTC; no modifica la cuota mensual.', ['1','5','10','20','30','50','100']),('ai_channel_id','Canal de IA','channel','Sin seleccionar permite todos los canales.'),('ai_response_mode','Formato de respuesta','select','Elige cómo responde.', ['texto','embed']),('ai_review_links','IA · Revisar enlaces','bool','Requiere cuota IA del propietario. Opt-in: analiza URLs sin abrirlas, usando el proveedor elegido. Solo canales públicos.'),('ai_review_media','IA · Revisar multimedia','bool','Requiere cuota IA del propietario. Opt-in: envía imágenes y fotogramas de vídeos pequeños al proveedor elegido si admite visión. Solo canales públicos. No sanciona.'),('ai_review_channel','Canal de alertas IA','channel','Canal de revisión del staff. Vacío: usa el registro general.')]),
  ('votes','Votos y reputación','Formato de avisos y ranking semanal.', [('votes_mode','Formato de votos','select','Embed o texto normal.', ['embed','text'])]),
- ('minigames','Minigames','Publica el panel o usa /comunidad jugar en el canal elegido. Motor local sin API y modo online opcional.', [('games_enabled','Minigames activos','bool','Activa los juegos para miembros.'),('games_channel','Canal de juegos','channel','Selecciona un canal de texto.'),('games_guess','Adivina el número','bool','Habilitar juego de números.'),('games_trivia','Trivia','bool','Habilitar preguntas.'),('games_akinator','Adivina el personaje','bool','Adivina personajes mediante preguntas.'),('games_akinator_engine','Motor de personajes','select','Local sin red u online opcional (requiere instalar akinator).',['local','online']),('games_rps','Piedra, papel o tijera','bool','Habilitar desafío.'),('games_count','Conteo infinito','bool','Empieza en 1; alterna jugadores. Un error reinicia a 0.'),('games_count_channel','Canal de conteo','channel','Canal exclusivo para números.' )])]
+ ('minigames','Minigames','Publica el panel o usa /comunidad jugar en el canal elegido. Motor local sin API y modo online opcional.', [('games_enabled','Minigames activos','bool','Activa los juegos para miembros.'),('games_channel','Canal de juegos','channel','Selecciona un canal de texto.'),('games_guess','Adivina el número','bool','Habilitar juego de números.'),('games_trivia','Trivia','bool','Habilitar preguntas.'),('games_akinator','Adivina el personaje','bool','Adivina personajes mediante preguntas.'),('games_akinator_engine','Motor de personajes','select','Local sin red u online opcional (requiere instalar akinator).',['local','online']),('games_rps','Piedra, papel o tijera','bool','Habilitar desafío.'),('games_wheel','Rueda arcade','bool','Puntos de partida, no de cartera.'),('games_dice','Dados arcade','bool','Dados sin apuestas.'),('games_count','Conteo infinito','bool','Empieza en 1; alterna jugadores. Un error reinicia a 0.'),('games_count_channel','Canal de conteo','channel','Canal exclusivo para números.' )])]
 SECTIONS.append(('public-showcase','Comunidad en la web','El propietario y los miembros con Administrador o Gestionar servidor pueden autorizar que el nombre, icono y número de miembros aparezcan públicamente en la portada.',[('web_showcase_public','Mostrar mi comunidad en la portada','bool','Los servidores privados no aparecen sin tu permiso. Los servidores que ya están en Discovery aparecen por defecto; desactiva esta opción y guarda para ocultarlos.')]))
 # Additive card settings; original message format and banner remain independent.
 from nexus_member_cards import DEFAULTS as CARD_DEFAULTS, TEMPLATES as CARD_TEMPLATES, validate_card_text
@@ -51,13 +51,13 @@ for section in SECTIONS:
 SECTIONS.append(('memes','Memes','Meme Center · Escribe meme en el canal elegido para recibir un meme. Fuentes públicas, sin claves API. Contenido marcado NSFW o spoiler se descarta.',[
     ('memes_enabled','Activar Meme Center','bool','Activa las respuestas automáticas en el canal seleccionado.'),
     ('memes_channel','Canal de memes','channel','Elige el canal donde se aceptan las palabras meme y memes.'),
-    ('memes_category','Categoría','select','mix = variedad; wholesome = humor positivo; animals = animales; gaming = videojuegos.',['mix','wholesome','animals','gaming']),
+    ('memes_category','Categoría','select','mix = variedad; wholesome = humor positivo; animals = animales; gaming = videojuegos.',['mix','wholesome','animals','gaming','tech','cats']),
     ('memes_recommendations','Recomendar páginas','bool','Responde a frases como páginas para memes o dónde encontrar memes.')]))
 from nexus_community_plus import DEFAULTS as COMMUNITY_DEFAULTS
 for s in SECTIONS:
     if s[0]=='memes':s[3].append(('memes_mode','Formato de memes','select','Respuesta en embed o texto.',['embed','text']))
 SECTIONS.extend([
- ('freegames','Juegos gratis','Ofertas temporales de Epic y GamerPower. Consulta cada 45 minutos; sin clave API.',[
+ ('freegames','Juegos gratis y rebajas','Ofertas de Epic, GamerPower y CheapShark. Consulta cada 10 minutos; los precios de referencia en USD pueden variar por región.',[
  ('freegames_enabled','Activar avisos','bool','Disponible sin Premium.'),('freegames_channel','Canal de ofertas','channel','Canal de anuncios.'),('freegames_role','ID de rol a mencionar','optional_id','Opcional; no admite @everyone.'),('freegames_stores','Tiendas','select','Todas o una tienda.',['all','epic','steam','gog','itch.io','ubisoft','origin','ea'])]),
  ('achievements','Logros y experiencia','Logros por mensajes, respuestas, ediciones y reacciones. Requiere Niveles y XP activo. El progreso se conserva al desactivar.',[
  ('achievements_enabled','Activar logros','bool','Entrega XP adicional una vez por hito.'),('achievements_messages','Logros por enviar mensajes','bool','25, 100 y 500 mensajes válidos: +10, +25 y +50 XP. Sin espera adicional; no cuentan duplicados ni spam bloqueado.'),('achievements_replies','Logros por responder','bool','5, 25 y 100 mensajes distintos de otros miembros: +10, +20 y +40 XP. Sin espera adicional.'),('achievements_edits','Logros por editar','bool','5, 20 y 50 mensajes propios distintos: +5, +10 y +20 XP. Intervalo de 60 segundos.'),('achievements_reactions','Logros por reaccionar','bool','5, 25 y 100 mensajes distintos: +10, +20 y +40 XP.'),('achievements_allow_channels','Canales permitidos para logros','ids','Busca y marca canales. Vacío: canales públicos válidos de XP. Una selección explícita permite también canales con acceso por rol; se respetan las exclusiones de XP.'),('achievements_ignore_channels','Canales excluidos de logros','ids','Busca y marca canales. Las exclusiones de logros y XP siempre tienen prioridad.'),('achievements_channel','Canal de notificaciones de logros','channel','Solo recibe avisos; no limita el progreso. Vacío: canal de actividad. Si el canal elegido falla, el aviso queda pendiente.'),('achievements_mode','Formato','select','Tarjeta personalizada en ambos modos.',['embed','text']),('achievements_banner','Banner GIF o PNG por URL','url','Opcional. HTTPS.'),('achievements_upload','Subir banner','upload','Opcional, hasta 256 KB.')]),
@@ -78,7 +78,11 @@ SECTIONS.extend([
  ('selfroles','Panel de autoroles','Publica botones de roles o permite pedirlos con Nexx. Solo roles sin permisos ni accesos especiales. El propietario puede autorizar roles también con Nexx poner rol NOMBRE.',[
  ('selfroles_enabled','Activar autoroles','bool','Permite añadir y quitar los roles autorizados.'),
  ('selfroles_channel','Canal del panel','channel','Selecciona dónde publicar el panel de botones.'),
- ('selfroles_ids','Roles autorizados','ids','Selecciona hasta 25 roles seguros. Ctrl/Cmd para selección múltiple.'),
+ ('selfroles_ids','Roles autorizados','ids','Busca y marca hasta 25 roles seguros.'),
+ ('selfroles_custom_buttons','Personalizar botones (Premium de servidor)','bool','Usa etiquetas y emojis personalizados. Los stickers no son compatibles con botones de Discord.'),
+ ('selfroles_button_style','Diseño de botones','textarea','Una línea por rol: ID del rol | Nombre | emoji (Unicode o emoji del servidor). Hasta 1000 caracteres.'),
+ ('selfroles_use_stickers','Usar stickers del servidor (Premium)','bool','Adjunta hasta tres stickers al mensaje del panel; los botones usan emojis.'),
+ ('selfroles_sticker_ids','Stickers del panel','ids','Selecciona hasta 3 stickers disponibles del servidor.'),
  ('selfroles_title','Título del panel','optional_text','Hasta 100 caracteres.'),
  ('selfroles_description','Descripción del panel','optional_text','Hasta 1000 caracteres.')])])
 FIELDS={f[0]:f for s in SECTIONS for f in s[3]}
@@ -111,6 +115,7 @@ def validate_patch(data):
         elif k=='invite_notice_message':
             from nexus_invite_roles import validate_invite_template
             v=validate_invite_template(v)
+        elif k=='selfroles_button_style' and isinstance(v,str) and len(v)<=1000:v=v.strip()
         elif k=='selfroles_title' and isinstance(v,str) and len(v)<=100: v=v.strip()
         elif k in ('dmwelcome_title','dmwelcome_message'):
             from nexus_dm_welcome import validate_message
@@ -126,6 +131,7 @@ def validate_patch(data):
             for _,field,spec,conv in string.Formatter().parse(v):
                 if field is not None and (field not in allowed or spec or conv): raise ValueError('Variable de mensaje no admitida.')
         else: raise ValueError('Valor no válido para '+f[1])
+        if k=='selfroles_sticker_ids' and len(v)>3:raise ValueError('Máximo 3 stickers.')
         if k=='selfroles_ids' and len(v)>25:raise ValueError('Máximo 25 autoroles.')
         if k=='selfroles_title' and len(v)>100:raise ValueError('Título demasiado largo.')
         out[k]=v
