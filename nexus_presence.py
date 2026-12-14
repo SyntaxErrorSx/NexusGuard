@@ -1,5 +1,6 @@
-"""Global NexusGuard presence, using Discord's supported Streaming activity."""
+"""Global NexusGuard presence: official website custom status, optional streaming rotation."""
 from urllib.parse import urlsplit
+import os
 
 import discord
 
@@ -12,6 +13,7 @@ TITLES = (
     "AntiNuke · Defensa preventiva",
     "AutoMod · Moderación inteligente",
     "NexusGuard · Seguridad y control",
+    "🛡 www.nexusforms.lat",
 )
 
 
@@ -36,4 +38,5 @@ def streaming_activity(index: int, url: str = "") -> discord.Streaming:
 
 
 async def rotate_presence(bot, index: int, url: str = "") -> None:
-    await bot.change_presence(activity=streaming_activity(index, url), status=discord.Status.online)
+    activity = streaming_activity(index, url) if os.getenv("NEXUS_PRESENCE_MODE", "custom").lower() == "streaming" else discord.CustomActivity(name="🛡️ https://www.nexusforms.lat")
+    await bot.change_presence(activity=activity, status=discord.Status.online)

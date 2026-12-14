@@ -63,16 +63,26 @@ def safe_self_role(guild, role, cfg):
     return not privileged(cfg)
 
 
+def self_manage_reason(guild, member, cfg, pending):
+    if member.bot:return 'Los bots no pueden solicitar autoroles.'
+    if getattr(member,'is_timed_out',lambda:False)():return 'Tu cuenta tiene un timeout activo. Espera a que termine.'
+    if any(cfg.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):return 'El servidor está en modo de protección. Inténtalo cuando termine.'
+    if not cfg.get('captcha'):
+        return 'Tienes una verificación pendiente. Contacta al staff.' if (guild.id,member.id) in pending and cfg.get('captcha') is not False else None
+    pending_role=guild.get_role(int(cfg.get('captcha_pending_role') or 0))
+    verified=guild.get_role(int(cfg.get('captcha_verified_role') or 0))
+    if not verified and not cfg.get('captcha_verified_role'):
+        verified=next((r for r in guild.roles if r.name==cfg.get('rol_verificacion')),None)
+    if pending_role and pending_role in member.roles:return 'Completa primero la verificación del servidor.'
+    # Discord roles are authoritative; an old in-memory challenge must not block a verified member.
+    if verified and verified in member.roles:return None
+    if (guild.id,member.id) in pending:return 'Tienes una verificación pendiente. Complétala primero.'
+    if not verified:return 'El staff debe configurar el rol de verificación antes de usar autoroles.'
+    return 'Necesitas el rol de miembro verificado para usar autoroles. Contacta al staff si ya te verificaste.'
+
+
 def can_self_manage(guild, member, cfg, pending):
-    if member.bot or getattr(member,'is_timed_out',lambda:False)() or any(cfg.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):return False
-    if (guild.id,member.id) in pending:return False
-    if cfg.get('captcha'):
-        pending_role=guild.get_role(int(cfg.get('captcha_pending_role') or 0))
-        verified=guild.get_role(int(cfg.get('captcha_verified_role') or 0))
-        if not verified:
-            verified=next((r for r in guild.roles if r.name==cfg.get('rol_verificacion')),None)
-        if pending_role in member.roles or not verified or verified not in member.roles:return False
-    return True
+    return self_manage_reason(guild,member,cfg,pending) is None
 
 
 def find_role(guild, text):
@@ -146,7 +156,10 @@ class CommunityAccess:
         self.role_locks[key]=True
         try:
             member=await g.fetch_member(member.id);cfg=self.get_cfg(g.id)
-            if self.maintenance() or not cfg.get('selfroles_enabled') or not can_self_manage(g,member,cfg,self.pending):raise ValueError('Los autoroles no están disponibles para tu cuenta ahora mismo.')
+            if self.maintenance():raise ValueError('NexusGuard está en mantenimiento.')
+            if not cfg.get('selfroles_enabled'):raise ValueError('El staff debe activar Autoroles en el dashboard.')
+            reason=self_manage_reason(g,member,cfg,self.pending)
+            if reason:raise ValueError(reason)
             role=g.get_role(int(role_id))
             if str(role_id) not in cfg.get('selfroles_ids',[]) or not safe_self_role(g,role,cfg):raise ValueError('Ese rol no está autorizado o ya no es seguro.')
             if role in member.roles:
@@ -160,7 +173,11 @@ class CommunityAccess:
         import discord
         g=m.guild;cfg=self.get_cfg(g.id);op,raw=request
         try:
-            if self.maintenance() or any(cfg.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')) or (op!='register' and not can_self_manage(g,m.author,cfg,self.pending)):raise ValueError('Los autoroles no están disponibles ahora mismo.')
+            if self.maintenance():raise ValueError('NexusGuard está en mantenimiento.')
+            if any(cfg.get(k) for k in ('raid_mode','emergency_mode','lockdown_mode')):raise ValueError('El servidor está en modo de protección.')
+            if op!='register':
+                reason=self_manage_reason(g,m.author,cfg,self.pending)
+                if reason:raise ValueError(reason)
             if op=='register' and m.author.id!=g.owner_id:raise ValueError('Solo el propietario del servidor puede autorizar roles con Nexx.')
             role=find_role(g,raw)
             if not role or not safe_self_role(g,role,cfg):raise ValueError('Selecciona un rol de este servidor sin permisos ni accesos especiales, debajo del bot.')
@@ -204,20 +221,20 @@ class CommunityAccess:
                 if parsed.id:
                     emoji=next((x for x in g.emojis if x.id==parsed.id and x.available and x.is_usable()),None)
                 elif len(raw)<=16 and any(ord(c)>127 for c in raw) and not any(c.isascii() and c.isalpha() for c in raw):emoji=raw
-            view.add_item(discord.ui.Button(label=(label or r.name)[:80],emoji=emoji,style=discord.ButtonStyle.secondary,custom_id=ROLE_PREFIX+str(r.id)))
-        e=discord.Embed(title=cfg.get('selfroles_title') or DEFAULTS['selfroles_title'],description=cfg.get('selfroles_description') or DEFAULTS['selfroles_description'],color=0x709381);e.set_footer(text='NexusGuard · Roles de comunidad')
-        stickers=[]
+            view.add_item(discord.ui.Button(label=(label or r.name)[:80],emoji=emoji,style=discord.ButtonStyle.primary,custom_id=ROLE_PREFIX+str(r.id)))
+        e=discord.Embed(title=cfg.get('selfroles_title') or DEFAULTS['selfroles_title'],description=cfg.get('selfroles_description') or DEFAULTS['selfroles_description'],color=0x278BDA)
+        e.set_author(name='NEXUSGUARD / COMMUNITY ROLES',icon_url=g.me.display_avatar.url)
+        e.add_field(name='Roles disponibles',value='  ·  '.join(discord.utils.escape_markdown(r.name) for r in roles)[:1000],inline=False)
+        e.set_footer(text=f'{len(roles)} roles disponibles · Pulsa de nuevo para quitar un rol')
         if cfg.get('selfroles_use_stickers') and rank(self.bot,g)>=1:
             ids=set(cfg.get('selfroles_sticker_ids',[]))
-            stickers=[st for st in g.stickers if st.available and str(st.id) in ids][:3]
+            # Stickers cannot be buttons. Use a compact thumbnail, not giant sticker messages.
+            stickers=[st for st in g.stickers if st.available and str(st.id) in ids and st.format in (discord.StickerFormatType.png,discord.StickerFormatType.apng,discord.StickerFormatType.gif)]
+            if stickers:e.set_thumbnail(url=str(stickers[0].url))
         opts={'view':view,'allowed_mentions':discord.AllowedMentions.none()}
-        if stickers:opts['stickers']=stickers
         if c.permissions_for(g.me).embed_links:opts['embed']=e
         else:opts['content']=f'**{e.title}**\n{e.description}'
-        try:msg=await c.send(**opts)
-        except discord.HTTPException as exc:
-            if exc.status not in (400,403) or not stickers:raise
-            opts.pop('stickers',None);msg=await c.send(**opts)
+        msg=await c.send(**opts)
         old=cfg.get('selfroles_panel_id');cfg['selfroles_panel_id']=str(msg.id)
         try:self.save()
         except OSError:

@@ -1,7 +1,7 @@
 import ast
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import discord
 from nexus_presence import DEFAULT_STREAM_URL, ROTATION_MINUTES, TITLES, rotate_presence, stream_url, streaming_activity
@@ -30,11 +30,20 @@ class PresenceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_online(self):
         bot = AsyncMock()
-        await rotate_presence(bot, 1)
+        with patch.dict("os.environ", {"NEXUS_PRESENCE_MODE":"streaming"}):
+            await rotate_presence(bot, 1)
         bot.change_presence.assert_awaited_once()
         kwargs = bot.change_presence.call_args.kwargs
         self.assertEqual(kwargs['status'], discord.Status.online)
         self.assertEqual(kwargs['activity'].name, TITLES[1])
+
+    async def test_website_custom_status(self):
+        bot = AsyncMock()
+        with patch.dict("os.environ", {"NEXUS_PRESENCE_MODE":"custom"}):
+            await rotate_presence(bot, 0)
+        data = bot.change_presence.call_args.kwargs["activity"].to_dict()
+        self.assertEqual(data["type"], 4)
+        self.assertIn("https://www.nexusforms.lat", data["state"])
 
     def test_only_one_presence_writer(self):
         tree = ast.parse((Path(__file__).resolve().parents[1] / 'bot.py').read_text())

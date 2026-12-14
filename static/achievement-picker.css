@@ -1,20 +1,20 @@
-#achievements .ach-native[hidden],#achievements .ach-picker [hidden]{display:none!important}
-#achievements .ach-picker{min-width:0;width:100%;box-sizing:border-box;border:1px solid rgba(175,218,255,.26);border-radius:16px;padding:12px;background:linear-gradient(145deg,rgba(128,192,255,.12),rgba(6,24,49,.50));box-shadow:inset 0 1px 0 rgba(220,242,255,.12),0 12px 30px rgba(0,12,32,.14);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);color:#edf7ff}
-#achievements .ach-picker-head{display:flex;gap:8px;align-items:center}
-#achievements .ach-picker input.ach-search{width:100%;min-width:0;height:40px;border-radius:10px;border:1px solid rgba(184,223,255,.22);background:rgba(5,22,45,.54);color:#eff8ff;padding:8px 12px;font:inherit}
-#achievements .ach-clear,#achievements .ach-chip{font:inherit;cursor:pointer;color:#dcefff;border:1px solid rgba(163,211,255,.25);border-radius:10px;background:rgba(105,177,248,.12);padding:8px 10px;white-space:nowrap}
-#achievements .ach-clear:disabled{opacity:.45;cursor:default}
-#achievements .ach-picker-summary{font-size:12px;color:#b8d6ef;margin:10px 0 8px}
-#achievements .ach-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;max-height:104px;overflow:auto}
-#achievements .ach-chip{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:5px 9px;background:rgba(55,150,238,.20)}
-#achievements .ach-channel-list{max-height:230px;overflow:auto;display:grid;gap:4px;scrollbar-width:thin;scrollbar-color:#5189b5 transparent}
-#achievements .ach-picker label.ach-channel{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:8px 10px;min-width:0;min-height:38px;border:1px solid transparent;border-radius:9px;cursor:pointer;color:#e3f0ff;font:inherit;margin:0}
-#achievements .ach-channel:hover{background:rgba(136,197,255,.10)}
-#achievements .ach-picker label.ach-channel.is-selected{background:rgba(63,157,243,.18);border-color:rgba(117,193,255,.36)}
-#achievements .ach-picker input[type=checkbox]{appearance:auto;-webkit-appearance:auto;accent-color:#42abff;width:17px;height:17px;flex:0 0 17px;margin:0;cursor:pointer}
-#achievements .ach-channel-name{overflow-wrap:anywhere;min-width:0;color:inherit}
-#achievements .ach-empty{padding:10px;color:#a5c8e5;font-size:13px}
-#achievements .ach-picker :focus-visible{outline:2px solid #89d2ff;outline-offset:2px}
+.ach-native[hidden],.ach-picker [hidden],#ng-selfrole-emojis[hidden]{display:none!important}
+.ach-picker{min-width:0;width:100%;box-sizing:border-box;border:1px solid rgba(175,218,255,.26);border-radius:16px;padding:12px;background:linear-gradient(145deg,rgba(128,192,255,.12),rgba(6,24,49,.50));box-shadow:inset 0 1px 0 rgba(220,242,255,.12),0 12px 30px rgba(0,12,32,.14);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);color:#edf7ff}
+.ach-picker-head{display:flex;gap:8px;align-items:center}
+.ach-picker input.ach-search{width:100%;min-width:0;height:40px;border-radius:10px;border:1px solid rgba(184,223,255,.22);background:rgba(5,22,45,.54);color:#eff8ff;padding:8px 12px;font:inherit}
+.ach-clear,.ach-chip{font:inherit;cursor:pointer;color:#dcefff;border:1px solid rgba(163,211,255,.25);border-radius:10px;background:rgba(105,177,248,.12);padding:8px 10px;white-space:nowrap}
+.ach-clear:disabled{opacity:.45;cursor:default}
+.ach-picker-summary{font-size:12px;color:#b8d6ef;margin:10px 0 8px}
+.ach-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;max-height:104px;overflow:auto}
+.ach-chip{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:5px 9px;background:rgba(55,150,238,.20)}
+.ach-channel-list{max-height:230px;overflow:auto;display:grid;gap:4px;scrollbar-width:thin;scrollbar-color:#5189b5 transparent}
+.ach-picker label.ach-channel{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:8px 10px;min-width:0;min-height:38px;border:1px solid transparent;border-radius:9px;cursor:pointer;color:#e3f0ff;font:inherit;margin:0}
+.ach-channel:hover{background:rgba(136,197,255,.10)}
+.ach-picker label.ach-channel.is-selected{background:rgba(63,157,243,.18);border-color:rgba(117,193,255,.36)}
+.ach-picker input[type=checkbox]{appearance:auto;-webkit-appearance:auto;accent-color:#42abff;width:17px;height:17px;flex:0 0 17px;margin:0;cursor:pointer}
+.ach-channel-name{overflow-wrap:anywhere;min-width:0;color:inherit}
+.ach-empty{padding:10px;color:#a5c8e5;font-size:13px}
+.ach-picker :focus-visible{outline:2px solid #89d2ff;outline-offset:2px}
 #achievements .ach-progress{padding:18px;margin:12px 0 18px;border:1px solid rgba(155,208,255,.24);border-radius:16px;background:linear-gradient(145deg,rgba(112,185,255,.12),rgba(8,25,49,.42));backdrop-filter:blur(18px)}
 #achievements .ach-progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 #achievements .ach-progress h3{margin:4px 0}#achievements .ach-progress p{font-size:12px;margin:6px 0;color:#b8d6ef}
@@ -23,3 +23,8 @@
 #achievements .ach-progress-grid>div{padding:12px;background:rgba(4,19,40,.36);border:1px solid rgba(145,200,255,.16);border-radius:12px;display:grid;gap:6px;color:#c5def5;font-size:12px}
 #achievements .ach-progress-grid strong{font-size:24px;color:#f2f9ff;font-variant-numeric:tabular-nums}#achievements .ach-progress-grid progress{width:100%;height:6px;accent-color:#4eb8ff}
 @media(max-width:650px){#achievements .ach-progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#achievements .ach-picker{padding:9px}}
+
+.ach-picker .ach-channel-list{min-height:0}.ach-picker .ach-channel{width:100%;box-sizing:border-box}.ach-picker .ach-chip{flex:0 1 auto}.ach-picker .ach-picker-head button{flex:none}.ach-picker .ach-picker-head input{flex:1}.ach-picker .ach-channel-name{flex:1}.ng-role-designer{display:grid;gap:10px;padding:14px;border:1px solid #81bfff44;border-radius:16px;background:linear-gradient(135deg,#89c8ff19,#05152e66);backdrop-filter:blur(18px)}.ng-role-designer .ng-role-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px;border-radius:12px;background:#061b3355}.ng-role-editor strong{grid-column:1/-1}.ng-role-editor input{width:100%;min-width:0}.ng-role-preview{display:flex;flex-wrap:wrap;gap:8px}.ng-role-preview span{padding:8px 12px;border-radius:7px;background:#3279cc;color:white;font-size:13px}.ng-role-designer small{color:#c1ddf6}.ng-role-editor select{width:100%;min-width:0}@media(max-width:650px){.ng-role-designer .ng-role-editor{grid-template-columns:1fr}.ach-picker{padding:9px}}
+
+#selfroles .ng-role-designer{width:100%;min-width:0}#selfroles .ng-role-designer input{box-sizing:border-box}#selfroles .ng-role-designer select{grid-column:1/-1}#selfroles .ach-picker label.ach-channel,#v14-nicknames .ach-picker label.ach-channel{display:flex;gap:10px;align-items:center;margin:0}
+.ng-role-preview span{display:inline-flex;align-items:center;gap:6px}.ng-role-preview img{width:18px;height:18px;object-fit:contain}

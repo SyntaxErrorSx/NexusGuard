@@ -80,9 +80,9 @@ SECTIONS.extend([
  ('selfroles_channel','Canal del panel','channel','Selecciona dónde publicar el panel de botones.'),
  ('selfroles_ids','Roles autorizados','ids','Busca y marca hasta 25 roles seguros.'),
  ('selfroles_custom_buttons','Personalizar botones (Premium de servidor)','bool','Usa etiquetas y emojis personalizados. Los stickers no son compatibles con botones de Discord.'),
- ('selfroles_button_style','Diseño de botones','textarea','Una línea por rol: ID del rol | Nombre | emoji (Unicode o emoji del servidor). Hasta 1000 caracteres.'),
- ('selfroles_use_stickers','Usar stickers del servidor (Premium)','bool','Adjunta hasta tres stickers al mensaje del panel; los botones usan emojis.'),
- ('selfroles_sticker_ids','Stickers del panel','ids','Selecciona hasta 3 stickers disponibles del servidor.'),
+ ('selfroles_button_style','Diseño de botones','textarea','Edita el nombre y emoji de cada botón. Requiere Premium de servidor.'),
+ ('selfroles_use_stickers','Usar stickers del servidor (Premium)','bool','Muestra un sticker PNG/APNG/GIF como miniatura compacta. Los botones usan emojis.'),
+ ('selfroles_sticker_ids','Stickers del panel','ids','Selecciona hasta 3 stickers; se usa el primero compatible como miniatura.'),
  ('selfroles_title','Título del panel','optional_text','Hasta 100 caracteres.'),
  ('selfroles_description','Descripción del panel','optional_text','Hasta 1000 caracteres.')])])
 FIELDS={f[0]:f for s in SECTIONS for f in s[3]}
@@ -115,7 +115,9 @@ def validate_patch(data):
         elif k=='invite_notice_message':
             from nexus_invite_roles import validate_invite_template
             v=validate_invite_template(v)
-        elif k=='selfroles_button_style' and isinstance(v,str) and len(v)<=1000:v=v.strip()
+        elif k=='selfroles_button_style':
+            if not isinstance(v,str) or len(v)>5500 or len(v.splitlines())>25:raise ValueError('Máximo 25 diseños de botones.')
+            v=v.strip()
         elif k=='selfroles_title' and isinstance(v,str) and len(v)<=100: v=v.strip()
         elif k in ('dmwelcome_title','dmwelcome_message'):
             from nexus_dm_welcome import validate_message

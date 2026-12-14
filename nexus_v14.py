@@ -143,7 +143,7 @@ def validate_item(g,a,k,p):
     if k=='voice':return dict(trigger=channel(g,a,p.get('trigger'),'voice'),category=channel(g,a,p.get('category',''),'category',True),name=text(p.get('name','Canal de {username}'),80,True),limit=integer(p.get('limit',0),0,99))
     if k=='stats':return dict(channel=channel(g,a,p.get('channel'),'voice',True),metric=choice(p.get('metric'),('members','humans','bots','channels','roles')),name=text(p.get('name','Miembros: {count}'),80,True))
     if k=='autoroles':return dict(role=autorole(g,a,p.get('role')),target=choice(p.get('target'),('humans','bots','all')),remove=flag(p.get('remove',False)),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),delay=integer(p.get('delay',0),0,3600))
-    if k=='nicknames':return dict(name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),enforce=flag(p.get('enforce',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
+    if k=='nicknames':return dict(remove_at=nickname_expiry(p.get('remove_at',''),p.get('remove_zone','America/Bogota'))[0],remove_zone=zone(p.get('remove_zone','America/Bogota')),name=text(p.get('name','{username}'),32,True),target=choice(p.get('target'),('humans','bots','all')),on_join=flag(p.get('on_join',True)),keep=flag(p.get('keep',False)),enforce=flag(p.get('enforce',False)),roles=list_ids(p.get('roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))))
     raise ValueError('Módulo inválido.')
 
 def xp_channel(g,a,x):
@@ -457,6 +457,52 @@ async def send_rank_card(bot,dest,member,xp,lv,pos=None,old=None,lower=None,uppe
             if exc.status not in (400,403,413):raise
     await dest.send(content=plain,allowed_mentions=mentions)
 
+def nickname_expiry(value, zone_name='America/Bogota'):
+    tz=ZoneInfo(zone(zone_name))
+    if not value:return '',None
+    if not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}',value):raise ValueError('Fecha de retiro inválida.')
+    local=datetime.strptime(value,'%Y-%m-%dT%H:%M').replace(tzinfo=tz)
+    if local.timestamp()<0:raise ValueError('Fecha de retiro inválida.')
+    if datetime.fromtimestamp(local.timestamp(),tz).replace(tzinfo=None)!=local.replace(tzinfo=None):raise ValueError('La hora no existe en esta zona horaria.')
+    return value,local.timestamp()
+
+
+def nickname_deadline(rule):
+    return nickname_expiry(rule.get('remove_at',''),rule.get('remove_zone','America/Bogota'))[1]
+
+
+def save_nickname_entry(gid,uid,entry):
+    row=runtime(gid);managed=row.setdefault('managed_nicknames',{})
+    if entry is None:managed.pop(str(uid),None)
+    else:managed[str(uid)]=entry
+    save_runtime(gid,row)
+
+
+async def expire_nicknames(bot,g):
+    import discord
+    # Only undo names we actually set, never unrelated/manual nicknames.
+    rows=runtime(g.id).get('managed_nicknames',{})
+    rules={r['id']:r for r in records(bot,g,'nicknames')}
+    processed=0
+    for uid,entry in list(rows.items()):
+        rule=rules.get(entry.get('rule'))
+        deadline=nickname_deadline(rule) if rule else entry.get('deadline')
+        if deadline is None or deadline>time.time():continue
+        if processed>=20:break
+        processed+=1
+        m=g.get_member(int(uid))
+        if m is None:
+            try:m=await g.fetch_member(int(uid))
+            except discord.NotFound:save_nickname_entry(g.id,uid,None);continue
+            except discord.HTTPException:continue
+        if m.nick!=entry.get('nick') or m.id==g.owner_id or m.id==getattr(g.me,'id',None):
+            save_nickname_entry(g.id,uid,None);continue
+        if not g.me or not g.me.guild_permissions.manage_nicknames or m.top_role>=g.me.top_role:continue
+        try:await m.edit(nick=None,reason='NexusGuard · fin del apodo programado')
+        except discord.HTTPException:continue
+        save_nickname_entry(g.id,uid,None)
+
+
 def target_matches(member,kind):return kind=='all' or (kind=='bots' and member.bot) or (kind=='humans' and not member.bot)
 async def member_join(bot,m):
     import discord
@@ -472,12 +518,17 @@ async def member_join(bot,m):
 
 async def apply_nickname(bot,m,joining=False,previous=None):
     import discord
+    if m.id==getattr(m.guild.me,'id',None):return
     for r in records(bot,m.guild,'nicknames'):
+        deadline=nickname_deadline(r)
+        if deadline is not None and deadline<=time.time():continue
         if ((joining and (r.get('on_join',True) or (r.get('keep') and runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick')))) or (not joining and (r.get('enforce') or (previous is not None and r.get('roles') and not any(str(x.id) in r['roles'] for x in previous.roles))))) and target_matches(m,r['target']) and (not r.get('roles') or any(str(x.id) in r['roles'] for x in m.roles)) and m.id!=m.guild.owner_id and m.guild.me and m.top_role<m.guild.me.top_role:
             try:
                 old=runtime(m.guild.id).get('return_members',{}).get(str(m.id),{}).get('nick') if r.get('keep') and joining else None
                 desired=(old or r['name'].replace('{username}',m.name))[:32]
-                if m.nick!=desired and m.guild.me.guild_permissions.manage_nicknames:await m.edit(nick=desired,reason='Nexus auto nickname')
+                if m.nick!=desired and m.guild.me.guild_permissions.manage_nicknames:
+                    await m.edit(nick=desired,reason='Nexus auto nickname')
+                    save_nickname_entry(m.guild.id,m.id,{'rule':r['id'],'nick':desired,'deadline':deadline})
             except discord.HTTPException:pass
             break
 async def delayed_role(bot,m,rule):
@@ -542,6 +593,7 @@ async def sweep(bot):
     active_stats=set()
     for g in bot.guilds:
         try:
+            await expire_nicknames(bot,g)
             for r in records(bot,g,'stats'):
                 key=(g.id,int(r['channel']));active_stats.add(key)
                 c=g.get_channel(key[1])
@@ -676,9 +728,10 @@ def install(bot,save):
         if getattr(bot,'nexus_initialized',False):
             row=runtime(m.guild.id);uid=str(m.id)
             row.get('afk',{}).pop(uid,None)
+            row.get('managed_nicknames',{}).pop(uid,None)
             if cfg(bot,m.guild).get('levels',{}).get('reset'):row.get('xp',{}).pop(uid,None)
             ids={str(x.id) for x in m.roles};keep=[r['role'] for r in records(bot,m.guild,'autoroles') if r.get('keep') and r['role'] in ids]
-            nick=m.nick if any(r.get('keep') and target_matches(m,r['target']) for r in records(bot,m.guild,'nicknames')) else None
+            nick=m.nick if any(r.get('keep') and (nickname_deadline(r) is None or nickname_deadline(r)>time.time()) and target_matches(m,r['target']) for r in records(bot,m.guild,'nicknames')) else None
             saved=row.setdefault('return_members',{});saved.pop(uid,None)
             if keep or nick:saved[uid]={'roles':keep,'nick':nick}
             while len(saved)>3000:saved.pop(next(iter(saved)))
