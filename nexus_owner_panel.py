@@ -57,7 +57,8 @@ def emoji_catalog(bot, uid):
     rows=[]
     for item in list(getattr(bot, 'emojis', ()) or ()):
         try:
-            rows.append({'name': str(item.name)[:32], 'value': str(item)})
+            rows.append({'id':str(item.id),'name':str(item.name)[:32],'value':str(item),
+                'animated':bool(getattr(item,'animated',False)),'url':str(item.url)})
         except Exception:
             continue
     return {'emojis': rows[:250]}

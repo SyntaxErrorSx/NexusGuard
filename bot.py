@@ -5190,6 +5190,12 @@ async def cmd_ticket(ctx, *, motivo: str = "Sin motivo"):
 async def cmd_ticket_close(ctx):
     from nexus_ticket_archive import is_ticket,close_ticket,owner_id
     if ctx.guild and is_ticket(ctx.channel,ctx.guild):
+        cfg=bot.v12_get_cfg(ctx.guild.id)
+        if ctx.author.id==owner_id(ctx.channel) and cfg.get('v12_tickets',{}).get('reviews_channel') and getattr(bot,'v12_ticket_rating_view',None):
+            prompt='¿Deseas valorar la atención que recibiste? Elige de 1 a 5 estrellas o cierra sin valorar.'
+            view=bot.v12_ticket_rating_view(ctx.channel,ctx.author.id)
+            if ctx.interaction:return await ctx.interaction.response.send_message(prompt,view=view,ephemeral=True)
+            return await ctx.send(prompt,view=view,allowed_mentions=discord.AllowedMentions.none())
         try:await close_ticket(bot,ctx.channel,ctx.author)
         except (ValueError,PermissionError) as exc:return await ctx.send(embed=embed_err('Ticket no cerrado',str(exc)),ephemeral=True)
         except discord.HTTPException:return await ctx.send(embed=embed_err('Ticket no cerrado','Discord no completó el archivo o cierre.'),ephemeral=True)
