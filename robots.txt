@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Rutas privadas o funcionales que no deben aparecer en resultados.
+Disallow: /dashboard
+Disallow: /server/
+Disallow: /api/
+Disallow: /login
+Disallow: /callback
+Disallow: /oauth/
+Disallow: /pagos
+Disallow: /pagos-soporte
+Disallow: /dashboard/
+
+Sitemap: https://www.nexusforms.lat/sitemap.xml

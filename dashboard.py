@@ -252,9 +252,19 @@ def error(e):
     if e.code==503 and getattr(g,'discord_retry_after',0):response.headers['Retry-After']=str(g.discord_retry_after)
     return response
 
+@app.get('/sitemap.xml')
+def sitemap():
+    return send_from_directory(app.root_path, 'sitemap.xml', mimetype='application/xml')
+
+@app.get('/robots.txt')
+def robots():
+    return send_from_directory(app.root_path, 'robots.txt', mimetype='text/plain')
+
+
 @app.get('/')
 def index():
     return render_template('home.html')
+    
 
 @app.get('/premium')
 def premium_page():
