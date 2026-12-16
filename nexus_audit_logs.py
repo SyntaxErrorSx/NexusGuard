@@ -13,7 +13,7 @@ from nexus_ui import banner, send_access_denied
 log = logging.getLogger(__name__)
 KINDS = {'general':'General','edit':'Edición de mensajes','delete':'Eliminación de mensajes','voice':'Movimientos de voz','staff':'Actividad administrativa'}
 CHANNEL_KEYS = tuple('audit_log_'+k for k in KINDS)
-KEYS = frozenset((*CHANNEL_KEYS,'audit_log_content'))
+KEYS = frozenset((*CHANNEL_KEYS,'audit_log_content',*(f'audit_log_{kind}_format' for kind in KINDS)))
 COLORS = {'general':0xD4AF60,'edit':0x65B6D9,'delete':0xC74759,'voice':0x8B91E8,'staff':0xD4AF60}
 SECRET = re.compile(r'(?i)(?:mfa\.[\w-]{20,}|[\w-]{20,}\.[\w-]{6,}\.[\w-]{20,}|(?:sb_secret_|nxf_live_|sk-(?:proj-)?|gh[pousr]_)[\w-]{8,}|(?:password|contraseña|token|api[_ -]?key|authorization|secret)\s*[:=]\s*[^\s]+|https?://[^\s]+)')
 
@@ -66,7 +66,15 @@ def identity(user):
     return f'<@{user.id}> · `{user.id}`' if user else 'No disponible'
 
 
-async def send(destination,e,kind,**kwargs):
+async def send(destination,e,kind,*,message_format='embed',**kwargs):
+    if message_format=='text':
+        from nexus_announcements import send_text
+        content='\n\n'.join(x for x in [e.title or '',e.description or '',*[(f'{f.name}\n{f.value}') for f in e.fields]] if x).strip()[:1850]
+        opts=banner(e,'logs_'+kind) if os.getenv('NEXUS_ANIMATED_BANNERS','1')=='1' else {}
+        try:
+            return await destination.send(content=content,allowed_mentions=discord.AllowedMentions.none(),**opts,**kwargs)
+        finally:
+            if 'file' in opts: opts['file'].close()
     opts=banner(e,'logs_'+kind) if os.getenv('NEXUS_ANIMATED_BANNERS','1')=='1' else {}
     try: return await destination.send(embed=e,allowed_mentions=discord.AllowedMentions.none(),**opts,**kwargs)
     finally:
@@ -119,7 +127,8 @@ class AuditEvents:
         await translate_embed(e,self.get_cfg(target.guild.id))
         from nexus_embed_studio import event_style
         event_style(e,self.bot,target.guild,'evento bitácora',studio_path='audit_'+kind)
-        try: await send(target,e,kind)
+        fmt=self.get_cfg(target.guild.id).get('audit_log_'+kind+'_format','embed')
+        try: await send(target,e,kind,message_format=fmt if fmt in ('embed','text') else 'embed')
         except discord.HTTPException: log.warning('Audit %s delivery failed in guild %s',kind,target.guild.id)
     async def edit(self,payload):
         if not payload.guild_id or 'content' not in payload.data: return

@@ -2475,6 +2475,8 @@ async def on_ready():
     if getattr(bot, "nexus_initialized", False):
         if not status_loop.is_running():
             status_loop.start()
+        if not premium_expiry_reminders.is_running():
+            premium_expiry_reminders.start()
         return
     
     print("=" * 60)
@@ -2593,6 +2595,8 @@ async def on_ready():
         bot.verification_service=VerificationService(bot,get_guild_cfg,guardar_guild_configs,legacy_pending=captcha_pendiente)
         bot.add_view(Panel(bot.verification_service))
     bot.nexus_initialized = True
+    if not premium_expiry_reminders.is_running():
+        premium_expiry_reminders.start()
     from nexus_community_plus import games_worker
     if not getattr(bot,'nexus_games_task',None) or bot.nexus_games_task.done():bot.nexus_games_task=asyncio.create_task(games_worker(bot))
     from nexus_announcements import provision_notice_channels
@@ -12035,6 +12039,16 @@ install_premium(bot,es_admin_bot,lambda uid:idiomas_usuarios.get(uid),premium_se
 async def premium_role_cleanup():
     if bot.is_ready():
         await bot.premium.reconcile(bot)
+
+
+@tasks.loop(hours=6)
+async def premium_expiry_reminders():
+    if bot.is_ready() and getattr(bot, 'nexus_initialized', False):
+        try:
+            from nexus_premium_notices import expiry_check
+            await expiry_check(bot)
+        except Exception:
+            logging.getLogger(__name__).exception('Premium expiry reminder check failed')
 
 # Discord permits 100 roots including the Music cog. Relocate emoji preview into the information group.
 _emoji_cmd=bot.tree.remove_command('emojis')

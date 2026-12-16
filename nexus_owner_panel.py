@@ -40,6 +40,18 @@ def validate_message(payload):
 
 
 
+def expiry_notice_status(uid):
+    require_owner(uid)
+    from nexus_premium_notices import settings
+    return settings()
+
+
+def expiry_notice_save(uid, message, fmt):
+    require_owner(uid)
+    from nexus_premium_notices import save
+    return save(message, fmt)
+
+
 def set_join_mode(bot, uid, mode):
     require_owner(uid)
     if mode not in ('embed', 'text'):
@@ -121,12 +133,13 @@ def install(bot):
         heading = discord.ui.TextInput(label='Título', max_length=100)
         body = discord.ui.TextInput(label='Mensaje', style=discord.TextStyle.paragraph, max_length=2000)
         image = discord.ui.TextInput(label='URL HTTPS de imagen (opcional)', required=False, max_length=500)
-        def __init__(self, mode):
+        def __init__(self, mode, message_format='embed'):
             super().__init__(title='Enviar comunicado a '+('propietarios' if mode=='owners' else 'servidores'), timeout=300)
             self.mode = mode
+            self.message_format = message_format
         async def on_submit(self, i):
             try:
-                start(bot, i.user.id, dict(mode=self.mode, title=self.heading.value, body=self.body.value, image=self.image.value, format='embed', confirmed=True))
+                start(bot, i.user.id, dict(mode=self.mode, title=self.heading.value, body=self.body.value, image=self.image.value, format=self.message_format, confirmed=True))
             except (PermissionError, ValueError) as exc:
                 return await i.response.send_message(str(exc), ephemeral=True)
             await i.response.send_message('Comunicado iniciado. Consulta el resultado en https://www.nexusforms.lat/dashboard/owner', ephemeral=True)
@@ -134,12 +147,26 @@ def install(bot):
             LOG.error('Owner modal error: %s', type(error).__name__, exc_info=error)
             if not i.response.is_done():
                 await i.response.send_message('No se pudo iniciar el comunicado. Consulta los logs de Render.', ephemeral=True)
+    class BroadcastFormatSelect(discord.ui.Select):
+        def __init__(self, mode):
+            self.mode = mode
+            super().__init__(placeholder='Elige cómo se enviará el comunicado', min_values=1, max_values=1,
+                options=[discord.SelectOption(label='Embed · Tarjeta', value='embed', description='Mensaje dentro de una tarjeta de Discord'),
+                         discord.SelectOption(label='Texto normal', value='text', description='Texto plano conservando el GIF adjunto')])
+        async def callback(self, i):
+            await i.response.send_modal(BroadcastModal(self.mode, self.values[0]))
+
+    class BroadcastFormatView(discord.ui.View):
+        def __init__(self, mode):
+            super().__init__(timeout=120)
+            self.add_item(BroadcastFormatSelect(mode))
+
     async def open_modal(i, mode):
         try: require_owner(i.user.id)
         except PermissionError as exc: return await i.response.send_message(str(exc), ephemeral=True)
         if i.response.is_done():
             return await i.followup.send('La interacción ya fue respondida. Usa el panel Owner Studio.', ephemeral=True)
-        await i.response.send_modal(BroadcastModal(mode))
+        await i.response.send_message('Selecciona el formato del comunicado antes de redactarlo:', view=BroadcastFormatView(mode), ephemeral=True)
     @bot.tree.command(name='mensajeservers', description='Owner: enviar un comunicado a los servidores')
     async def servers(i: discord.Interaction): await open_modal(i, 'servers')
     @bot.tree.command(name='crimson_msg_owners', description='Owner: enviar un comunicado privado a propietarios')

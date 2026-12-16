@@ -4,10 +4,15 @@ from urllib.parse import urlsplit
 SECTIONS = [
  ("logs","Centro de logs","Canales privados solo para administradores. Se registran eventos de canales públicos; no se guardan argumentos de comandos.",[
  ("audit_log_general","Logs generales","channel","Canal general de auditoría y moderación."),
+ ("audit_log_general_format","Formato de logs generales","select","Embed o texto normal; conserva el GIF animado.", ['embed','text']),
  ("audit_log_edit","Mensajes editados","channel","Canal de registros de edición."),
+ ("audit_log_edit_format","Formato de mensajes editados","select","Embed o texto normal; conserva el GIF animado.", ['embed','text']),
  ("audit_log_delete","Mensajes borrados","channel","Canal de registros de eliminación."),
+ ("audit_log_delete_format","Formato de mensajes borrados","select","Embed o texto normal; conserva el GIF animado.", ['embed','text']),
  ("audit_log_voice","Movimientos de voz","channel","Entradas, salidas y cambios de canales de voz públicos."),
+ ("audit_log_voice_format","Formato de movimientos de voz","select","Embed o texto normal; conserva el GIF animado.", ['embed','text']),
  ("audit_log_staff","Actividad de administradores","channel","Invocaciones de comandos y acciones oficiales de auditoría."),
+ ("audit_log_staff_format","Formato de actividad administrativa","select","Embed o texto normal; conserva el GIF animado.", ['embed','text']),
  ("audit_log_content","Incluir texto público","bool","Opcional: registra texto anterior y posterior disponible. No se registran canales privados ni DM.")]),
  ('seguridad','Seguridad','Protege tu comunidad de amenazas.',[
  ('anti_alts','AntiAlts','bool','Detecta cuentas sospechosas.'),('anti_scam','AntiScam','bool','Detecta estafas y phishing mediante señales de texto, dominios y huellas de imágenes.'),('anti_everyone','Anti menciones','bool','Protege frente a menciones masivas.'),('anti_nick_spam','Anti nombres spam','bool','Detecta nombres abusivos.'),('anti_alts_review_ids','IDs sospechosos revisados por staff','ids','Si tienen menos de una hora de antigüedad, serán expulsados. No uses semejanzas de nombres como prueba.'),('anti_alts_confirmed_ids','IDs de evasión o raid confirmados por staff','ids','Solo IDs con pruebas revisadas. Si vuelven a entrar, AntiAlts los baneará y eliminará sus mensajes de las últimas 24 horas.'),('anti_scam_accion','Acción AntiScam','select','Sanción automática.', ['delete','warn','mute','kick','ban'])]),

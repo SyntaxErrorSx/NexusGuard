@@ -174,7 +174,7 @@ def install(bot,is_manager,language_get,set_title):
         view=discord.ui.View(timeout=180)
         view.add_item(discord.ui.Button(label=tr(lang,'Renovar Premium','Renew Premium'),url='https://www.nexusforms.lat/premium'))
         view.add_item(discord.ui.Button(label=tr(lang,'Abrir soporte / ticket','Open support ticket'),url='https://www.nexusforms.lat/pagos-soporte'))
-        for row in active[:4]:
+        for row in active[:20]:
             button=discord.ui.Button(label='Cancelar '+row['name'][:35],style=discord.ButtonStyle.danger,custom_id='premium_cancel_'+row['id'])
             async def cancel_callback(interaction, grant_id=row['id'], plan_name=row['name']):
                 if interaction.user.id!=i.user.id:return await interaction.response.send_message('Esta opción pertenece a otra cuenta.',ephemeral=True)

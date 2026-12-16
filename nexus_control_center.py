@@ -232,12 +232,17 @@ async def publish_news_notice(bot,get_cfg,news):
             ch=next((c for c in guild.text_channels if c.name==name),None)
             if not ch or not guild.me:continue
             perms=ch.permissions_for(guild.me)
-            if not (perms.view_channel and perms.send_messages and perms.embed_links):continue
+            if not (perms.view_channel and perms.send_messages and (news.get('format','embed')=='text' or perms.embed_links)):continue
             if dest=='staff' and not staff_channel(guild,ch):continue
             e=discord.Embed(title=news['title'][:256],description=news['body'][:4000],color=0xD4AF60)
             e.set_footer(text='Nexus Studios · '+(news['version'] or 'Novedades'))
             event_style(e,bot,guild,'evento avisos')
-            e.set_image(url=news.get('banner') or 'https://www.nexusforms.lat/static/news-default.png')
-            await ch.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
+            banner_url=news.get('banner') or 'https://www.nexusforms.lat/static/news-default.png'
+            e.set_image(url=banner_url)
+            if news.get('format','embed')=='text':
+                from nexus_announcements import send_text
+                await send_text(ch,e,'dashboard')
+            else:
+                await ch.send(embed=e,allowed_mentions=discord.AllowedMentions.none())
         except Exception:LOG.warning('News notice delivery failed for %s',guild.id)
         finally:await asyncio.sleep(.8)

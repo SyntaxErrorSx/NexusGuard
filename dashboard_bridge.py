@@ -16,7 +16,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             raise PermissionError('El proveedor solo se configura globalmente desde Owner Studio.')
         if not bot.is_ready() or not getattr(bot,'nexus_initialized',False): raise RuntimeError('Bot no listo')
         if action=='owner_panel':
-            from nexus_owner_panel import require_owner, start, status, execute, operations_status, set_join_mode, set_bot_join_mode, emoji_catalog
+            from nexus_owner_panel import require_owner, start, status, execute, operations_status, set_join_mode, set_bot_join_mode, emoji_catalog, expiry_notice_status, expiry_notice_save
             require_owner(kw['uid'])
             payload=kw.get('payload') or {}
             if payload.get('action')=='status':return status(bot)
@@ -27,6 +27,8 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             if payload.get('action')=='join_mode_set':return set_join_mode(bot,kw['uid'],payload.get('mode'))
             if payload.get('action')=='bot_join_mode_set':return set_bot_join_mode(bot,kw['uid'],payload.get('mode'))
             if payload.get('action')=='emoji_status':return emoji_catalog(bot,kw['uid'])
+            if payload.get('action')=='expiry_notice_status':return expiry_notice_status(kw['uid'])
+            if payload.get('action')=='expiry_notice_save':return expiry_notice_save(kw['uid'],payload.get('message'),payload.get('format'))
             if payload.get('action')=='provider_set':return await bot.nexus_ai.set_global_provider(bot,kw['uid'],payload.get('provider'))
             if payload.get('action')=='broadcast':return start(bot,kw['uid'],payload)
             if payload.get('action')=='operations_status':return operations_status(bot)
