@@ -13,6 +13,31 @@ ANNOUNCE = re.compile(r'anunci|avisos|announc|news|novedades|updates|noticias', 
 ADMIN = re.compile(r'staff|admin|moderaci|moderation|equipo', re.I)
 
 
+
+async def send_text(destination, embed, kind='dashboard'):
+    """Send a plain-text announcement while retaining the animated banner attachment."""
+    import discord
+    from nexus_ui import banner
+    title = discord.utils.escape_mentions(embed.title or '')
+    body = discord.utils.escape_mentions(embed.description or '')
+    parts = [f'**{title}**' if title else '', body]
+    for field in getattr(embed, 'fields', ()):
+        parts.append(f'**{discord.utils.escape_mentions(field.name)}**\n{discord.utils.escape_mentions(field.value)}')
+    if embed.image and embed.image.url and not str(embed.image.url).startswith('attachment://'):
+        parts.append(str(embed.image.url))
+    content = '\n\n'.join(x for x in parts if x).strip()[:1900]
+    opts = {}
+    try:
+        if not (embed.image and embed.image.url and not str(embed.image.url).startswith('attachment://')):
+            opts = banner(embed, kind)
+        await destination.send(content=content, allowed_mentions=discord.AllowedMentions.none(), **opts)
+        return True
+    except discord.HTTPException as exc:
+        LOG.warning('Plain-text announcement delivery failed: HTTP %s', exc.status)
+        return False
+    finally:
+        if 'file' in opts: opts['file'].close()
+
 def excluded_channels(cfg, legacy=None, global_log=None):
     ids = set()
     def add(value):
@@ -144,7 +169,7 @@ async def send(destination, embed, kind=None, *, retry_limits=False):
         if 'file' in options: options['file'].close()
 
 
-async def broadcast(bot, title, body, image, get_cfg, get_announcement, get_legacy, global_log=None, *, owners=False):
+async def broadcast(bot, title, body, image, get_cfg, get_announcement, get_legacy, global_log=None, *, owners=False, message_format='embed'):
     from nexus_rate_limits import DISCORD_COOLDOWN
     ok=failed=0
     if owners:
@@ -158,7 +183,7 @@ async def broadcast(bot, title, body, image, get_cfg, get_announcement, get_lega
                 user=user or bot.get_user(ident) or await bot.fetch_user(ident)
                 from nexus_event_studio import decorate
                 e=make_embed(bot,title,body,image,servers=names);decorate(e,bot,None,'official_news')
-                sent=await send(user,e,'v14_messages')
+                sent=await (send_text(user,e,'dashboard') if message_format=='text' else send(user,e,'v14_messages'))
             except Exception: sent=False; LOG.warning('Owner announcement unavailable')
             ok+=int(sent); failed+=int(not sent); await asyncio.sleep(.65)
     else:
@@ -175,7 +200,8 @@ async def broadcast(bot, title, body, image, get_cfg, get_announcement, get_lega
                     for ch in options[:3]:
                         from nexus_event_studio import decorate
                         e=make_embed(bot,title,body,image,guild=g);decorate(e,bot,g,'official_news')
-                        if await send(ch,e,'v14_messages'): sent=True; break
+                        delivered=await (send_text(ch,e,'dashboard') if message_format=='text' else send(ch,e,'v14_messages'))
+                        if delivered: sent=True; break
                         if DISCORD_COOLDOWN.remaining(): break
             except Exception: LOG.warning('Server announcement unavailable',exc_info=True)
             ok+=int(sent); failed+=int(not sent); await asyncio.sleep(.65)

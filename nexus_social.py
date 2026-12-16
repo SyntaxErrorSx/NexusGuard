@@ -61,10 +61,10 @@ def validate_style(raw):
         out[k]=x.strip()
     return out
 
-def allowed_channel(guild,channel,member=None):
+def allowed_channel(guild,channel,member=None,*,require_embed=True):
     if not isinstance(channel,discord.TextChannel) or not guild.me or channel.guild.id!=guild.id:return False
     p=channel.permissions_for(guild.me)
-    if not (p.view_channel and p.send_messages and p.embed_links):return False
+    if not (p.view_channel and p.send_messages) or (require_embed and not p.embed_links):return False
     return not member or channel.permissions_for(member).view_channel
 
 def mention_role_catalog(guild):
@@ -198,8 +198,8 @@ class Social:
         rank=rank_for(self.bot,guild)
         rows=[]
         for r in self.rows(guild.id):
-            rows.append({k:deepcopy(r[k]) for k in ('id','platform','account','channel','style','language','role_ids','mass_mention') if k in r}|{'status':('Modo anterior pausado: edita y pega el enlace RSS.' if r['account'].startswith('public:') else 'Cuenta desconectada o no autorizada / Account not connected' if r['platform'] in PROVIDERS and not r['account'].startswith(('public:','rss:')) and r['account'] not in self.social_accounts(guild.id,r['platform']) else (self.public_pause_status(r['platform'],r['account']) if r['account'].startswith(('public:','rss:')) else self.normal_pause_status(r['platform'])) or self.errors.get((guild.id,r['id'])) or ('Esperando consulta / Awaiting check' if not r.get('initialized') else 'Seguimiento activo / Tracking')),'next_check':self.next_check(guild.id,r),'last_check':self.last.get((guild.id,r['id'])),'last_detected':r.get('last_detected'),'last_sent':r.get('last_sent'),'manual_pending':bool(r.get('manual_pending')),'refresh_pending':self.source_key(guild.id,r) in self.requested,'checking':self.source_key(guild.id,r) in self.inflight,'last_success':r.get('last_success')})
-        return {'rank':rank,'custom':rank>=CUSTOM_RANK,'limit':LIMITS[rank],'items':rows,'roles':[{'id':rid,'name':r.name,'mentionable':r.mentionable} for rid,r in reversed(list(mention_role_catalog(guild).items()))],'max_mention_roles':MAX_MENTION_ROLES,'channels':[{'id':str(c.id),'name':c.name,'can_mention_all_roles':bool(getattr(c.permissions_for(guild.me),'mention_everyone',False)), 'can_configure_mass_mention':can_mass_mention(guild,c,member)} for c in guild.text_channels if allowed_channel(guild,c,member)],'platforms':{p:self.platform_info(guild.id,p) for p in PLATFORMS},'connections':[{k:v for k,v in r.items() if k!='owner'}|{'disconnect':str(member.id) in (str(guild.owner_id),str(r['owner']))} for r in self.connections.get(guild.id,[])], 'oauth_error':self.vault_errors.get(guild.id,'')}
+            rows.append({k:deepcopy(r[k]) for k in ('id','platform','account','channel','style','language','role_ids','mass_mention','format') if k in r}|{'status':('Modo anterior pausado: edita y pega el enlace RSS.' if r['account'].startswith('public:') else 'Cuenta desconectada o no autorizada / Account not connected' if r['platform'] in PROVIDERS and not r['account'].startswith(('public:','rss:')) and r['account'] not in self.social_accounts(guild.id,r['platform']) else (self.public_pause_status(r['platform'],r['account']) if r['account'].startswith(('public:','rss:')) else self.normal_pause_status(r['platform'])) or self.errors.get((guild.id,r['id'])) or ('Esperando consulta / Awaiting check' if not r.get('initialized') else 'Seguimiento activo / Tracking')),'next_check':self.next_check(guild.id,r),'last_check':self.last.get((guild.id,r['id'])),'last_detected':r.get('last_detected'),'last_sent':r.get('last_sent'),'manual_pending':bool(r.get('manual_pending')),'refresh_pending':self.source_key(guild.id,r) in self.requested,'checking':self.source_key(guild.id,r) in self.inflight,'last_success':r.get('last_success')})
+        return {'rank':rank,'custom':rank>=CUSTOM_RANK,'limit':LIMITS[rank],'items':rows,'roles':[{'id':rid,'name':r.name,'mentionable':r.mentionable} for rid,r in reversed(list(mention_role_catalog(guild).items()))],'max_mention_roles':MAX_MENTION_ROLES,'channels':[{'id':str(c.id),'name':c.name,'can_embed':bool(c.permissions_for(guild.me).embed_links),'can_mention_all_roles':bool(getattr(c.permissions_for(guild.me),'mention_everyone',False)), 'can_configure_mass_mention':can_mass_mention(guild,c,member)} for c in guild.text_channels if allowed_channel(guild,c,member)],'platforms':{p:self.platform_info(guild.id,p) for p in PLATFORMS},'connections':[{k:v for k,v in r.items() if k!='owner'}|{'disconnect':str(member.id) in (str(guild.owner_id),str(r['owner']))} for r in self.connections.get(guild.id,[])], 'oauth_error':self.vault_errors.get(guild.id,'')}
     def manage(self,guild,member,payload):
         if not staff_allowed(member,guild):raise PermissionError('Solo administradores del servidor.')
         if not isinstance(payload,dict):raise ValueError('Solicitud inválida.')
@@ -220,21 +220,24 @@ class Social:
             row=next((r for r in rows if r['id']==payload.get('id')),None)
             if not row:raise ValueError('Aviso no encontrado.')
             channel=guild.get_channel(int(row['channel']))
-            if not allowed_channel(guild,channel,member):raise PermissionError('Canal no disponible.')
+            if not allowed_channel(guild,channel,member,require_embed=row.get('format','embed')!='text'):raise PermissionError('Canal no disponible.')
             validate_mass_mention(guild,channel,member,row.get('mass_mention',''))
             if row['account'].startswith('public:'):raise ValueError('Actualiza el enlace RSS primero.')
             # Coalesce repeated clicks and prevent repeated manual pings.
             if not row.get('manual_pending') and time.time()-row.get('last_manual_sent',0)<60:raise ValueError('Espera un minuto antes de repetir el envío manual.')
             row['manual_pending']=True;check_row=row
         elif op=='save':
-            if set(payload)-{'action','id','platform','account','channel','style','language','role_ids','mass_mention'}:raise ValueError('Solicitud inválida.')
+            if set(payload)-{'action','id','platform','account','channel','style','language','role_ids','mass_mention','format'}:raise ValueError('Solicitud inválida.')
             p=payload.get('platform');account=normalize(p,payload.get('account'))
             if p in PROVIDERS:
                 if not account.startswith('rss:') and account not in self.social_accounts(guild.id,p):raise ValueError('Conecta una cuenta autorizada de este servidor.')
             elif not available(p):raise ValueError('Plataforma desactivada: faltan credenciales.')
             channel=payload.get('channel')
-            if not isinstance(channel,str) or not re.fullmatch(r'[0-9]{15,22}',channel) or not allowed_channel(guild,guild.get_channel(int(channel)),member):raise ValueError('Canal inválido o el bot no tiene permisos.')
+            if not isinstance(channel,str) or not re.fullmatch(r'[0-9]{15,22}',channel) or not allowed_channel(guild,guild.get_channel(int(channel)),member,require_embed=payload.get('format','embed')!='text'):raise ValueError('Canal inválido o el bot no tiene permisos.')
             style=validate_style(payload.get('style',{}));rank=rank_for(self.bot,guild)
+            message_format=payload.get('format','embed')
+            if message_format not in ('embed','text'):raise ValueError('Formato de aviso inválido.')
+            if message_format=='text' and rank<CUSTOM_RANK:raise PermissionError('El formato de texto está disponible desde Nexus Sovereign. Vincula tu plan al servidor.')
             if any(style.values()) and rank<CUSTOM_RANK:raise PermissionError('Personalización disponible desde Nexus Sovereign. Vincula tu plan al servidor.')
             language=payload.get('language','es')
             if language not in ('es','en'):raise ValueError('Idioma inválido.')
@@ -245,7 +248,7 @@ class Social:
             role_ids=validate_mention_roles(guild,payload['role_ids']) if 'role_ids' in payload else (old.get('role_ids',[])[:] if old else [])
             mass=validate_mass_mention(guild,guild.get_channel(int(channel)),member,payload.get('mass_mention',old.get('mass_mention','') if old else ''))
             same=old and old['platform']==p and old['account']==account
-            new={'id':old['id'] if old else uuid.uuid4().hex,'platform':p,'account':account,'channel':channel,'style':style,'language':language,'role_ids':role_ids,'mass_mention':mass,'initialized':bool(same and old.get('initialized')),'seen':old.get('seen',[])[:] if same else [],'created_at':old.get('created_at',0) if same else int(time.time())}
+            new={'id':old['id'] if old else uuid.uuid4().hex,'platform':p,'account':account,'channel':channel,'style':style,'language':language,'format':message_format,'role_ids':role_ids,'mass_mention':mass,'initialized':bool(same and old.get('initialized')),'seen':old.get('seen',[])[:] if same else [],'created_at':old.get('created_at',0) if same else int(time.time())}
             if same:
                 for field in ('last_detected','last_sent','manual_pending','last_manual_sent','last_success'):
                     if field in old:new[field]=deepcopy(old[field])
@@ -260,15 +263,22 @@ class Social:
         return self.snapshot(guild,member)
     async def publish(self,guild,row,event):
         channel=guild.get_channel(int(row['channel']))
-        if not allowed_channel(guild,channel):raise ProviderError('Canal sin permisos de ver, enviar o insertar enlaces')
+        if not allowed_channel(guild,channel,require_embed=row.get('format','embed')!='text'):raise ProviderError('Canal sin permisos de ver, enviar o insertar enlaces')
         style=row['style'] if rank_for(self.bot,guild)>=CUSTOM_RANK else DEFAULT_STYLE
         e,v=create_notice(row['platform'],event,style,row.get('language','es'))
         kind=row['platform']+'_live' if row['platform'] in LIVE else 'social_video'
         opts={}
-        if not event.get('thumbnail') and os.getenv('NEXUS_ANIMATED_BANNERS','1')=='1' and channel.permissions_for(guild.me).attach_files:
-            try:opts=banner(e,kind)
+        if os.getenv('NEXUS_ANIMATED_BANNERS','1')=='1' and channel.permissions_for(guild.me).attach_files:
+            try:
+                if event.get('thumbnail'):
+                    # Keep the platform thumbnail in the embed and attach the animated Nexus GIF separately.
+                    from pathlib import Path
+                    from nexus_ui import ASSETS
+                    gif=ASSETS/(kind+'.gif')
+                    if gif.is_file():opts={'file':discord.File(gif,filename=gif.name)}
+                else:opts=banner(e,kind)
             except (OSError,ValueError):
-                e.set_image(url=None);log.warning('Social banner unavailable: %s',kind)
+                log.warning('Social banner unavailable: %s',kind)
         try:
             try:
                 from nexus_embed_studio import event_style
@@ -278,7 +288,11 @@ class Social:
             mass=resolve_mass_mention(guild,channel,row)
             mentions=discord.AllowedMentions(everyone=bool(mass),users=False,roles=roles or False,replied_user=False) if roles or mass else discord.AllowedMentions.none()
             content=' '.join(([mass] if mass else [])+[f'<@&{r.id}>' for r in roles]) or None
-            await channel.send(content=content,embed=e,view=v,allowed_mentions=mentions,**opts)
+            if row.get('format')=='text':
+                plain='\n\n'.join(x for x in (e.title or '',discord.utils.remove_markdown(e.description or ''),e.url or '') if x)[:1900]
+                await channel.send(content=' '.join(([mass] if mass else [])+[f'<@&{r.id}>' for r in roles])+'\n'+plain if content else plain,view=v,allowed_mentions=mentions,**opts)
+            else:
+                await channel.send(content=content,embed=e,view=v,allowed_mentions=mentions,**opts)
         finally:
             if opts.get('file'):opts['file'].close()
     async def poll(self,mode=None):

@@ -40,8 +40,10 @@ def owner_destination(guild, channel, actor):
 def save_global(guild,actor,channel):
     if actor.id not in OWNER_IDS:raise PermissionError('Solo el owner global.')
     if channel is not None and not owner_destination(guild,channel,actor):raise ValueError('Selecciona un canal de texto de tu servidor donde NexusGuard pueda enviar mensajes, embeds y archivos.')
+    previous=global_config()
     result={'guild_id':str(guild.id),'channel_id':str(channel.id),'owner_id':str(actor.id)} if channel else {}
-    if result:result['counts']=global_config().get('counts',{'incidents':0,'confirmed_sanctions':0})
+    result['counts']=previous.get('counts',{'incidents':0,'confirmed_sanctions':0})
+    result['join_mode']=previous.get('join_mode','embed')
     atomic_json(GLOBAL_FILE,result);return result
 
 async def global_incident(bot,guild,system,actor,count,outcome,detail,inviter=None):

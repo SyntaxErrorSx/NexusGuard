@@ -8,23 +8,55 @@ ACTION=re.compile(r'\b(?:deposit[aoe]?|withdraw|retir[aoe]|reclama|claim|click|p
 BRAND=re.compile(r'\b(?:mr\s*beast|nitro|steam|discord|paypal|binance|crypto|usdt|bitcoin|casino|robux)\b',re.I)
 CREDENTIAL=re.compile(r'\b(?:password|contrase(?:ñ|n)a|seed phrase|recovery phrase|frase semilla|token|c[oó]digo de verificaci[oó]n)\b',re.I)
 TRUSTED={'discord.com','discord.gg','discord.gift','steamcommunity.com','steampowered.com','paypal.com','youtube.com','youtu.be','twitch.tv','kick.com','instagram.com','tiktok.com','github.com'}
+def _signal_text(value):
+    """Normalize common invisible/leet obfuscation without changing stored content."""
+    value=unicodedata.normalize('NFKC',value or '')
+    value=''.join(ch for ch in value if unicodedata.category(ch) not in ('Cf','Cc') or ch in '\n\t')
+    # Common Latin lookalikes used to evade keyword checks; deliberately conservative.
+    return value.translate(str.maketrans({'0':'o','1':'i','3':'e','4':'a','5':'s','@':'a','$':'s'})).casefold()
+
+SHORTENERS={'bit.ly','tinyurl.com','t.co','is.gd','cutt.ly','shorturl.at','rebrand.ly','rb.gy','lnkd.in','ow.ly','buff.ly','goo.gl','tiny.cc'}
+BRAND_WORDS=('discord','steam','paypal','binance','roblox','instagram','tiktok','youtube','twitch','kick')
+LOOKALIKE_PARTS=('disc0rd','d1scord','discordnitro','discord-gift','discordgift','steamcornmunity','steanm','paypa1','paypaI','instagrarn','tikt0k','y0utube','robIox')
+
+def _url_host(raw):
+    raw=(raw or '').strip().rstrip('.,;:!?)]}>\"\'')
+    try:
+        parsed=urlsplit(raw if '://' in raw else 'https://'+raw)
+        host=(parsed.hostname or '').encode('idna').decode('ascii').lower().rstrip('.')
+        return host, bool(parsed.username or parsed.password), parsed.port
+    except (ValueError,UnicodeError):
+        return '',False,None
+
 def text_risk(body):
-    body=unicodedata.normalize('NFKC',body or '')[:5000];hosts=[]
-    for u in URL_RE.findall(body):
+    original=unicodedata.normalize('NFKC',body or '')[:5000]
+    signal=_signal_text(original)
+    hosts=[];spoofed=[];shortened=[];ip_hosts=[];userinfo=[];punycode=[]
+    for raw in URL_RE.findall(original):
+        host,has_userinfo,port=_url_host(raw)
+        if not host:continue
+        hosts.append(host)
+        if has_userinfo:userinfo.append(host)
         try:
-            host=urlsplit(u if '://' in u else 'https://'+u).hostname
-            if host:hosts.append(host.lower().rstrip('.'))
+            import ipaddress
+            ipaddress.ip_address(host.strip('[]'));ip_hosts.append(host)
         except ValueError:pass
+        if host.startswith('xn--') or '.xn--' in host:punycode.append(host)
+        if any(part in host for part in LOOKALIKE_PARTS):spoofed.append(host)
+        if host in SHORTENERS or any(host.endswith('.'+d) for d in SHORTENERS):shortened.append(host)
     external=any(not any(h==d or h.endswith('.'+d) for d in TRUSTED) for h in hosts)
-    promise=bool(PROMISE.search(body));action=bool(ACTION.search(body));brand=bool(BRAND.search(body));credential=bool(CREDENTIAL.search(body));score=0
-    if external and promise and action:score+=3
-    if external and credential and action:score+=3
-    if external and promise and brand:score+=2
-    if promise and action and brand:score+=2
-    if external and brand and any(h.startswith('xn--') or any(b in h for b in ('disc0rd','d1scord','steamcornmunity','steanm','dicsord','discordnitro','discord-nitro','nitro-gift')) for h in hosts):score+=3
-    if external and re.search(r'\b(?:nitro|robux)\b',body,re.I) and promise:score+=3
-    # A URL, TLD, capitalization, or urgency alone never triggers a penalty.
-    return {'es_scam':score>=3,'puntaje':score,'patrones':score}
+    promise=bool(PROMISE.search(signal));action=bool(ACTION.search(signal));brand=bool(BRAND.search(signal));credential=bool(CREDENTIAL.search(signal))
+    score=0;reasons=[]
+    if external and promise and action:score+=3;reasons.append('external_promise_action')
+    if external and credential and action:score+=3;reasons.append('external_credential_action')
+    if external and promise and brand:score+=2;reasons.append('external_brand_reward')
+    if promise and action and brand:score+=2;reasons.append('brand_urgency')
+    if external and (spoofed or userinfo) and (brand or promise or credential):score+=3;reasons.append('brand_spoof')
+    if shortened and promise and (brand or credential or action):score+=3;reasons.append('shortener_campaign')
+    if ip_hosts and (promise or credential or action):score+=3;reasons.append('ip_link_campaign')
+    if external and punycode and brand and (promise or action or credential):score+=3;reasons.append('punycode_brand')
+    # A URL, shortener, unusual TLD, capitalization, or urgency alone never triggers a penalty.
+    return {'es_scam':score>=3,'puntaje':score,'patrones':len(reasons),'razones':reasons}
 
 def image_hash(raw):
     from PIL import Image,ImageOps

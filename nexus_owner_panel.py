@@ -19,21 +19,48 @@ def validate_message(payload):
     mode = payload.get('mode')
     if mode not in ('servers', 'owners'):
         raise ValueError('Destino inválido.')
-    result = [mode]
+    message_format = payload.get('format', 'embed')
+    if message_format not in ('embed', 'text'):
+        raise ValueError('Formato de comunicado inválido.')
+    result = [mode, message_format]
     for key, limit in [('title', 100), ('body', 2000), ('image', 500)]:
         value = payload.get(key, '')
         if not isinstance(value, str) or len(value) > limit or (key != 'image' and not value.strip()):
             raise ValueError('Revisa el título, mensaje y URL de imagen.')
         result.append(value.strip())
-    if result[3]:
+    if result[4]:
         try:
             url = urlsplit(result[3])
             if url.scheme != 'https' or not url.hostname or url.username or url.password or any(c.isspace() for c in result[3]):
                 raise ValueError()
         except ValueError:
             raise ValueError('La imagen debe tener una URL HTTPS válida.') from None
-    return tuple(result)
+    return (result[0], result[1], result[2], result[3], result[4])
 
+
+
+
+def set_join_mode(bot, uid, mode):
+    require_owner(uid)
+    if mode not in ('embed', 'text'):
+        raise ValueError('Formato de llegada inválido.')
+    from nexus_control_center import GLOBAL_FILE, global_config
+    from nexus_storage import atomic_json
+    row = global_config()
+    row['join_mode'] = mode
+    atomic_json(GLOBAL_FILE, row)
+    return {'join_mode': mode, 'ok': True}
+
+
+def emoji_catalog(bot, uid):
+    require_owner(uid)
+    rows=[]
+    for item in list(getattr(bot, 'emojis', ()) or ()):
+        try:
+            rows.append({'name': str(item.name)[:32], 'value': str(item)})
+        except Exception:
+            continue
+    return {'emojis': rows[:250]}
 
 def status(bot):
     return dict(getattr(bot, 'nexus_owner_job_status', {'state': 'idle'}))
@@ -41,7 +68,7 @@ def status(bot):
 
 def start(bot, uid, payload):
     require_owner(uid)
-    mode, title, body, image = validate_message(payload)
+    mode, message_format, title, body, image = validate_message(payload)
     if payload.get('confirmed') is not True:
         raise ValueError('Confirma el envío global primero.')
     from nexus_rate_limits import DISCORD_COOLDOWN
@@ -60,7 +87,7 @@ def start(bot, uid, payload):
     async def run():
         try:
             from nexus_announcements import broadcast
-            ok, failed = await broadcast(bot, title, body, image, *args, owners=mode == 'owners')
+            ok, failed = await broadcast(bot, title, body, image, *args, owners=mode == 'owners', message_format=message_format)
             row.update(state='completed', delivered=ok, failed=failed)
         except asyncio.CancelledError:
             row.update(state='interrupted')
@@ -86,7 +113,7 @@ def install(bot):
             self.mode = mode
         async def on_submit(self, i):
             try:
-                start(bot, i.user.id, dict(mode=self.mode, title=self.heading.value, body=self.body.value, image=self.image.value, confirmed=True))
+                start(bot, i.user.id, dict(mode=self.mode, title=self.heading.value, body=self.body.value, image=self.image.value, format='embed', confirmed=True))
             except (PermissionError, ValueError) as exc:
                 return await i.response.send_message(str(exc), ephemeral=True)
             await i.response.send_message('Comunicado iniciado. Consulta el resultado en https://www.nexusforms.lat/dashboard/owner', ephemeral=True)
@@ -114,7 +141,8 @@ def operations_status(bot):
     from nexus_premium import PLANS
     from nexus_premium_features import ANNUAL
     from nexus_owner_scope import private_guilds
-    return {'maintenance':bool(bot.maintenance_check()),
+    from nexus_control_center import global_config
+    return {'maintenance':bool(bot.maintenance_check()),'join_mode':global_config().get('join_mode','embed'),
             'sync':dict(getattr(bot,'nexus_owner_sync_status',{'state':'idle'})),
             'products':[{'id':k,'name':v['name']} for k,v in catalog().items()],
             'plans':[{'id':k,'name':v['name']} for k,v in PLANS.items()],

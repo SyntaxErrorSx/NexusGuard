@@ -3266,11 +3266,16 @@ async def send_standard_welcome(member):
             link_opts=button_options(guild,cfg_welcome,"welcome")
             from nexus_member_cards import send_member_card
             if await send_member_card(welcome_channel,member,cfg_welcome,"welcome",embed_welcome,welcome_msg,link_opts):return
+            from nexus_embed_studio import uploaded_banner
+            opts=uploaded_banner(embed_welcome,cfg_welcome['welcome_upload']) if cfg_welcome.get('welcome_upload') and welcome_channel.permissions_for(guild.me).attach_files else auto_banner(embed_welcome,guild,kind='welcome',channel=welcome_channel)
             if cfg_welcome.get("welcome_mode")=="text":
-                await welcome_channel.send(welcome_msg,**link_opts,allowed_mentions=discord.AllowedMentions.none())
+                # Plain-text mode still attaches the configured/animated GIF banner.
+                content=welcome_msg
+                banner_url=getattr(embed_welcome.image,'url',None)
+                if banner_url and not str(banner_url).startswith('attachment://'):
+                    content=(content+'\n'+str(banner_url))[:1990]
+                await welcome_channel.send(content,**opts,**link_opts,allowed_mentions=discord.AllowedMentions.none())
             else:
-                from nexus_embed_studio import uploaded_banner
-                opts=uploaded_banner(embed_welcome,cfg_welcome['welcome_upload']) if cfg_welcome.get('welcome_upload') and welcome_channel.permissions_for(guild.me).attach_files else auto_banner(embed_welcome,guild,kind='welcome',channel=welcome_channel)
                 await welcome_channel.send(embed=embed_welcome,**opts,**link_opts,allowed_mentions=discord.AllowedMentions.none())
 
 
@@ -8124,11 +8129,15 @@ async def cmd_test_welcome(ctx):
         if ctx.interaction and not ctx.interaction.response.is_done():await ctx.defer()
         if await send_member_card(channel,ctx.author,cfg,'welcome',embed,welcome_msg,link_opts,preview=True):
             return await ctx.send(embed=embed_ok('Prueba enviada',f'Tarjeta enviada a {channel.mention}'))
+    from nexus_embed_studio import uploaded_banner
+    opts=uploaded_banner(embed,cfg['welcome_upload']) if cfg.get('welcome_upload') and perms.attach_files else auto_banner(embed,ctx.guild,kind='welcome',channel=channel)
     if cfg.get("welcome_mode")=="text":
-        await channel.send(welcome_msg,**link_opts,allowed_mentions=discord.AllowedMentions.none())
+        content=welcome_msg
+        banner_url=getattr(embed.image,'url',None)
+        if banner_url and not str(banner_url).startswith('attachment://'):
+            content=(content+'\n'+str(banner_url))[:1990]
+        await channel.send(content,**opts,**link_opts,allowed_mentions=discord.AllowedMentions.none())
     else:
-        from nexus_embed_studio import uploaded_banner
-        opts=uploaded_banner(embed,cfg['welcome_upload']) if cfg.get('welcome_upload') and perms.attach_files else auto_banner(embed,ctx.guild,kind='welcome',channel=channel)
         await channel.send(embed=embed,**opts,**link_opts,allowed_mentions=discord.AllowedMentions.none())
     await ctx.send(embed=embed_ok("✅ Prueba enviada", f"Mensaje enviado a {channel.mention}"))
 

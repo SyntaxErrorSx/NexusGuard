@@ -105,6 +105,8 @@ async def notify_nexus(bot, guild, configs):
                     except (discord.HTTPException,AttributeError):pass
                 e.add_field(name='Propietario',value=f'{text(owner) if owner else "No disponible"} · `{guild.owner_id}`',inline=False)
                 source=configs.get(guild.id,configs.get(str(guild.id),{}))
+                from nexus_control_center import global_config
+                join_mode=global_config().get('join_mode',source.get('control_join_mode','embed'))
                 invite=None
                 # Existing opt-in authorizes sharing with the global owner, not everyone who can see a shared destination.
                 exclusive=bool(getattr(target,'chunked',False) and not ch.permissions_for(target.default_role).view_channel and all(m.id in (target_owner.id,target.me.id) for m in ch.members) and not any(m.id not in (target_owner.id,target.me.id) and m.guild_permissions.administrator for m in target.members)) if source.get('control_share_invite',False) else False
@@ -117,7 +119,7 @@ async def notify_nexus(bot, guild, configs):
                 e.add_field(name='Invitación',value=invite or 'No compartida / no disponible',inline=False)
                 from nexus_embed_studio import event_style
                 event_style(e,bot,target,'evento llegada nexus')
-                if await send_notice(target, cfg[GLOBAL], e,cfg.get('control_join_mode','embed')):return True
+                if await send_notice(target, cfg[GLOBAL], e,join_mode):return True
             except Exception:
                 log.warning('Nexus arrivals: could not format notice', exc_info=True)
     return False
