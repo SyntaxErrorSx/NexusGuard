@@ -4,7 +4,7 @@ from types import SimpleNamespace as O
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, patch, MagicMock
 import discord
-from nexus_bot_joins import (LOCAL, LOCAL_MODE, GLOBAL, can_configure, channel_ok, save_channel, notify_member, notify_nexus, arrival_embed)
+from nexus_bot_joins import (LOCAL, LOCAL_MODE, GLOBAL, can_configure, channel_ok, save_channel, notify_member, notify_nexus, arrival_embed, send_user_notice)
 from nexus_storage import read_json
 from dashboard_fields import validate_patch
 
@@ -51,6 +51,39 @@ class JoinTests(unittest.IsolatedAsyncioTestCase):
         self.assertIs(kw['file'],attached)
         attached.close.assert_called_once()
 
+
+    async def test_owner_dm_text_mode_keeps_welcome_gif(self):
+        user=O(id=45,send=AsyncMock())
+        embed=O(author=O(name='NEXUSGUARD'),title='Bienvenido',description='Gracias por invitar a NexusGuard.',fields=[],footer=O(text='Nexus Studios'))
+        attached=MagicMock()
+        with patch('nexus_bot_joins.banner',return_value={'file':attached}):
+            self.assertTrue(await send_user_notice(user,embed,'text'))
+        user.send.assert_awaited_once()
+        kw=user.send.call_args.kwargs
+        self.assertIn('Bienvenido',kw['content'])
+        self.assertIn('Gracias por invitar',kw['content'])
+        self.assertNotIn('embed',kw)
+        self.assertIs(kw['file'],attached)
+        attached.close.assert_called_once()
+
+    async def test_new_server_owner_gets_dm_with_owner_studio_format(self):
+        owner=O(id=45,name='Owner',display_name='Owner',send=AsyncMock())
+        joined=O(id=111,name='Nueva comunidad',member_count=100,icon=None,owner=owner,owner_id=45,get_member=lambda uid:owner if uid==45 else None)
+        with patch('nexus_control_center.global_config',return_value={'join_mode':'text'}), \
+             patch('nexus_bot_joins.send_user_notice',new_callable=AsyncMock,return_value=True) as send_dm:
+            self.assertTrue(await notify_nexus(self.bot,joined,{}))
+        send_dm.assert_awaited_once()
+        self.assertIs(send_dm.call_args.args[0],owner)
+        self.assertEqual(send_dm.call_args.args[2],'text')
+
+    async def test_join_preview_does_not_send_owner_dm(self):
+        owner=O(id=45,name='Owner',display_name='Owner',send=AsyncMock())
+        joined=O(id=111,name='Nueva comunidad',member_count=100,icon=None,owner=owner,owner_id=45,get_member=lambda uid:owner if uid==45 else None)
+        with patch('nexus_control_center.global_config',return_value={'join_mode':'embed'}), \
+             patch('nexus_bot_joins.send_user_notice',new_callable=AsyncMock) as send_dm:
+            self.assertFalse(await notify_nexus(self.bot,joined,{},send_owner_dm=False))
+        send_dm.assert_not_awaited()
+
     async def test_global_event(self):
         joined=O(id=111,name='Nueva comunidad',member_count=100,icon=None,owner=O(id=45,name='Owner'),owner_id=45)
         self.c.members=[self.g.me];self.g.chunked=True;self.g.members=[self.g.me]
@@ -58,5 +91,20 @@ class JoinTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(await notify_nexus(self.bot,joined,{self.g.id:{GLOBAL:self.c.id}}));self.assertIn('Nueva comunidad',self.c.send.call_args.kwargs['embed'].description)
             self.assertIn('45',next(f.value for f in self.c.send.call_args.kwargs['embed'].fields if f.name=='Propietario'))
         self.c.send.reset_mock();self.assertFalse(await notify_nexus(self.bot,joined,{self.g.id:{LOCAL:self.c.id}}));self.c.send.assert_not_awaited()
+    async def test_global_text_mode_keeps_gif_and_uses_owner_studio_setting(self):
+        joined=O(id=111,name='Nueva comunidad',member_count=100,icon=None,owner=O(id=45,name='Owner'),owner_id=45)
+        self.c.members=[self.g.me];self.g.chunked=True;self.g.members=[self.g.me]
+        attached=MagicMock()
+        with patch('nexus_control_center.OWNER_IDS',[self.g.owner_id]), \
+             patch('nexus_control_center.global_config',return_value={'join_mode':'text'}), \
+             patch('nexus_bot_joins.banner',return_value={'file':attached}):
+            self.assertTrue(await notify_nexus(self.bot,joined,{self.g.id:{GLOBAL:self.c.id}}))
+        kw=self.c.send.call_args.kwargs
+        self.assertIn('Una nueva comunidad Nexus',kw['content'])
+        self.assertNotIn('embed',kw)
+        self.assertIs(kw['file'],attached)
+        self.assertIsNotNone(kw['view'])
+        attached.close.assert_called_once()
+
     async def test_disabled_or_missing_channel(self):
         self.assertFalse(await notify_member(self.bot,self.member,None));self.assertFalse(await notify_member(self.bot,self.member,123));self.c.send.assert_not_awaited()
