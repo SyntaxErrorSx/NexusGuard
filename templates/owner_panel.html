@@ -2,8 +2,8 @@
 {% block title %}Owner Studio · NexusGuard{% endblock %}
 {% block content %}
 <main class="wrap panel" id="ng-owner-panel">
-  <link rel="stylesheet" href="/static/owner_panel.css?v=3">
-  <script src="/static/owner_panel.js?v=5-global-ai" defer></script>
+  <link rel="stylesheet" href="/static/owner_panel.css?v=4">
+  <script src="/static/owner_panel.js?v=6-emoji-preview" defer></script>
   <div class="kicker">NEXUS / OWNER EXCLUSIVE</div>
   <h1>Owner Studio</h1><p>Centro privado de operaciones globales de NexusGuard.</p>
   <div class="ng-dashboard-actions"><a class="btn small" href="/dashboard">← Mis servidores</a><a class="btn small" href="/dashboard/commerce">Commerce Control</a><a class="btn small" href="/dashboard/global-bans">Ban global</a></div>
@@ -17,7 +17,10 @@
         <label>Destinatarios<select name="mode"><option value="servers">Canales de anuncios · /mensajeservers</option><option value="owners">DM de propietarios · /crimson_msg_owners</option></select></label>
         <label>Título<input name="title" maxlength="100" required placeholder="Nueva actualización de NexusGuard"></label>
         <label>Mensaje<textarea name="body" maxlength="2000" rows="6" required placeholder="Escribe tu comunicado…"></textarea></label>
-        <label>Emojis disponibles en los servidores del bot<select id="ng-owner-emoji"><option value="">Selecciona un emoji para insertarlo…</option></select></label><small>Elige un emoji para insertarlo en el campo de título o mensaje que estés editando.</small>
+        <label>Emojis disponibles en los servidores del bot<select id="ng-owner-emoji"><option value="">Selecciona un emoji para previsualizarlo…</option></select></label>
+        <div class="ng-owner-emoji-preview" id="ng-owner-emoji-preview" aria-live="polite"><img id="ng-owner-emoji-image" alt="" hidden><div><strong id="ng-owner-emoji-name">Sin emoji seleccionado</strong><small id="ng-owner-emoji-code">Elige un emoji para ver su aspecto antes de insertarlo.</small></div></div>
+        <button type="button" class="btn small" id="ng-owner-emoji-insert" disabled>Insertar emoji en el campo activo</button>
+        <small>Primero selecciona para previsualizar; después pulsa Insertar. Haz clic antes en el título o mensaje para elegir dónde colocarlo.</small>
         <label>Formato del mensaje<select name="format"><option value="embed">Embed (tarjeta)</option><option value="text">Texto normal</option></select></label>
         <label>Imagen HTTPS (opcional)<input name="image" type="url" maxlength="500" placeholder="https://…"></label>
         <button type="submit" class="btn primary">Revisar y enviar</button>
