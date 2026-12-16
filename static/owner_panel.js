@@ -9,10 +9,26 @@ form.addEventListener('submit',e=>{e.preventDefault();if(busy||submit.disabled)r
 q('ng-owner-cancel').addEventListener('click',()=>{dialog.close();pending=null;});dialog.addEventListener('cancel',()=>{pending=null;});
 send.addEventListener('click',async()=>{if(!pending||busy)return;const data=pending;pending=null;busy=true;send.disabled=true;submit.disabled=true;dialog.close();try{render(await api(data));form.reset();}catch(e){q('ng-owner-state').textContent=e.message;submit.disabled=false;}finally{busy=false;send.disabled=false;}});
 
-// Insert only emojis available to the bot (including custom server emojis).
-const emojiSelect=q('ng-owner-emoji');for(const field of form.querySelectorAll('input[name=title],textarea[name=body]'))field.addEventListener('focus',()=>emojiTarget=field);
-emojiSelect?.addEventListener('change',()=>{const value=emojiSelect.value;if(!value||!emojiTarget)return;const start=emojiTarget.selectionStart??emojiTarget.value.length,end=emojiTarget.selectionEnd??start;emojiTarget.setRangeText(value,start,end,'end');emojiTarget.dispatchEvent(new Event('input',{bubbles:true}));emojiSelect.value='';emojiTarget.focus();});
-api(null,'emojis').then(d=>{for(const item of d.emojis||[]){const o=document.createElement('option');o.value=item.value;o.textContent=item.name+' · '+item.value;emojiSelect.append(o);}}).catch(()=>{});
+// Emoji picker: preview first, insert only after an explicit click.
+const emojiSelect=q('ng-owner-emoji'),emojiInsert=q('ng-owner-emoji-insert'),emojiImage=q('ng-owner-emoji-image'),emojiName=q('ng-owner-emoji-name'),emojiCode=q('ng-owner-emoji-code');
+let emojiRows=[];
+function previewEmoji(){
+ const item=emojiRows.find(x=>x.value===emojiSelect?.value);
+ if(!item){emojiImage.hidden=true;emojiImage.removeAttribute('src');emojiName.textContent='Sin emoji seleccionado';emojiCode.textContent='Elige un emoji para ver su aspecto antes de insertarlo.';emojiInsert.disabled=true;return;}
+ emojiName.textContent=(item.animated?'Animado · ':'')+item.name;
+ emojiCode.textContent=item.value;
+ if(item.url){emojiImage.src=item.url;emojiImage.hidden=false;}else{emojiImage.hidden=true;emojiImage.removeAttribute('src');}
+ emojiInsert.disabled=!emojiTarget;
+}
+for(const field of form.querySelectorAll('input[name=title],textarea[name=body]'))field.addEventListener('focus',()=>{emojiTarget=field;previewEmoji();});
+emojiSelect?.addEventListener('change',previewEmoji);
+emojiInsert?.addEventListener('click',()=>{
+ const value=emojiSelect?.value;if(!value||!emojiTarget)return;
+ const start=emojiTarget.selectionStart??emojiTarget.value.length,end=emojiTarget.selectionEnd??start;
+ emojiTarget.setRangeText(value,start,end,'end');emojiTarget.dispatchEvent(new Event('input',{bubbles:true}));
+ emojiSelect.value='';previewEmoji();emojiTarget.focus();
+});
+api(null,'emojis').then(d=>{emojiRows=d.emojis||[];for(const item of emojiRows){const o=document.createElement('option');o.value=item.value;o.textContent=(item.animated?'GIF · ':'')+item.name+' · '+item.value;emojiSelect.append(o);}previewEmoji();}).catch(()=>{});
 const joinForm=q('ng-owner-join-format'),joinMode=q('ng-owner-join-mode'),joinStatus=q('ng-owner-join-status');
 joinForm?.addEventListener('submit',async e=>{e.preventDefault();const b=joinForm.querySelector('button');b.disabled=true;try{const d=await api({action:'join_mode_set',mode:joinMode.value});joinStatus.textContent='Formato guardado: '+(d.join_mode==='text'?'Texto normal':'Embed');}catch(err){joinStatus.textContent=err.message;}finally{b.disabled=false;}});
 const providerForm=q('ng-owner-provider'), providerSelect=q('ng-owner-provider-select'), providerSave=providerForm.querySelector('button'), providerState=q('ng-owner-provider-state');
