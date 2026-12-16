@@ -324,6 +324,17 @@ def owner_panel_api():
         verify_csrf(u);p=request.get_json(silent=True)
         if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','bot_join_mode_set','premium_status_format_set','emoji_status','expiry_notice_save'} | OPERATIONS):abort(400)
     else:p={'action':{'provider':'provider_status','operations':'operations_status','community':'community_status','emojis':'emoji_status','expiry_notice':'expiry_notice_status','premium_status_format':'premium_status_format_status'}.get(request.args.get('view'),'status')}
+
+    # This setting is local global configuration; it does not need the Discord
+    # bot/event loop. Serve its read/write directly so Owner Studio never hangs
+    # waiting for the bot bridge just to load or save the selected output format.
+    if request.method=='GET' and request.args.get('view')=='premium_status_format':
+        from nexus_owner_panel import premium_status_format
+        return jsonify(premium_status_format(uid))
+    if request.method=='POST' and p.get('action')=='premium_status_format_set':
+        from nexus_owner_panel import set_premium_status_format
+        return jsonify(set_premium_status_format(uid,p.get('format')))
+
     return jsonify(bridge('owner_panel',uid=uid,payload=p))
 
 @app.get('/dashboard/commerce')
