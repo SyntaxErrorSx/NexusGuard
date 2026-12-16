@@ -17,10 +17,13 @@
         <label>Destinatarios<select name="mode"><option value="servers">Canales de anuncios · /mensajeservers</option><option value="owners">DM de propietarios · /crimson_msg_owners</option></select></label>
         <label>Título<input name="title" maxlength="100" required placeholder="Nueva actualización de NexusGuard"></label>
         <label>Mensaje<textarea name="body" maxlength="2000" rows="6" required placeholder="Escribe tu comunicado…"></textarea></label>
+        <label>Emojis disponibles en los servidores del bot<select id="ng-owner-emoji"><option value="">Selecciona un emoji para insertarlo…</option></select></label><small>Elige un emoji para insertarlo en el campo de título o mensaje que estés editando.</small>
+        <label>Formato del mensaje<select name="format"><option value="embed">Embed (tarjeta)</option><option value="text">Texto normal</option></select></label>
         <label>Imagen HTTPS (opcional)<input name="image" type="url" maxlength="500" placeholder="https://…"></label>
         <button type="submit" class="btn primary">Revisar y enviar</button>
       </form>
     </section>
+    <section class="card ng-owner-card"><div class="kicker">NEXUS / NETWORK ARRIVALS</div><h2>Formato del aviso cuando NexusGuard se une a un servidor</h2><form id="ng-owner-join-format" class="ng-owner-form"><label>Formato<select id="ng-owner-join-mode"><option value="embed">Embed</option><option value="text">Texto normal</option></select></label><button class="btn primary" type="submit">Guardar formato</button><p id="ng-owner-join-status" role="status">Consultando…</p></form></section>
     <section class="card ng-owner-card"><div class="kicker">ESTADO DE ENTREGA</div><h2>Último comunicado</h2><p id="ng-owner-state" role="status" aria-live="polite">Consultando…</p><div class="ng-owner-stats"><div><span>Entregados</span><strong id="ng-owner-ok">—</strong></div><div><span>No entregados</span><strong id="ng-owner-failed">—</strong></div></div><p class="muted">Los envíos a servidores excluyen logs y tickets. Algunos propietarios pueden tener los DM cerrados. El estado se conserva mientras esta instancia siga activa; no se reenvía automáticamente después de un reinicio.</p><button type="button" class="btn small" id="ng-owner-refresh">Actualizar estado</button></section>
   </div>
   <div class="ng-owner-grid">
