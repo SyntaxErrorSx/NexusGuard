@@ -8,6 +8,7 @@ from nexus_storage import atomic_json
 
 log = logging.getLogger(__name__)
 LOCAL = 'bot_join_channel'
+LOCAL_MODE = 'bot_join_mode'
 GLOBAL = 'nexus_join_channel'
 
 
@@ -15,11 +16,13 @@ def can_configure(guild, member):
     return bool(guild and member and (member.id == guild.owner_id or getattr(member.guild_permissions, 'administrator', False)))
 
 
-def channel_ok(guild, channel, actor=None):
+def channel_ok(guild, channel, actor=None, *, require_embed=True):
     if not channel or channel.guild.id != guild.id or not guild.me:
         return False
     p = channel.permissions_for(guild.me)
-    if not (p.view_channel and p.send_messages and p.embed_links and p.attach_files):
+    if not (p.view_channel and p.send_messages and p.attach_files):
+        return False
+    if require_embed and not p.embed_links:
         return False
     return actor is None or channel.permissions_for(actor).view_channel
 
@@ -56,33 +59,53 @@ def nexus_arrival_embed(bot, guild):
 async def send_notice(guild, channel_id, embed, mode="embed"):
     if not channel_id:
         return False
+    mode = "text" if mode == "text" else "embed"
     try:
         channel = guild.get_channel(int(channel_id))
-        if not channel_ok(guild, channel):
+        if not channel_ok(guild, channel, require_embed=(mode == "embed")):
             log.warning('Bot arrivals: channel unavailable in guild %s', guild.id)
             return False
+        # The same welcome GIF is attached in both formats. In text mode Discord
+        # renders the uploaded GIF as a normal animated attachment below the text.
         options = banner(embed, 'welcome')
         try:
-            if mode=="text":
-                body="\n".join([f"**{embed.title}**",embed.description or "",*(f"**{f.name}:** {f.value}" for f in embed.fields)])
-                await channel.send(content=body[:2000],allowed_mentions=discord.AllowedMentions.none(),**options)
-            else:await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none(), **options)
+            if mode == "text":
+                parts = [f"**{embed.title}**", embed.description or ""]
+                parts.extend(f"**{field.name}:** {field.value}" for field in embed.fields)
+                footer = getattr(embed.footer, 'text', None)
+                if footer:
+                    parts.append(f"— {footer}")
+                await channel.send(content="\n\n".join(part for part in parts if part)[:2000],
+                                   allowed_mentions=discord.AllowedMentions.none(), **options)
+            else:
+                await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none(), **options)
         finally:
-            if 'file' in options: options['file'].close()
+            if 'file' in options:
+                options['file'].close()
         return True
     except Exception:
         log.warning('Bot arrivals: delivery failed in guild %s', guild.id, exc_info=True)
         return False
 
 
-async def notify_member(bot, member, channel_id):
+def default_member_mode():
+    try:
+        from nexus_control_center import global_config
+        mode = global_config().get('bot_join_mode', 'embed')
+    except Exception:
+        mode = 'embed'
+    return mode if mode in ('embed', 'text') else 'embed'
+
+
+async def notify_member(bot, member, channel_id, mode=None):
     if not channel_id or not member.bot or member.id == bot.user.id:
         return False
     try:
-        e=arrival_embed(member)
+        selected_mode = mode if mode in ('embed', 'text') else default_member_mode()
+        e = arrival_embed(member)
         from nexus_embed_studio import event_style
-        event_style(e,bot,member.guild,"evento llegada bot")
-        return await send_notice(member.guild, channel_id, e)
+        event_style(e, bot, member.guild, "evento llegada bot")
+        return await send_notice(member.guild, channel_id, e, selected_mode)
     except Exception:
         log.warning('Bot arrivals: could not format notice', exc_info=True)
         return False
@@ -125,53 +148,111 @@ async def notify_nexus(bot, guild, configs):
     return False
 
 
-def save_channel(configs, get_cfg, filename, gid, channel_id, global_scope=False):
+def save_channel(configs, get_cfg, filename, gid, channel_id, global_scope=False, *, mode=None, preserve_channel=False):
     # Only the global owner may invoke global_scope (checked in command).
     from copy import deepcopy
     old = deepcopy(configs)
     try:
         cfg = get_cfg(gid)
         if global_scope and channel_id is not None:
-            for entry in configs.values(): entry.pop(GLOBAL, None)
-        cfg[GLOBAL if global_scope else LOCAL] = channel_id
+            for entry in configs.values():
+                entry.pop(GLOBAL, None)
+        if not preserve_channel:
+            cfg[GLOBAL if global_scope else LOCAL] = channel_id
+        if not global_scope and mode is not None:
+            if mode == 'global':
+                cfg.pop(LOCAL_MODE, None)
+            elif mode in ('embed', 'text'):
+                cfg[LOCAL_MODE] = mode
+            else:
+                raise ValueError('Formato de aviso inválido.')
         atomic_json(filename, {str(k): v for k, v in configs.items()})
     except Exception:
-        configs.clear(); configs.update(old)
+        configs.clear()
+        configs.update(old)
         raise
 
 
 def install(bot, get_cfg, all_cfg, filename, invalidate, owner_ids):
     group = app_commands.Group(name='bot', description='Configura avisos de llegada de bots', guild_only=True, default_permissions=discord.Permissions(administrator=True))
 
-    async def configure(i, canal, global_scope):
+    async def configure(i, canal, global_scope, mode=None):
         if not can_configure(i.guild, i.user) or (global_scope and i.user.id not in owner_ids):
             return await send_access_denied(i, 'Solo administradores del servidor; el registro global requiere además ser owner de NexusGuard.')
+        cfg = get_cfg(i.guild.id)
+        preserve_channel = bool(not global_scope and canal is None and mode is not None)
+        channel_id = cfg.get(GLOBAL if global_scope else LOCAL) if preserve_channel else (canal.id if canal else None)
         if global_scope and canal is not None:
             from nexus_control_center import owner_destination
-            if not owner_destination(i.guild,canal,i.user):return await i.response.send_message("Selecciona un canal accesible de tu servidor.",ephemeral=True)
-        if canal is not None and not channel_ok(i.guild, canal, i.user):
-            return await i.response.send_message('Selecciona un canal visible donde NexusGuard pueda enviar mensajes, embeds y archivos.', ephemeral=True)
+            if not owner_destination(i.guild, canal, i.user):
+                return await i.response.send_message("Selecciona un canal accesible de tu servidor.", ephemeral=True)
+        effective_mode = 'embed'
+        if not global_scope:
+            if mode in ('embed', 'text'):
+                effective_mode = mode
+            elif mode == 'global':
+                effective_mode = default_member_mode()
+            elif mode is None:
+                stored_mode = cfg.get(LOCAL_MODE)
+                effective_mode = stored_mode if stored_mode in ('embed', 'text') else default_member_mode()
+        target_channel = canal
+        if target_channel is None and channel_id:
+            try:
+                target_channel = i.guild.get_channel(int(channel_id))
+            except (TypeError, ValueError):
+                target_channel = None
+            if preserve_channel and target_channel is None:
+                return await i.response.send_message('El canal guardado ya no está disponible. Selecciona uno nuevo para mantener activos los avisos.', ephemeral=True)
+        if target_channel is not None and not channel_ok(i.guild, target_channel, i.user, require_embed=(effective_mode == 'embed')):
+            needed = 'mensajes, archivos y embeds' if effective_mode == 'embed' else 'mensajes y archivos'
+            return await i.response.send_message(f'El canal debe ser visible y permitir enviar {needed}.', ephemeral=True)
         try:
-            save_channel(all_cfg(), get_cfg, filename, i.guild.id, canal.id if canal else None, global_scope)
+            save_channel(all_cfg(), get_cfg, filename, i.guild.id, channel_id, global_scope,
+                         mode=mode if not global_scope else None, preserve_channel=preserve_channel)
             invalidate(i.guild.id)
         except Exception:
             log.exception('Bot arrivals: unable to save settings')
             return await i.response.send_message('No se pudo guardar la configuración. Intenta nuevamente.', ephemeral=True)
-        title = '✦ Avisos de entrada activados' if canal else '✦ Avisos de entrada desactivados'
-        subject = 'NexusGuard en nuevos servidores' if global_scope else 'Bots que se incorporen a este servidor'
-        e = NexusEmbed(title=title, description=f'**{subject}**\n' + (f'Canal de destino: {canal.mention}\nLos próximos ingresos tendrán una ficha animada.' if canal else 'Ya no se enviarán avisos de este tipo desde esta configuración.'), color=0xD4AF37)
+        if global_scope:
+            title = '✦ Avisos de entrada activados' if canal else '✦ Avisos de entrada desactivados'
+            subject = 'NexusGuard en nuevos servidores'
+            detail = f'Canal de destino: {canal.mention}\nLos próximos ingresos tendrán una ficha animada.' if canal else 'Ya no se enviarán avisos de este tipo desde esta configuración.'
+        elif preserve_channel and not channel_id:
+            title = '✦ Formato guardado'
+            subject = 'Avisos de bots que se incorporen a este servidor'
+            detail = 'La preferencia quedó guardada. Configura un canal para empezar a recibir avisos.'
+        elif channel_id:
+            title = '✦ Avisos de entrada configurados'
+            subject = 'Bots que se incorporen a este servidor'
+            selected = 'Heredar Owner Studio' if mode == 'global' else ('Texto normal' if effective_mode == 'text' else 'Embed')
+            detail = f'Canal de destino: <#{channel_id}>\nFormato: **{selected}**\nEl GIF animado se conserva en ambos formatos.'
+        else:
+            title = '✦ Avisos de entrada desactivados'
+            subject = 'Bots que se incorporen a este servidor'
+            detail = 'Ya no se enviarán avisos de este tipo desde esta configuración.'
+        e = NexusEmbed(title=title, description=f'**{subject}**\n{detail}', color=0xD4AF37)
         e.set_author(name='NEXUSGUARD / BOT ARRIVALS')
         e.set_footer(text='Nexus Studios © · Configuración privada')
-        options = banner(e,'welcome') if channel_ok(i.guild,i.channel) else {}
+        options = banner(e, 'welcome') if channel_ok(i.guild, i.channel) else {}
         try:
             await i.response.send_message(embed=e, ephemeral=True, allowed_mentions=discord.AllowedMentions.none(), **options)
         finally:
-            if 'file' in options: options['file'].close()
+            if 'file' in options:
+                options['file'].close()
 
-    @group.command(name='unido-en', description='Canal de avisos de bots que entran al servidor; vacío para desactivar')
-    @app_commands.describe(canal='Canal de texto para los avisos; omite para desactivar')
-    async def local(i: discord.Interaction, canal: discord.TextChannel | None = None):
-        await configure(i, canal, False)
+    @group.command(name='unido-en', description='Configura el canal y formato de avisos cuando entra un bot')
+    @app_commands.describe(
+        canal='Canal de avisos. Si solo cambias formato, deja este campo vacío; omite ambos para desactivar.',
+        formato='Embed, texto normal o heredar el formato predeterminado de Owner Studio.'
+    )
+    @app_commands.choices(formato=[
+        app_commands.Choice(name='Heredar Owner Studio', value='global'),
+        app_commands.Choice(name='Embed', value='embed'),
+        app_commands.Choice(name='Texto normal', value='text'),
+    ])
+    async def local(i: discord.Interaction, canal: discord.TextChannel | None = None,
+                    formato: app_commands.Choice[str] | None = None):
+        await configure(i, canal, False, formato.value if formato else None)
 
     @group.command(name='nexus-unido-en', description='Owner global: canal de avisos cuando NexusGuard entra en otro servidor')
     @app_commands.describe(canal='Canal de registro global; omite para desactivar este destino')

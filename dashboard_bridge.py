@@ -16,7 +16,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             raise PermissionError('El proveedor solo se configura globalmente desde Owner Studio.')
         if not bot.is_ready() or not getattr(bot,'nexus_initialized',False): raise RuntimeError('Bot no listo')
         if action=='owner_panel':
-            from nexus_owner_panel import require_owner, start, status, execute, operations_status, set_join_mode, emoji_catalog
+            from nexus_owner_panel import require_owner, start, status, execute, operations_status, set_join_mode, set_bot_join_mode, emoji_catalog
             require_owner(kw['uid'])
             payload=kw.get('payload') or {}
             if payload.get('action')=='status':return status(bot)
@@ -25,6 +25,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 return global_status(bot) if payload['action']=='community_status' else await global_save(bot,kw['uid'],payload)
             if payload.get('action')=='provider_status':return bot.nexus_ai.provider_status()
             if payload.get('action')=='join_mode_set':return set_join_mode(bot,kw['uid'],payload.get('mode'))
+            if payload.get('action')=='bot_join_mode_set':return set_bot_join_mode(bot,kw['uid'],payload.get('mode'))
             if payload.get('action')=='emoji_status':return emoji_catalog(bot,kw['uid'])
             if payload.get('action')=='provider_set':return await bot.nexus_ai.set_global_provider(bot,kw['uid'],payload.get('provider'))
             if payload.get('action')=='broadcast':return start(bot,kw['uid'],payload)

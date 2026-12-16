@@ -3304,7 +3304,7 @@ async def on_member_join(member: discord.Member):
     # Notify separately, so a slow log channel never delays AntiBots.
     if member.bot and cfg.get("bot_join_channel"):
         from nexus_bot_joins import notify_member
-        asyncio.create_task(notify_member(bot, member, cfg["bot_join_channel"]))
+        asyncio.create_task(notify_member(bot, member, cfg["bot_join_channel"], cfg.get("bot_join_mode")))
 
     # Verified bot flag is provided by Discord, not a heuristic on human accounts.
     if member.bot:

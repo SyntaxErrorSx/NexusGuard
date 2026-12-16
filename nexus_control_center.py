@@ -44,6 +44,7 @@ def save_global(guild,actor,channel):
     result={'guild_id':str(guild.id),'channel_id':str(channel.id),'owner_id':str(actor.id)} if channel else {}
     result['counts']=previous.get('counts',{'incidents':0,'confirmed_sanctions':0})
     result['join_mode']=previous.get('join_mode','embed')
+    result['bot_join_mode']=previous.get('bot_join_mode','embed')
     atomic_json(GLOBAL_FILE,result);return result
 
 async def global_incident(bot,guild,system,actor,count,outcome,detail,inviter=None):

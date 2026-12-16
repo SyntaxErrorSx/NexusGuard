@@ -52,6 +52,18 @@ def set_join_mode(bot, uid, mode):
     return {'join_mode': mode, 'ok': True}
 
 
+def set_bot_join_mode(bot, uid, mode):
+    require_owner(uid)
+    if mode not in ('embed', 'text'):
+        raise ValueError('Formato de avisos de bots inválido.')
+    from nexus_control_center import GLOBAL_FILE, global_config
+    from nexus_storage import atomic_json
+    row = global_config()
+    row['bot_join_mode'] = mode
+    atomic_json(GLOBAL_FILE, row)
+    return {'bot_join_mode': mode, 'ok': True}
+
+
 def emoji_catalog(bot, uid):
     require_owner(uid)
     rows=[]
@@ -143,7 +155,7 @@ def operations_status(bot):
     from nexus_premium_features import ANNUAL
     from nexus_owner_scope import private_guilds
     from nexus_control_center import global_config
-    return {'maintenance':bool(bot.maintenance_check()),'join_mode':global_config().get('join_mode','embed'),
+    return {'maintenance':bool(bot.maintenance_check()),'join_mode':global_config().get('join_mode','embed'),'bot_join_mode':global_config().get('bot_join_mode','embed'),
             'sync':dict(getattr(bot,'nexus_owner_sync_status',{'state':'idle'})),
             'products':[{'id':k,'name':v['name']} for k,v in catalog().items()],
             'plans':[{'id':k,'name':v['name']} for k,v in PLANS.items()],

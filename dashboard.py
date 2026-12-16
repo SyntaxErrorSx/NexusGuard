@@ -312,7 +312,7 @@ def owner_panel_api():
     except PermissionError:abort(403)
     if request.method=='POST':
         verify_csrf(u);p=request.get_json(silent=True)
-        if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','emoji_status'} | OPERATIONS):abort(400)
+        if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','bot_join_mode_set','emoji_status'} | OPERATIONS):abort(400)
     else:p={'action':{'provider':'provider_status','operations':'operations_status','community':'community_status','emojis':'emoji_status'}.get(request.args.get('view'),'status')}
     return jsonify(bridge('owner_panel',uid=uid,payload=p))
 

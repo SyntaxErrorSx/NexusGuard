@@ -261,7 +261,7 @@ Catálogo de comandos slash y herramientas del centro de control.
 | `/bot logs` | Configura canales de auditoría; omite canal para desactivar | `tipo`, `[canal]`, `[contenido]` | Configuración / staff autorizado |
 | `/bot logs-estado` | Consulta los canales de auditoría configurados | — | Configuración / staff autorizado |
 | `/bot social` | Configura notificaciones de YouTube, Instagram y TikTok en la web | — | Web; Configuración / staff autorizado |
-| `/bot unido-en` | Canal de avisos de bots que entran al servidor; vacío para desactivar | `[canal]` | Configuración / staff autorizado |
+| `/bot unido-en` | Configura el canal y formato de avisos cuando entra otro bot; permite Embed, Texto o heredar Owner Studio | `[canal]`, `[formato]` | Configuración / staff autorizado |
 
 ### Nexus AI · /ia
 
