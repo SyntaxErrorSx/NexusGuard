@@ -40,7 +40,8 @@ class PresenceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(stream['name'], TITLES[1])
         self.assertEqual(stream['url'], DEFAULT_STREAM_URL)
         self.assertEqual(custom['type'], 4)
-        self.assertEqual(custom['state'], 'te vigilo papi chulo')
+        self.assertIn('Protegiendo', custom['state'])
+        self.assertIn('Vigilando', custom['state'])
         bot.change_presence.assert_not_called()
 
     async def test_streaming_fallback(self):
