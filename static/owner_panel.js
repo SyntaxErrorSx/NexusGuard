@@ -29,6 +29,12 @@ emojiInsert?.addEventListener('click',()=>{
  emojiSelect.value='';previewEmoji();emojiTarget.focus();
 });
 api(null,'emojis').then(d=>{emojiRows=d.emojis||[];for(const item of emojiRows){const o=document.createElement('option');o.value=item.value;o.textContent=(item.animated?'GIF · ':'')+item.name+' · '+item.value;emojiSelect.append(o);}previewEmoji();}).catch(()=>{});
+const expiryForm=q('ng-owner-expiry-form'),expiryMessage=q('ng-owner-expiry-message'),expiryFormat=q('ng-owner-expiry-format'),expiryStatus=q('ng-owner-expiry-status');
+const expiryDefault='Hola {user}. Tu suscripción {plan} de Nexus Premium vence en {days} días ({expires}). Si vence, perderás los beneficios incluidos. Puedes renovarla o cancelar la suscripción y continuar usando NexusGuard gratis. Gracias por apoyar Nexus Studios ©.';
+async function loadExpiryNotice(){try{const d=await api(null,'expiry_notice');expiryMessage.value=d.message||expiryDefault;expiryFormat.value=d.format||'embed';expiryStatus.textContent='Configuración cargada. Los avisos se enviarán automáticamente entre 10 y 5 días antes del vencimiento.';}catch(e){expiryStatus.textContent='No se pudo cargar: '+e.message;}}
+expiryForm?.addEventListener('submit',async e=>{e.preventDefault();const b=expiryForm.querySelector('button[type=submit]');b.disabled=true;expiryStatus.textContent='Guardando…';try{const d=await api({action:'expiry_notice_save',message:expiryMessage.value,format:expiryFormat.value});expiryMessage.value=d.message;expiryFormat.value=d.format;expiryStatus.textContent='Aviso guardado correctamente.';}catch(err){expiryStatus.textContent='No se guardó: '+err.message;}finally{b.disabled=false;}});
+q('ng-owner-expiry-default')?.addEventListener('click',()=>{expiryMessage.value=expiryDefault;});
+loadExpiryNotice();
 const joinForm=q('ng-owner-join-format'),joinMode=q('ng-owner-join-mode'),joinStatus=q('ng-owner-join-status');
 joinForm?.addEventListener('submit',async e=>{e.preventDefault();const b=joinForm.querySelector('button');b.disabled=true;try{const d=await api({action:'join_mode_set',mode:joinMode.value});joinStatus.textContent='Guardado para el aviso público y el DM al propietario: '+(d.join_mode==='text'?'Texto normal · GIF adjunto':'Embed · GIF integrado');}catch(err){joinStatus.textContent=err.message;}finally{b.disabled=false;}});
 const botJoinForm=q('ng-owner-bot-join-format'),botJoinMode=q('ng-owner-bot-join-mode'),botJoinStatus=q('ng-owner-bot-join-status');
