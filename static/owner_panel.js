@@ -29,6 +29,10 @@ emojiInsert?.addEventListener('click',()=>{
  emojiSelect.value='';previewEmoji();emojiTarget.focus();
 });
 api(null,'emojis').then(d=>{emojiRows=d.emojis||[];for(const item of emojiRows){const o=document.createElement('option');o.value=item.value;o.textContent=(item.animated?'GIF · ':'')+item.name+' · '+item.value;emojiSelect.append(o);}previewEmoji();}).catch(()=>{});
+const premiumStatusForm=q('ng-owner-premium-status-form'),premiumStatusFormat=q('ng-owner-premium-status-format'),premiumStatusState=q('ng-owner-premium-status-state');
+async function loadPremiumStatusFormat(){try{const d=await api(null,'premium_status_format');premiumStatusFormat.value=d.format||'embed';premiumStatusState.textContent='Configuración global cargada.';}catch(e){premiumStatusState.textContent='No se pudo cargar: '+e.message;}}
+premiumStatusForm?.addEventListener('submit',async e=>{e.preventDefault();const b=premiumStatusForm.querySelector('button');b.disabled=true;premiumStatusState.textContent='Guardando…';try{const d=await api({action:'premium_status_format_set',format:premiumStatusFormat.value});premiumStatusFormat.value=d.format;premiumStatusState.textContent='Guardado para todos los servidores.';}catch(err){premiumStatusState.textContent='No se guardó: '+err.message;}finally{b.disabled=false;}});
+loadPremiumStatusFormat();
 const expiryForm=q('ng-owner-expiry-form'),expiryMessage=q('ng-owner-expiry-message'),expiryFormat=q('ng-owner-expiry-format'),expiryStatus=q('ng-owner-expiry-status');
 const expiryDefault='Hola {user}. Tu suscripción {plan} de Nexus Premium vence en {days} días ({expires}). Si vence, perderás los beneficios incluidos. Puedes renovarla o cancelar la suscripción y continuar usando NexusGuard gratis. Gracias por apoyar Nexus Studios ©.';
 async function loadExpiryNotice(){try{const d=await api(null,'expiry_notice');expiryMessage.value=d.message||expiryDefault;expiryFormat.value=d.format||'embed';expiryStatus.textContent='Configuración cargada. Los avisos se enviarán automáticamente entre 10 y 5 días antes del vencimiento.';}catch(e){expiryStatus.textContent='No se pudo cargar: '+e.message;}}
