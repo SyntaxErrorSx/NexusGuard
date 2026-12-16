@@ -154,11 +154,51 @@ def install(bot,is_manager,language_get,set_title):
     import discord
     from discord import app_commands
     bot.premium=Premium(); bot.premium.bot=bot; bot.premium_manager=is_manager; bot.premium_language=language_get
+    async def show_subscription_status(i:discord.Interaction):
+        from nexus_premium_notices import subscription_rows
+        lang=language(i); rows=subscription_rows(i.user.id); snap=bot.premium.snapshot(i.user.id)
+        legacy=bot.premium._legacy_snapshot(i.user.id)
+        if legacy.get('active'):
+            rows.append({'id':'legacy','name':legacy['name'],'start':0,'expires':int(legacy['expires']),'active':True,'queued':False,'product':{'name':legacy['name']}})
+        e=embed(tr(lang,'Tus suscripciones Nexus','Your Nexus subscriptions'),tr(lang,'Resumen de tus membresías y productos Premium activos.','Summary of your active Premium memberships and products.'),lang)
+        active=[r for r in rows if r['active']]; queued=[r for r in rows if r['queued']]
+        e.add_field(name=tr(lang,'Suscripciones activas','Active subscriptions'),value=str(len(active)),inline=True)
+        e.add_field(name=tr(lang,'Programadas','Scheduled'),value=str(len(queued)),inline=True)
+        for row in rows[:12]:
+            state=tr(lang,'Activa','Active') if row['active'] else tr(lang,'Programada','Scheduled')
+            e.add_field(name=f"{row['name']} · {state}"[:256],value=f"Vence: <t:{row['expires']}:F> (<t:{row['expires']}:R>)",inline=False)
+        if snap.get('active') and not rows:
+            e.add_field(name=snap['name'],value=f"{tr(lang,'Vence','Expires')}: <t:{snap['expires']}:F> · {tr(lang,'Servidores','Servers')}: {len(snap.get('servers',[]))}/{snap.get('limit',0)}",inline=False)
+        if not rows and not snap.get('active'):
+            e.description=tr(lang,'No tienes suscripciones activas. Puedes consultar los planes en nexusforms.lat/premium.','You have no active subscriptions. See plans at nexusforms.lat/premium.')
+        view=discord.ui.View(timeout=180)
+        view.add_item(discord.ui.Button(label=tr(lang,'Renovar Premium','Renew Premium'),url='https://www.nexusforms.lat/premium'))
+        view.add_item(discord.ui.Button(label=tr(lang,'Abrir soporte / ticket','Open support ticket'),url='https://www.nexusforms.lat/pagos-soporte'))
+        for row in active[:4]:
+            button=discord.ui.Button(label='Cancelar '+row['name'][:35],style=discord.ButtonStyle.danger,custom_id='premium_cancel_'+row['id'])
+            async def cancel_callback(interaction, grant_id=row['id'], plan_name=row['name']):
+                if interaction.user.id!=i.user.id:return await interaction.response.send_message('Esta opción pertenece a otra cuenta.',ephemeral=True)
+                from nexus_premium_notices import ConfirmCancelView
+                await interaction.response.send_message(f'¿Confirmas cancelar **{plan_name}**? Los beneficios asociados se desactivarán.',view=ConfirmCancelView(interaction.user.id,grant_id,bot),ephemeral=True)
+            button.callback=cancel_callback;view.add_item(button)
+        await i.response.send_message(embed=e,view=view,ephemeral=True)
+
+    # Keep the legacy /ajustes premium estado path while exposing the shorter
+    # requested /premium estado command. Both execute exactly the same handler.
     group=app_commands.Group(name='premium',description='Nexus Premium · Membership and benefits')
     bot.tree.get_command('ajustes').add_command(group)
-    @group.command(name='estado',description='Consulta tu suscripción / View your membership')
-    async def status(i:discord.Interaction):
-        lang=language(i);await send(i,embed(tr(lang,'Tu membresía Nexus','Your Nexus membership'),tr(lang,'Tu acceso personal a Premium.','Your personal Premium access.'),lang,bot.premium.snapshot(i.user.id)),lang)
+    @group.command(name='estado',description='Consulta tus suscripciones y vencimientos / View subscriptions')
+    async def status_legacy(i:discord.Interaction):
+        await show_subscription_status(i)
+
+    root_group=bot.tree.get_command('premium')
+    if root_group is None:
+        root_group=app_commands.Group(name='premium',description='Nexus Premium · Membership and benefits')
+        bot.tree.add_command(root_group)
+    if isinstance(root_group,app_commands.Group) and root_group.get_command('estado') is None:
+        @root_group.command(name='estado',description='Consulta tus suscripciones y vencimientos / View subscriptions')
+        async def status(i:discord.Interaction):
+            await show_subscription_status(i)
     @group.command(name='activar',description='Concede una suscripción / Grant a membership')
     @app_commands.choices(plan=[app_commands.Choice(name=p['name'],value=k) for k,p in PLANS.items()])
     async def activate(i:discord.Interaction,usuario:discord.User,plan:str,dias:app_commands.Range[int,1,3650]=30, servidor_id:str=None):
