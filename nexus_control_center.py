@@ -108,7 +108,7 @@ async def manage(bot,guild,actor,cfg,payload,save,legacy=None):
         from nexus_bot_joins import notify_nexus
         # Reuse the owner's configured destination; no new invites are created.
         configs=getattr(bot,'v12_all_cfg',lambda:{guild.id:cfg})()
-        if not await notify_nexus(bot,guild,configs):raise ValueError('El owner global aún no tiene un destino disponible o el bot no puede enviar allí.')
+        if not await notify_nexus(bot,guild,configs,send_owner_dm=False):raise ValueError('El owner global aún no tiene un destino disponible o el bot no puede enviar allí.')
         return snapshot()
     if op=='join_destination' and set(payload)=={'action','channel'}:
         if actor.id not in OWNER_IDS or not owner:raise PermissionError('Solo el owner global en su servidor.')

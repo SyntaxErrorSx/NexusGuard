@@ -261,7 +261,7 @@ Catálogo de comandos slash y herramientas del centro de control.
 | `/bot logs` | Configura canales de auditoría; omite canal para desactivar | `tipo`, `[canal]`, `[contenido]` | Configuración / staff autorizado |
 | `/bot logs-estado` | Consulta los canales de auditoría configurados | — | Configuración / staff autorizado |
 | `/bot social` | Configura notificaciones de YouTube, Instagram y TikTok en la web | — | Web; Configuración / staff autorizado |
-| `/bot unido-en` | Configura el canal y formato de avisos cuando entra otro bot; permite Embed, Texto o heredar Owner Studio | `[canal]`, `[formato]` | Configuración / staff autorizado |
+| `/bot unido-en` | Configura el canal y formato de avisos cuando entra otro bot; permite Embed, Texto o heredar el formato predeterminado de Owner Studio. El GIF se conserva en ambos formatos. | `[canal]`, `[formato]` | Configuración / staff autorizado |
 
 ### Nexus AI · /ia
 
@@ -335,7 +335,7 @@ Catálogo de comandos slash y herramientas del centro de control.
 | `/ajustes premium revocarproducto` | Owner: revoca una concesión mediante su ID | `concesion_id` | Owner global |
 | `/ajustes sync` | Owner: sincroniza los comandos de NexusGuard | `[servidor]` | Owner global |
 | `/antinukelogs` | Owner global: destino de incidentes AntiRaid y AntiNuke | `[canal]` | Owner global |
-| `/bot nexus-unido-en` | Owner global: canal de avisos cuando NexusGuard entra en otro servidor | `[canal]` | Owner global |
+| `/bot nexus-unido-en` | Owner global: configura el canal de avisos de red cuando NexusGuard entra en otro servidor. El formato (Embed o Texto con GIF) se controla en Owner Studio y también se aplica al DM de bienvenida al propietario del nuevo servidor. | `[canal]` | Owner global |
 | `/comunidad apelaciones` | Consulta las apelaciones registradas. | — | Owner global |
 | `/comunidad verapelacion` | Ver detalles completos de una apelación específica | `apelacion_id` | Owner global |
 | `/crimson_msg_owners` | Owner: enviar un comunicado privado a propietarios | — | Owner global |

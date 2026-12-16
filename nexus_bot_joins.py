@@ -56,7 +56,61 @@ def nexus_arrival_embed(bot, guild):
     return e
 
 
-async def send_notice(guild, channel_id, embed, mode="embed"):
+def _plain_embed_text(embed):
+    """Convert an embed to a readable Discord message without losing its content."""
+    parts = []
+    author = getattr(getattr(embed, 'author', None), 'name', None)
+    if author:
+        parts.append(f"**{author}**")
+    if getattr(embed, 'title', None):
+        parts.append(f"**{embed.title}**")
+    if getattr(embed, 'description', None):
+        parts.append(embed.description)
+    for field in getattr(embed, 'fields', ()):
+        name = getattr(field, 'name', '')
+        value = getattr(field, 'value', '')
+        if name or value:
+            parts.append(f"**{name}:**\n{value}" if name else str(value))
+    footer = getattr(getattr(embed, 'footer', None), 'text', None)
+    if footer:
+        parts.append(f"— {footer}")
+    content = "\n\n".join(str(part) for part in parts if part)
+    return content[:2000]
+
+
+def _close_uploads(options):
+    for key in ('file',):
+        upload = options.get(key)
+        if upload is not None:
+            try:
+                upload.close()
+            except Exception:
+                pass
+
+
+def _event_style(embed, bot, guild, event):
+    """Styling is optional; a missing/broken style must not suppress the notice."""
+    try:
+        from nexus_embed_studio import event_style
+        event_style(embed, bot, guild, event)
+    except Exception:
+        log.debug('Bot arrivals: optional event styling unavailable (%s)', event, exc_info=True)
+    return embed
+
+
+def welcome_links_view():
+    """Reusable link-only view for the new-server owner welcome DM."""
+    view = discord.ui.View(timeout=None)
+    view.add_item(discord.ui.Button(label='Abrir dashboard', style=discord.ButtonStyle.link,
+                                    url='https://www.nexusforms.lat/dashboard'))
+    view.add_item(discord.ui.Button(label='Web oficial', style=discord.ButtonStyle.link,
+                                    url='https://www.nexusforms.lat/'))
+    view.add_item(discord.ui.Button(label='Soporte', style=discord.ButtonStyle.link,
+                                    url='https://discord.gg/PqTxgtysx6'))
+    return view
+
+
+async def send_notice(guild, channel_id, embed, mode="embed", *, view=None):
     if not channel_id:
         return False
     mode = "text" if mode == "text" else "embed"
@@ -67,24 +121,59 @@ async def send_notice(guild, channel_id, embed, mode="embed"):
             return False
         # The same welcome GIF is attached in both formats. In text mode Discord
         # renders the uploaded GIF as a normal animated attachment below the text.
-        options = banner(embed, 'welcome')
+        try:
+            options = banner(embed, 'welcome')
+        except Exception:
+            log.warning('Bot arrivals: welcome GIF could not be prepared', exc_info=True)
+            options = {}
+        kwargs = dict(options)
+        kwargs['allowed_mentions'] = discord.AllowedMentions.none()
+        if view is not None:
+            kwargs['view'] = view
         try:
             if mode == "text":
-                parts = [f"**{embed.title}**", embed.description or ""]
-                parts.extend(f"**{field.name}:** {field.value}" for field in embed.fields)
-                footer = getattr(embed.footer, 'text', None)
-                if footer:
-                    parts.append(f"— {footer}")
-                await channel.send(content="\n\n".join(part for part in parts if part)[:2000],
-                                   allowed_mentions=discord.AllowedMentions.none(), **options)
+                await channel.send(content=_plain_embed_text(embed), **kwargs)
             else:
-                await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none(), **options)
+                await channel.send(embed=embed, **kwargs)
         finally:
-            if 'file' in options:
-                options['file'].close()
+            _close_uploads(options)
         return True
     except Exception:
         log.warning('Bot arrivals: delivery failed in guild %s', guild.id, exc_info=True)
+        return False
+
+
+async def send_user_notice(user, embed, mode="embed", *, view=None):
+    """Send the same branded welcome to a user DM, supporting text and embed."""
+    if user is None or not callable(getattr(user, 'send', None)):
+        return False
+    mode = "text" if mode == "text" else "embed"
+    try:
+        try:
+            options = banner(embed, 'welcome')
+        except Exception:
+            log.warning('Bot arrivals: welcome GIF could not be prepared for DM', exc_info=True)
+            options = {}
+        kwargs = dict(options)
+        kwargs['allowed_mentions'] = discord.AllowedMentions.none()
+        if view is not None:
+            kwargs['view'] = view
+        try:
+            if mode == 'text':
+                await user.send(content=_plain_embed_text(embed), **kwargs)
+            else:
+                await user.send(embed=embed, **kwargs)
+        finally:
+            _close_uploads(options)
+        return True
+    except discord.Forbidden:
+        log.info('Bot arrivals: owner DM is closed for user %s', getattr(user, 'id', 'unknown'))
+        return False
+    except discord.HTTPException:
+        log.warning('Bot arrivals: owner DM delivery failed for user %s', getattr(user, 'id', 'unknown'), exc_info=True)
+        return False
+    except Exception:
+        log.warning('Bot arrivals: unexpected owner DM failure', exc_info=True)
         return False
 
 
@@ -103,49 +192,140 @@ async def notify_member(bot, member, channel_id, mode=None):
     try:
         selected_mode = mode if mode in ('embed', 'text') else default_member_mode()
         e = arrival_embed(member)
-        from nexus_embed_studio import event_style
-        event_style(e, bot, member.guild, "evento llegada bot")
+        _event_style(e, bot, member.guild, "evento llegada bot")
         return await send_notice(member.guild, channel_id, e, selected_mode)
     except Exception:
         log.warning('Bot arrivals: could not format notice', exc_info=True)
         return False
 
 
-async def notify_nexus(bot, guild, configs):
-    for gid, cfg in list(configs.items()):
-        if not cfg.get(GLOBAL): continue
-        target = bot.get_guild(int(gid))
-        if target:
+def nexus_owner_welcome_embed(bot, guild, owner):
+    """Onboarding message delivered privately to the owner of the new guild."""
+    display_name = getattr(owner, 'display_name', None) or getattr(owner, 'name', None) or 'propietario'
+    e = NexusEmbed(
+        title='✦ ¡NexusGuard ya está en tu servidor!',
+        description=(
+            f'Hola **{text(display_name)}**. Gracias por invitar a **NexusGuard** a '
+            f'**{text(guild.name)}**. Tu comunidad ya puede empezar a configurar sus '
+            'herramientas de seguridad y administración.'
+        ),
+        color=0xD4AF37,
+        timestamp=datetime.now(timezone.utc),
+    )
+    e.set_author(name='NEXUSGUARD / WELCOME')
+    icon = getattr(guild, 'icon', None) or getattr(getattr(bot, 'user', None), 'display_avatar', None)
+    if icon:
+        e.set_thumbnail(url=icon.url)
+    e.add_field(
+        name='Empieza por aquí',
+        value=(
+            '• **`/centro`** — explora los comandos y herramientas.\n'
+            '• **`/dashboard`** — abre el panel de control de tu servidor.\n'
+            '• **`/bot unido-en`** — configura avisos cuando entren otros bots.'
+        ),
+        inline=False,
+    )
+    e.add_field(
+        name='Tu comunidad',
+        value=f'**{text(guild.name)}**\nMiembros: {guild.member_count if guild.member_count is not None else "No disponible"}',
+        inline=True,
+    )
+    e.add_field(name='Panel de control', value='[Abrir dashboard](https://www.nexusforms.lat/dashboard)', inline=True)
+    e.set_footer(text='Nexus Studios © · Seguridad, control y comunidad')
+    return e
+
+
+async def _joined_guild_owner(bot, guild):
+    owner = getattr(guild, 'owner', None) or guild.get_member(guild.owner_id)
+    if owner is not None:
+        return owner
+    try:
+        return await bot.fetch_user(guild.owner_id)
+    except (discord.HTTPException, AttributeError, TypeError, ValueError):
+        return None
+
+
+async def notify_nexus(bot, guild, configs, *, send_owner_dm=True):
+    """Announce a new guild in the global channel and welcome its owner by DM.
+
+    Owner Studio's ``join_mode`` controls both messages. Text mode still attaches
+    the same animated welcome GIF. A closed DM never prevents the public notice.
+    """
+    try:
+        from nexus_control_center import global_config
+        settings = global_config()
+    except Exception:
+        settings = {}
+    source = configs.get(guild.id, configs.get(str(guild.id), {})) or {}
+    join_mode = settings.get('join_mode', source.get('control_join_mode', 'embed'))
+    if join_mode not in ('embed', 'text'):
+        join_mode = 'embed'
+
+    delivered = False
+    owner = None
+    if send_owner_dm:
+        owner = await _joined_guild_owner(bot, guild)
+        if owner is not None:
             try:
-                from nexus_control_center import owner_destination
-                ch=target.get_channel(int(cfg[GLOBAL]))
-                target_owner=getattr(target,'owner',None) or target.get_member(target.owner_id)
-                if not owner_destination(target,ch,target_owner):continue
-                e=nexus_arrival_embed(bot,guild)
-                owner=guild.owner or guild.get_member(guild.owner_id)
-                if owner is None:
-                    try:owner=await bot.fetch_user(guild.owner_id)
-                    except (discord.HTTPException,AttributeError):pass
-                e.add_field(name='Propietario',value=f'{text(owner) if owner else "No disponible"} · `{guild.owner_id}`',inline=False)
-                source=configs.get(guild.id,configs.get(str(guild.id),{}))
-                from nexus_control_center import global_config
-                join_mode=global_config().get('join_mode',source.get('control_join_mode','embed'))
-                invite=None
-                # Existing opt-in authorizes sharing with the global owner, not everyone who can see a shared destination.
-                exclusive=bool(getattr(target,'chunked',False) and not ch.permissions_for(target.default_role).view_channel and all(m.id in (target_owner.id,target.me.id) for m in ch.members) and not any(m.id not in (target_owner.id,target.me.id) and m.guild_permissions.administrator for m in target.members)) if source.get('control_share_invite',False) else False
-                if exclusive:
-                    try:
-                        if guild.me and guild.me.guild_permissions.manage_guild:
-                            invitations=await guild.invites()
-                            invite=next((i.url for i in invitations if i.channel and i.channel.permissions_for(guild.default_role).view_channel and not i.temporary and not i.max_uses and not i.max_age),None)
-                    except discord.HTTPException:pass
-                e.add_field(name='Invitación',value=invite or 'No compartida / no disponible',inline=False)
-                from nexus_embed_studio import event_style
-                event_style(e,bot,target,'evento llegada nexus')
-                if await send_notice(target, cfg[GLOBAL], e,join_mode):return True
+                dm_embed = nexus_owner_welcome_embed(bot, guild, owner)
+                _event_style(dm_embed, bot, guild, 'evento llegada nexus')
+                delivered = await send_user_notice(owner, dm_embed, join_mode, view=welcome_links_view()) or delivered
             except Exception:
-                log.warning('Nexus arrivals: could not format notice', exc_info=True)
-    return False
+                log.warning('Nexus arrivals: could not prepare owner welcome DM', exc_info=True)
+
+    # Public network notice goes to the destination configured by the global owner.
+    for gid, cfg in list(configs.items()):
+        if not cfg.get(GLOBAL):
+            continue
+        target = bot.get_guild(int(gid))
+        if not target:
+            continue
+        try:
+            from nexus_control_center import owner_destination
+            ch = target.get_channel(int(cfg[GLOBAL]))
+            target_owner = getattr(target, 'owner', None) or target.get_member(target.owner_id)
+            if not owner_destination(target, ch, target_owner):
+                continue
+
+            e = nexus_arrival_embed(bot, guild)
+            if owner is None:
+                owner = await _joined_guild_owner(bot, guild)
+            e.add_field(
+                name='Propietario',
+                value=f'{text(owner) if owner else "No disponible"} · `{guild.owner_id}`',
+                inline=False,
+            )
+            invite = None
+            # Sharing an invite is opt-in and only happens in the global owner's private destination.
+            exclusive = bool(
+                source.get('control_share_invite', False)
+                and getattr(target, 'chunked', False)
+                and not ch.permissions_for(target.default_role).view_channel
+                and all(m.id in (target_owner.id, target.me.id) for m in ch.members)
+                and not any(
+                    m.id not in (target_owner.id, target.me.id) and m.guild_permissions.administrator
+                    for m in target.members
+                )
+            )
+            if exclusive:
+                try:
+                    if guild.me and guild.me.guild_permissions.manage_guild:
+                        invitations = await guild.invites()
+                        invite = next((
+                            i.url for i in invitations
+                            if i.channel and i.channel.permissions_for(guild.default_role).view_channel
+                            and not i.temporary and not i.max_uses and not i.max_age
+                        ), None)
+                except discord.HTTPException:
+                    pass
+            e.add_field(name='Invitación', value=invite or 'No compartida / no disponible', inline=False)
+            _event_style(e, bot, target, 'evento llegada nexus')
+            if await send_notice(target, cfg[GLOBAL], e, join_mode, view=welcome_links_view()):
+                delivered = True
+                break
+        except Exception:
+            log.warning('Nexus arrivals: could not format public notice', exc_info=True)
+    return delivered
 
 
 def save_channel(configs, get_cfg, filename, gid, channel_id, global_scope=False, *, mode=None, preserve_channel=False):
@@ -233,12 +413,16 @@ def install(bot, get_cfg, all_cfg, filename, invalidate, owner_ids):
         e = NexusEmbed(title=title, description=f'**{subject}**\n{detail}', color=0xD4AF37)
         e.set_author(name='NEXUSGUARD / BOT ARRIVALS')
         e.set_footer(text='Nexus Studios © · Configuración privada')
-        options = banner(e, 'welcome') if channel_ok(i.guild, i.channel) else {}
+        options = {}
+        if channel_ok(i.guild, i.channel):
+            try:
+                options = banner(e, 'welcome')
+            except Exception:
+                log.warning('Bot arrivals: setup confirmation GIF unavailable', exc_info=True)
         try:
             await i.response.send_message(embed=e, ephemeral=True, allowed_mentions=discord.AllowedMentions.none(), **options)
         finally:
-            if 'file' in options:
-                options['file'].close()
+            _close_uploads(options)
 
     @group.command(name='unido-en', description='Configura el canal y formato de avisos cuando entra un bot')
     @app_commands.describe(
