@@ -312,8 +312,8 @@ def owner_panel_api():
     except PermissionError:abort(403)
     if request.method=='POST':
         verify_csrf(u);p=request.get_json(silent=True)
-        if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','bot_join_mode_set','emoji_status','expiry_notice_save'} | OPERATIONS):abort(400)
-    else:p={'action':{'provider':'provider_status','operations':'operations_status','community':'community_status','emojis':'emoji_status','expiry_notice':'expiry_notice_status'}.get(request.args.get('view'),'status')}
+        if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','bot_join_mode_set','premium_status_format_set','emoji_status','expiry_notice_save'} | OPERATIONS):abort(400)
+    else:p={'action':{'provider':'provider_status','operations':'operations_status','community':'community_status','emojis':'emoji_status','expiry_notice':'expiry_notice_status','premium_status_format':'premium_status_format_status'}.get(request.args.get('view'),'status')}
     return jsonify(bridge('owner_panel',uid=uid,payload=p))
 
 @app.get('/dashboard/commerce')

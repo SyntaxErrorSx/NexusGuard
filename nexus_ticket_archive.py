@@ -159,14 +159,21 @@ async def _send_review(bot, guild, channel, cfg, review):
     safe_comment = discord.utils.escape_markdown(comment) if comment else 'Sin comentario.'
     if fmt == 'text':
         attended = f'<@{assigned}>' if assigned else 'Sin asignar'
-        content = '\\n'.join((
-            '⭐ VALORACIÓN DE NEXUSGUARD',
-            f'Servidor: {guild.name}',
-            f'Caso: #{case or "—"} · {channel.name}',
-            f'Usuario: <@{owner}>',
-            f'Atendió: {attended}',
-            f'Calificación: {stars} ({rating}/5)',
-            f'Comentario: {safe_comment}',
+        safe_guild = discord.utils.escape_markdown(guild.name)
+        safe_channel = discord.utils.escape_markdown(channel.name)
+        content = '\n'.join((
+            '✦  NEXUSGUARD · EXPERIENCIA DE SOPORTE',
+            '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+            f'🏠 Servidor  ·  {safe_guild}',
+            f'🎫 Caso  ·  #{case or "—"}  /  #{safe_channel}',
+            f'👤 Usuario  ·  <@{owner}>',
+            f'🛠️ Atendió  ·  {attended}',
+            f'⭐ Calificación  ·  {stars}  **{rating}/5**',
+            '',
+            '💬 COMENTARIO',
+            safe_comment,
+            '',
+            '— NexusGuard · Nexus Studios ©',
         ))
         await target.send(content=content[:1900], allowed_mentions=discord.AllowedMentions.none())
     else:

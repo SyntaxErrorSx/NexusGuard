@@ -52,6 +52,25 @@ def expiry_notice_save(uid, message, fmt):
     return save(message, fmt)
 
 
+
+def premium_status_format(uid):
+    require_owner(uid)
+    from nexus_control_center import global_config
+    return {'format': global_config().get('premium_status_format', 'embed')}
+
+
+def set_premium_status_format(uid, fmt):
+    require_owner(uid)
+    if fmt not in ('embed', 'text'):
+        raise ValueError('Formato de estado Premium inválido.')
+    from nexus_control_center import GLOBAL_FILE, global_config
+    from nexus_storage import atomic_json
+    row = global_config()
+    row['premium_status_format'] = fmt
+    atomic_json(GLOBAL_FILE, row)
+    return {'format': fmt, 'ok': True}
+
+
 def set_join_mode(bot, uid, mode):
     require_owner(uid)
     if mode not in ('embed', 'text'):

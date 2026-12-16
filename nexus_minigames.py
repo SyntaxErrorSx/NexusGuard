@@ -101,27 +101,58 @@ class OnlineCharacter(Game):
         super().__init__(uid,'personaje',active,allowed,lang)
     def build(self):
         self.clear_items()
-        for label,value in [('Sí','yes'),('No','no'),('No sé',"i don't know"),('Probablemente','probably'),('Probablemente no','probably not')]:
-            self.button(label,self.online_answer,value)
+        if bool(getattr(self.client, 'win', False)):
+            self.button('Sí, acertaste', self.confirm_guess)
+            self.button('No, intenta otra vez', self.reject_guess)
+        else:
+            for label,value in [('Sí','yes'),('No','no'),('No sé',"i don't know"),('Probablemente','probably'),('Probablemente no','probably not')]:
+                self.button(label,self.online_answer,value)
         self.button('Terminar',self.cancel)
     def start(self):
+        if bool(getattr(self.client, 'win', False)):
+            name=getattr(self.client,'name_proposition',None) or 'un personaje'
+            confidence=getattr(self.client,'confidence',0) or 0
+            return card('¿Adiviné?',f'🔮 Mi respuesta es **{name}**.\n\nConfianza: **{float(confidence)*100:.0f}%**\n¿Es correcto?')
         return card('Personajes · Akinator online',f'Pregunta {self.rounds+1}/40\n\n{self.client.question}')
     async def cancel(self,i,_):
         if self.lock.locked():return await i.response.send_message('Espera la respuesta anterior.',ephemeral=True)
         await super().cancel(i,_)
+    async def _finish_guess(self,i,accepted):
+        if self.lock.locked():return await i.response.send_message('Procesando la respuesta anterior.',ephemeral=True)
+        async with self.lock:
+            await i.response.defer()
+            try:
+                if accepted:
+                    await asyncio.wait_for(self.client.choose(),timeout=12)
+                    name=getattr(self.client,'name_proposition',None) or 'el personaje'
+                    result=card('¡Akinator acertó!',f'🎯 Era **{name}**. ¡Buena partida!')
+                    photo=getattr(self.client,'photo',None)
+                    if isinstance(photo,str) and photo.startswith('https://'):result.set_thumbnail(url=photo)
+                    self.finished=True;self.active.pop(self.uid,None);self.stop()
+                    return await i.edit_original_response(embed=result,view=None)
+                await asyncio.wait_for(self.client.exclude(),timeout=12)
+                if bool(getattr(self.client,'finished',False)):
+                    self.finished=True;self.active.pop(self.uid,None);self.stop()
+                    return await i.edit_original_response(embed=card('Partida finalizada','Akinator no encontró otra propuesta.'),view=None)
+                self.build()
+                await i.edit_original_response(embed=self.start(),view=self)
+            except Exception:
+                self.finished=True;self.active.pop(self.uid,None);self.stop()
+                await i.edit_original_response(embed=card('Servicio no disponible','Akinator online no pudo completar la propuesta. Inicia una nueva partida.'),view=None)
+    async def confirm_guess(self,i,_):await self._finish_guess(i,True)
+    async def reject_guess(self,i,_):await self._finish_guess(i,False)
     async def online_answer(self,i,value):
         if self.lock.locked():return await i.response.send_message('Procesando la respuesta anterior.',ephemeral=True)
         async with self.lock:
             await i.response.defer()
             try:
-                await asyncio.wait_for(self.client.answer(value),timeout=12);self.rounds+=1
-                if self.client.finished or self.client.win or self.rounds>=40:
+                await asyncio.wait_for(self.client.answer(value),timeout=15);self.rounds+=1
+                if bool(getattr(self.client, 'finished', False)) or self.rounds>=40:
                     name=getattr(self.client,'name_proposition',None)
-                    result=card('Resultado',f'Creo que pensaste en **{name}**. ¿Acerté?' if name else 'No hubo una propuesta confirmada en esta partida.')
-                    photo=getattr(self.client,'photo',None)
-                    if isinstance(photo,str) and photo.startswith('https://'):result.set_thumbnail(url=photo)
+                    result=card('Resultado',f'Creo que pensaste en **{name}**.' if name else 'Akinator terminó la partida sin una propuesta confirmada.')
                     self.finished=True;self.active.pop(self.uid,None);self.stop()
                     return await i.edit_original_response(embed=result,view=None)
+                self.build()
                 await i.edit_original_response(embed=self.start(),view=self)
             except Exception:
                 self.finished=True;self.active.pop(self.uid,None);self.stop()

@@ -36,12 +36,17 @@ def streaming_activity(index: int, url: str = "") -> discord.Streaming:
     return discord.Streaming(name=TITLES[index % len(TITLES)], url=stream_url(url))
 
 
-CUSTOM_STATUS = "te vigilo papi chulo"
+def custom_status(bot) -> str:
+    """Live network summary; member_count is a Discord-provided cached estimate."""
+    guilds = list(getattr(bot, 'guilds', ()) or ())
+    users = sum(max(0, int(getattr(g, 'member_count', 0) or 0)) for g in guilds)
+    # Keep well below Discord's 128-character custom-status limit.
+    return f"🛡️ Protegiendo {users:,} usuarios · Vigilando {len(guilds)} servidores"[:128]
 
 
 async def rotate_presence(bot, index: int, url: str = "") -> None:
     streaming = streaming_activity(index, url)
-    custom = discord.CustomActivity(name=CUSTOM_STATUS)
+    custom = discord.CustomActivity(name=custom_status(bot))
     # discord.py exposes only a single activity in change_presence. The bot
     # gateway Presence Update supports an activities array; send both at once.
     ws = getattr(bot, "ws", None)

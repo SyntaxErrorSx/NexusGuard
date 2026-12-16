@@ -181,7 +181,24 @@ def install(bot,is_manager,language_get,set_title):
                 from nexus_premium_notices import ConfirmCancelView
                 await interaction.response.send_message(f'¿Confirmas cancelar **{plan_name}**? Los beneficios asociados se desactivarán.',view=ConfirmCancelView(interaction.user.id,grant_id,bot),ephemeral=True)
             button.callback=cancel_callback;view.add_item(button)
-        await i.response.send_message(embed=e,view=view,ephemeral=True)
+        from nexus_control_center import global_config
+        if global_config().get('premium_status_format', 'embed') == 'text':
+            lines = ['✦ NEXUS PREMIUM · ESTADO DE SUSCRIPCIONES', '',
+                     f'Suscripciones activas: {len(active)}', f'Programadas: {len(queued)}']
+            for row in rows[:12]:
+                state = 'ACTIVA' if row['active'] else 'PROGRAMADA'
+                lines.extend(['', f'◆ {row["name"]} · {state}',
+                              f'Vence: <t:{row["expires"]}:F> · <t:{row["expires"]}:R>'])
+            if not rows and not snap.get('active'):
+                lines.extend(['', 'No tienes suscripciones activas.', 'Consulta los planes: https://www.nexusforms.lat/premium'])
+            elif snap.get('active') and not rows:
+                lines.extend(['', f'{snap["name"]} · ACTIVA',
+                              f'Vence: <t:{snap["expires"]}:F>',
+                              f'Servidores: {len(snap.get("servers", []))}/{snap.get("limit", 0)}'])
+            await i.response.send_message(content='\n'.join(lines)[:1900], view=view, ephemeral=True,
+                                          allowed_mentions=discord.AllowedMentions.none())
+        else:
+            await i.response.send_message(embed=e,view=view,ephemeral=True)
 
     # Keep the legacy /ajustes premium estado path while exposing the shorter
     # requested /premium estado command. Both execute exactly the same handler.
