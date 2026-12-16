@@ -18,6 +18,12 @@ class PremiumTests(unittest.IsolatedAsyncioTestCase):
         one=self.p.grant(TARGET,'aegis',1,UID);two=self.p.grant(TARGET,'aegis',1,UID);self.assertEqual(two['expires']-one['expires'],86400)
         for x in range(60):self.assertTrue(self.p.check(TARGET,'shuffle',GID+x,claim=True))
         self.assertFalse(self.p.check(TARGET,'shuffle',GID+60,claim=True));self.assertTrue(self.p.check(TARGET,'shuffle',GID));self.assertEqual(table_for(FILE),'ng_config')
+    def test_all_time_limited_products_are_subscription_rows(self):
+        from nexus_premium_notices import is_subscription_product
+        self.assertTrue(is_subscription_product({'category':'store','days':30,'slots':1}))
+        self.assertTrue(is_subscription_product({'category':'ai','months':True}))
+        self.assertFalse(is_subscription_product({'category':'store','credits':100}))
+
     def test_bad_payload(self):
         for plan,days in [({},30),('no',30),('aegis',True),('aegis',0),('aegis',3651)]:
             with self.assertRaises(ValueError):self.p.grant(TARGET,plan,days,UID)
@@ -88,5 +94,6 @@ class DelegationTests(unittest.IsolatedAsyncioTestCase):
         from nexus_ui import NexusTree
         from nexus_privacy import public_command,private_info
         self.assertTrue(public_command('ajustes premium estado'));self.assertFalse(private_info('ajustes premium estado'))
+        self.assertTrue(public_command('premium estado'));self.assertFalse(private_info('premium estado'))
         i=O(client=O(nexus_initialized=True,brand_emojis=[]),guild=O(id=GID,owner_id=UID),user=O(id=TARGET,guild_permissions=O(administrator=False)),command=O(name='estado',qualified_name='ajustes premium estado'),response=O(send_message=AsyncMock()))
         self.assertTrue(await NexusTree.check_and_acknowledge(None,i))

@@ -37,6 +37,16 @@ class AuditTests(unittest.IsolatedAsyncioTestCase):
         p=O(guild_id=GID,channel_id=CID,message_id=UID+10,data={'content':'Nuevo'},cached_message=m)
         await e.edit(p);kw=dest.send.call_args.kwargs; self.assertEqual(kw['file'].filename,'logs_edit.gif');fields={f.name:f.value for f in kw['embed'].fields};self.assertEqual(fields['Antes'],'Hola'); self.assertEqual(fields['Después'],'Nuevo')
         dest.send.reset_mock();source.permissions_for.return_value=O(view_channel=False);await e.edit(p);dest.send.assert_not_awaited()
+    async def test_text_mode_keeps_section_gif(self):
+        bot,g,actor,source,dest,cfg,e=fixture();cfg['audit_log_edit_format']='text'
+        m=O(author=actor,content='Antes',webhook_id=None)
+        p=O(guild_id=GID,channel_id=CID,message_id=UID+10,data={'content':'Después'},cached_message=m)
+        await e.edit(p)
+        kw=dest.send.call_args.kwargs
+        self.assertIn('content',kw);self.assertNotIn('embed',kw)
+        self.assertIn('Mensaje editado',kw['content']);self.assertIn('Antes',kw['content']);self.assertIn('Después',kw['content'])
+        self.assertEqual(kw['file'].filename,'logs_edit.gif')
+
     async def test_deleted_no_false_attribution(self):
         bot,g,actor,source,dest,cfg,e=fixture();p=O(guild_id=GID,channel_id=CID,message_id=UID+10,cached_message=O(author=actor,content='Hola',webhook_id=None))
         await e.delete(p); fields={f.name:f.value for f in dest.send.call_args.kwargs['embed'].fields};self.assertIn('No confirmado',fields['Eliminado por']);self.assertIn(str(UID),fields['Autor original'])
