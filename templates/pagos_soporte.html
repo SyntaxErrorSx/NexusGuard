@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}NexusGuard · Pagos y soporte<section class="card ng-web-ticket-card"><div class="kicker">NEXUS / DIRECT SUPPORT</div><h2>¿Prefieres no ir a Discord?</h2><p>Abre un ticket privado desde la web y consulta la respuesta desde tu cuenta.</p><form id="ng-web-ticket-form"><label>Asunto<input name="subject" maxlength="100" required minlength="4"></label><label>Describe tu consulta<textarea name="body" maxlength="1500" rows="4" required minlength="10"></textarea></label><button class="btn primary">Abrir ticket web</button><p id="ng-web-ticket-status" role="status"></p></form><div id="ng-web-ticket-list"></div></section>{% endblock %}
+{% block title %}NexusGuard · Pagos y soporte{% endblock %}
 {% block content %}
 <main class="wrap ngp-page ngp-inbox" id="ngp-support">
   <header class="ngp-inbox-head">
     <div><div class="kicker">NEXUS COMMERCE / SOPORTE PRIVADO</div><h1>Pagos y soporte</h1><p>Gestiona tus pedidos y conversa con nuestro equipo en un espacio privado.</p></div>
-    <div class="ngp-head-actions"><span id="ngp-connection" class="ngp-connection" role="status">Conectando…</span>{% if is_bot_owner %}<a href="/dashboard/commerce" class="btn small">Commerce Control ↗</a>{% endif %}</div>
+    <div class="ngp-head-actions"><a class="btn small" href="/tickets">Centro de tickets ↗</a><span id="ngp-connection" class="ngp-connection" role="status">Conectando…</span>{% if is_bot_owner %}<a href="/dashboard/commerce" class="btn small">Commerce Control ↗</a>{% endif %}</div>
   </header>
   <div class="ngp-workspace" id="ngp-workspace">
     <aside class="ngp-inbox-sidebar" aria-label="Conversaciones">
@@ -38,4 +38,4 @@
   <dialog id="ngp-confirm" class="ngp-modal" aria-labelledby="ngp-confirm-title"><form method="dialog"><div class="ngp-modal-symbol" aria-hidden="true">!</div><h2 id="ngp-confirm-title">Confirmar acción</h2><p id="ngp-confirm-text"></p><div class="ngp-modal-actions"><button class="btn" value="cancel" autofocus>Cancelar</button><button id="ngp-confirm-ok" class="btn primary" value="ok">Confirmar</button></div></form></dialog>
   <dialog id="ngp-image-dialog" class="ngp-image-dialog" aria-label="Vista del comprobante"><form method="dialog"><button class="btn small" aria-label="Cerrar imagen">✕ Cerrar</button></form><img id="ngp-image-preview" alt="Comprobante privado ampliado"></dialog>
 </main>
-<section class="card ng-web-ticket-card"><div class="kicker">NEXUS / DIRECT SUPPORT</div><h2>¿Prefieres no ir a Discord?</h2><p>Abre un ticket privado desde la web y consulta la respuesta desde tu cuenta.</p><form id="ng-web-ticket-form"><label>Asunto<input name="subject" maxlength="100" required minlength="4"></label><label>Describe tu consulta<textarea name="body" maxlength="1500" rows="4" required minlength="10"></textarea></label><button class="btn primary">Abrir ticket web</button><p id="ng-web-ticket-status" role="status"></p></form><div id="ng-web-ticket-list"></div></section>{% endblock %}
+{% endblock %}

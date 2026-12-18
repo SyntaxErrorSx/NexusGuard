@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Centro de tickets · NexusGuard{% endblock %}
+{% block content %}
+<main class="wrap ng-tickets-page" id="ng-tickets">
+  <header class="ng-tickets-hero"><div><div class="kicker">NEXUS / PRIVATE SUPPORT</div><h1>Centro de tickets</h1><p>Un espacio privado para hablar con el equipo Nexus. Tus conversaciones permanecen vinculadas a tu cuenta.</p></div><a class="btn" href="/pagos-soporte">← Volver a pagos y soporte</a></header>
+  <div class="ng-ticket-workspace">
+    <aside class="ng-ticket-sidebar"><div class="ng-ticket-side-head"><div><span class="kicker">TU SOPORTE</span><h2>Conversaciones</h2></div><button id="ng-ticket-refresh" class="btn small" type="button">↻</button></div><div id="ng-ticket-list" class="ng-ticket-list"><p class="muted">Cargando tickets…</p></div><button id="ng-ticket-new" class="btn primary ng-ticket-new" type="button">＋ Nuevo ticket</button></aside>
+    <section class="ng-ticket-main"><div id="ng-ticket-empty" class="ng-ticket-empty"><div class="ng-ticket-orb">✦</div><span class="kicker">NEXUS PRIVATE CHAT</span><h2>¿En qué podemos ayudarte?</h2><p>Selecciona una conversación o crea una nueva solicitud para comenzar.</p></div>
+      <div id="ng-ticket-thread" class="ng-ticket-thread" hidden><header class="ng-ticket-thread-head"><div><span class="kicker">CONVERSACIÓN PRIVADA</span><h2 id="ng-ticket-title">Ticket</h2><span id="ng-ticket-meta" class="muted"></span></div><div class="ng-ticket-tools"><button id="ng-ticket-edit" class="btn small" type="button">Editar</button><button id="ng-ticket-delete" class="btn small ng-ticket-danger" type="button">Eliminar</button></div></header><div id="ng-ticket-messages" class="ng-ticket-messages" aria-live="polite"></div><form id="ng-ticket-reply" class="ng-ticket-composer"><textarea name="message" rows="2" maxlength="1500" required placeholder="Escribe tu mensaje al equipo Nexus…"></textarea><button class="btn primary" type="submit">Enviar mensaje ↗</button></form></div>
+      <form id="ng-ticket-create" class="ng-ticket-create" hidden><button id="ng-ticket-cancel" type="button" class="ng-ticket-back">← Volver</button><span class="kicker">NUEVA SOLICITUD</span><h2>Cuéntanos qué sucede</h2><label>Asunto<input name="subject" minlength="4" maxlength="100" required placeholder="Ej. Problema con mi suscripción"></label><label>Descripción<textarea name="body" rows="6" minlength="10" maxlength="1500" required placeholder="Describe el problema con el mayor detalle posible…"></textarea></label><button class="btn primary" type="submit">Crear ticket</button></form>
+    </section>
+  </div><p id="ng-ticket-status" class="ng-ticket-status" role="status" aria-live="polite"></p>
+  <dialog id="ng-ticket-edit-dialog" class="ng-ticket-dialog"><form id="ng-ticket-edit-form"><h2>Editar ticket</h2><label>Asunto<input name="subject" maxlength="100" minlength="4" required></label><label>Mensaje inicial<textarea name="body" rows="5" maxlength="1500"></textarea></label><div class="ng-ticket-dialog-actions"><button type="button" id="ng-ticket-edit-cancel" class="btn">Cancelar</button><button class="btn primary" type="submit">Guardar cambios</button></div></form></dialog>
+</main>
+<script src="/static/tickets.js?v=1" defer></script>
+{% endblock %}
