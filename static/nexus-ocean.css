@@ -98,6 +98,13 @@ html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean #ngp-suppor
 /* Preserve semantic green/red statuses, but remove the legacy green skin from selection and wallet chrome. */
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ngp-order-row.ngp-selected{background:linear-gradient(110deg,#8fcfff2e,#75b8ff0b)!important;border-color:#9bd3ff70!important;box-shadow:inset 3px 0 #81c8ff!important}
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean :is(.ngp-order-icon,.ngc-order-icon,.ngc-discount){background:#9acbff20;color:#d5edff;border-color:#b8dfff45}
+
+html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ngc-product,
+html[data-ng-theme=light] .ng-ocean .ngc-product,
+html[data-ng-theme=black] .ng-ocean .ngc-product{background-image:linear-gradient(145deg,#102d4ddd,#07172def),var(--ngc-card-bg,none)!important;background-position:center;background-size:cover;background-repeat:no-repeat}
+.ng-ocean .ngc-product-top{margin-bottom:0}
+.ng-ocean .ngc-product .ngc-bits-banner{position:static;inset:auto;z-index:auto;flex:0 1 110px;width:100%;height:44px;max-width:110px;aspect-ratio:auto;object-fit:contain;border:0;border-radius:8px;opacity:1;background:transparent;transition:none;transform:none}
+.ng-ocean .ngc-product:hover .ngc-bits-banner{opacity:1;transform:none}
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean :is(.ngp-order-top>small,.ngp-order-meta small,.ngp-order-date,.ngp-order-more,.ngp-connection){color:#b5cee8}
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ng-wallet-dock{background:linear-gradient(145deg,#b0dfff36,#2c6aa845 50%,#071d3e9c);border-color:#c2e2ff65;box-shadow:var(--ocean-shadow);backdrop-filter:blur(32px) saturate(165%);-webkit-backdrop-filter:blur(32px) saturate(165%)}
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ng-wallet-text :is(small,strong),html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ng-wallet-action{color:#e0efff}
