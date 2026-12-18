@@ -11,14 +11,14 @@
   <form class="ngc-form" method="post" action="/dashboard/commerce/season">
     <input type="hidden" name="csrf" value="{{ csrf }}">
     <label>Efecto ambiental<select name="effect">
-      {% for key, text in [('off','Desactivado'),('auto','Automático por temporada'),('snow','Copos de nieve'),('pumpkins','Calabazas de Halloween')] %}<option value="{{ key }}" {% if seasonal_settings.effect == key %}selected{% endif %}>{{ text }}</option>{% endfor %}
+      {% for key, text in [('off','Desactivado'),('auto','Automático por temporada'),('snow','Copos de nieve'),('pumpkins','Calabazas de Halloween'),('starfall','Lluvia de estrellas fugaces')] %}<option value="{{ key }}" {% if seasonal_settings.effect == key %}selected{% endif %}>{{ text }}</option>{% endfor %}
     </select></label>
     <label>Icono de la barra de descuentos<select name="promo_icon">
       {% for key, text in [('auto','Automático por temporada'),('classic','Clásico · estrella'),('christmas','Navidad'),('halloween','Halloween'),('custom','Imagen personalizada por URL')] %}<option value="{{ key }}" {% if seasonal_settings.promo_icon == key %}selected{% endif %}>{{ text }}</option>{% endfor %}
     </select></label>
     <label>URL HTTPS de imagen personalizada<input name="image_url" type="url" maxlength="2048" value="{{ seasonal_settings.image_url }}" placeholder="https://ejemplo.com/icono.png"></label>
     <small>Solo se utiliza si eliges Imagen personalizada. Usa un enlace público directo de confianza; el navegador de los visitantes cargará la imagen desde ese dominio.</small>
-    <p>La decoración no activa promociones ni cambia sus precios. Los efectos respetan la preferencia de movimiento reducido.</p>
+    <p>La decoración no activa promociones ni cambia sus precios. La lluvia de estrellas fugaces cae en diagonal por toda la web. Los efectos respetan la preferencia de movimiento reducido.</p>
     <button class="btn primary" type="submit">Guardar decoración</button>
   </form>
 </section>
