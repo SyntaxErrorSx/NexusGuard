@@ -13,7 +13,7 @@
     const image=pane.querySelector('[data-preview-image]'), sample=pane.querySelector('[data-preview-sample]');
     const placeholder=pane.querySelector('[data-preview-placeholder]'),status=pane.querySelector('[data-preview-status]');
     const state=pane.querySelector('[data-preview-state]'),retry=pane.querySelector('[data-preview-retry]');
-    const fields=[...form.querySelectorAll('[data-kind]')].filter(el=>el.id.startsWith(kind+'_card_')||el.id===kind+'_upload'||el.id===kind+'_image_url');
+    const fields=[...form.querySelectorAll('[data-kind]')].filter(el=>el.id.startsWith(kind+'_card_')||el.id===kind+'_upload'||el.id===kind+'_image_url'||el.id===kind+'_gif_enabled');
     const template=fields.find(el=>el.id===kind+'_card_template');
     if(!template)continue;
     const dm=pane.querySelector('[data-dm-preview]');
@@ -49,22 +49,22 @@
       if(force){last='';forceNext=true;}
       if(signature===wanted&&!force)return;
       wanted=signature;clearTimeout(timer);
-      if(template.value==='original'){last='';showOriginal();return;}
+      if(template.value==='original'&&!field('gif_enabled')?.checked){last='';showOriginal();return;}
       state.disabled=false;retry.disabled=false;
       if(image.getAttribute('src') && !image.src.startsWith('data:image/png;base64,')){image.hidden=true;image.removeAttribute('src');}
       if(signature===last&&!image.hidden&&!force)return;
       const hit=cached.get(signature);
       if(!force&&hit&&hit.expires>Date.now()){
         image.src=hit.src;image.hidden=false;sample.hidden=true;placeholder.hidden=true;last=signature;
-        note('PNG actualizado · mismos textos, colores y plantilla que el bot.');return;
+        note('Vista actualizada · mismos textos, colores y plantilla que el bot.');return;
       }
-      if(image.hidden){sample.src=samples.get(template.value).src;sample.hidden=false;placeholder.hidden=true;}
-      note('Actualizando PNG con tus cambios…');
+      if(image.hidden){if(template.value==='original'){sample.hidden=true;placeholder.hidden=false;}else{sample.src=samples.get(template.value).src;sample.hidden=false;placeholder.hidden=true;}}
+      note(field('gif_enabled')?.checked?'Generando vista animada…':'Actualizando PNG con tus cambios…');
       // First render starts immediately; subsequent edits remain debounced.
       timer=setTimeout(render,lastStart?Math.max(120,350-(Date.now()-lastStart)):0);
     }
     async function render(){
-      if(running||template.value==='original')return;
+      if(running||(template.value==='original'&&!field('gif_enabled')?.checked))return;
       const signature=JSON.stringify(payload());
       if(signature===last&&!image.hidden&&!forceNext)return;
       forceNext=false;running=true;lastStart=Date.now();
@@ -72,14 +72,14 @@
         const response=await fetch('/api/member-card-preview/'+encodeURIComponent(guild),{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:signature,cache:'no-store'});
         const data=await response.json().catch(()=>({}));
         if(!response.ok||typeof data.image!=='string')throw new Error(data.error||'No se pudo generar la vista previa (HTTP '+response.status+').');
-        const src='data:image/png;base64,'+data.image;
+        const src='data:image/'+(data.mime==='gif'?'gif':'png')+';base64,'+data.image;
         // Bound the in-page cache; never persist personal previews to browser storage.
         cached.delete(signature);cached.set(signature,{src,expires:Date.now()+120000});
         while(cached.size>3)cached.delete(cached.keys().next().value);
         if(signature!==wanted)return;
-        image.src=src;image.hidden=false;sample.hidden=true;placeholder.hidden=true;last=signature;note('PNG actualizado · mismos textos, colores y plantilla que el bot.');
+        image.src=src;image.hidden=false;sample.hidden=true;placeholder.hidden=true;last=signature;note(data.mime==='gif'?'GIF animado · misma tarjeta que recibirá Discord.':'PNG actualizado · mismos textos, colores y plantilla que el bot.');
       }catch(error){if(signature===wanted)note(error.message+' · Puedes reintentar.',true);}
-      finally{running=false;if((signature!==wanted||forceNext)&&template.value!=='original'){clearTimeout(timer);timer=setTimeout(render,Math.max(50,350-(Date.now()-lastStart)));}}
+      finally{running=false;if((signature!==wanted||forceNext)&&(template.value!=='original'||field('gif_enabled')?.checked)){clearTimeout(timer);timer=setTimeout(render,Math.max(50,350-(Date.now()-lastStart)));}}
     }
     for(const el of fields){el.addEventListener('input',()=>schedule());el.addEventListener('change',()=>schedule());}
     if(dm)for(const el of ['title','message','mode','enabled','color'].map(field)){el.addEventListener('input',renderDM);el.addEventListener('change',renderDM);}
