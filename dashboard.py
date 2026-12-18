@@ -216,8 +216,17 @@ def context():
     campaign=active_campaign(load(),time.time())
     seasonal_settings=web_season.load()
     seasonal=web_season.presentation(seasonal_settings,request.path,bool(campaign))
+    from nexus_owner_extras import load as load_owner_extras
+    owner_extras=load_owner_extras()
+    origins=[seasonal.get('image_origin','')]
+    for value in [owner_extras.get('background_url',''),*owner_extras.get('cards',{}).values()]:
+        try:
+            from nexus_web_season import image_origin
+            origins.append(image_origin(value) if value else '')
+        except ValueError:pass
+    g.owner_image_origins=' '.join(dict.fromkeys(x for x in origins if x))
     g.seasonal_image_origin=seasonal['image_origin']
-    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,commerce_campaign=campaign,is_bot_owner=bool(u and int(u['profile']['id']) in config.OWNER_IDS),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://www.nexusforms.lat')
+    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,owner_extras=owner_extras,commerce_campaign=campaign,is_bot_owner=bool(u and int(u['profile']['id']) in config.OWNER_IDS),can_global_ban=bool(u and __import__('nexus_owner_extras').is_global_ban_operator(int(u['profile']['id']))),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://www.nexusforms.lat')
 
 @app.before_request
 def limit_request():
@@ -234,9 +243,9 @@ def security(r):
     if request.path in ('/activity','/activity/'):
         r.headers.pop('X-Frame-Options',None)
         r.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'none'; form-action 'none'"
-    origin=getattr(g,'seasonal_image_origin','')
-    if origin:
-        r.headers['Content-Security-Policy']=r.headers['Content-Security-Policy'].replace('data:; script-src',f'data: {origin}; script-src',1)
+    origins=getattr(g,'owner_image_origins','')
+    if origins:
+        r.headers['Content-Security-Policy']=r.headers['Content-Security-Policy'].replace('data:; script-src',f'data: {origins}; script-src',1)
     if not request.path.startswith('/static/'): r.headers['Cache-Control']='no-store'
     return r
 
@@ -252,19 +261,40 @@ def error(e):
     if e.code==503 and getattr(g,'discord_retry_after',0):response.headers['Retry-After']=str(g.discord_retry_after)
     return response
 
-@app.get('/sitemap.xml')
-def sitemap():
-    return send_from_directory(app.root_path, 'sitemap.xml', mimetype='application/xml')
-
-@app.get('/robots.txt')
-def robots():
-    return send_from_directory(app.root_path, 'robots.txt', mimetype='text/plain')
-
-
 @app.get('/')
 def index():
     return render_template('home.html')
-    
+
+
+from flask import Response
+
+@app.get('/sitemap.xml')
+def sitemap():
+    base_url = 'https://www.nexusforms.lat'
+
+    pages = [
+        ('/', 'weekly', '1.0'),
+        ('/premium', 'monthly', '0.8'),
+        ('/tienda', 'weekly', '0.8'),
+        ('/estado', 'daily', '0.5'),
+    ]
+
+    urls = ''.join(
+        f'<url><loc>{base_url}{path}</loc>'
+        f'<changefreq>{frequency}</changefreq>'
+        f'<priority>{priority}</priority></url>'
+        for path, frequency, priority in pages
+    )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + urls +
+        '</urlset>'
+    )
+
+    return Response(xml, mimetype='application/xml')
+
 
 @app.get('/premium')
 def premium_page():
@@ -324,18 +354,90 @@ def owner_panel_api():
         verify_csrf(u);p=request.get_json(silent=True)
         if not isinstance(p,dict) or p.get('action') not in ({'broadcast','provider_set','community_set','join_mode_set','bot_join_mode_set','premium_status_format_set','emoji_status','expiry_notice_save'} | OPERATIONS):abort(400)
     else:p={'action':{'provider':'provider_status','operations':'operations_status','community':'community_status','emojis':'emoji_status','expiry_notice':'expiry_notice_status','premium_status_format':'premium_status_format_status'}.get(request.args.get('view'),'status')}
-
-    # This setting is local global configuration; it does not need the Discord
-    # bot/event loop. Serve its read/write directly so Owner Studio never hangs
-    # waiting for the bot bridge just to load or save the selected output format.
-    if request.method=='GET' and request.args.get('view')=='premium_status_format':
-        from nexus_owner_panel import premium_status_format
-        return jsonify(premium_status_format(uid))
-    if request.method=='POST' and p.get('action')=='premium_status_format_set':
-        from nexus_owner_panel import set_premium_status_format
-        return jsonify(set_premium_status_format(uid,p.get('format')))
-
     return jsonify(bridge('owner_panel',uid=uid,payload=p))
+
+@app.get('/partners')
+def partners_page():
+    u=require_user()
+    from nexus_owner_extras import load as load_extras
+    mine=load_extras().get('partners',{}).get(str(u['profile']['id']))
+    return render_template('partners.html',mine=mine)
+
+@app.route('/api/partners',methods=['GET','POST'])
+def partners_api():
+    u=require_user();uid=int(u['profile']['id'])
+    from nexus_owner_extras import load as load_extras,create_partner
+    if request.method=='GET':return jsonify({'mine':load_extras().get('partners',{}).get(str(uid))})
+    verify_csrf(u);payload=request.get_json(silent=True)
+    try:return jsonify({'ok':True,'partner':create_partner(uid,u['profile'],payload)})
+    except ValueError as exc:abort(400,description=str(exc))
+
+@app.route('/api/partners/chat',methods=['GET','POST'])
+def partners_chat_api():
+    u=require_user();uid=int(u['profile']['id']);from nexus_owner_extras import partner_chat
+    if request.method=='GET':
+        try:return jsonify(partner_chat(uid))
+        except KeyError:abort(404)
+    verify_csrf(u);payload=request.get_json(silent=True) or {}
+    try:return jsonify(partner_chat(uid,message=payload.get('message')))
+    except (KeyError,ValueError) as exc:abort(400,description=str(exc))
+
+@app.route('/api/owner-extras',methods=['GET','POST'])
+def owner_extras_api():
+    from nexus_owner_panel import require_owner
+    u=require_user();uid=int(u['profile']['id'])
+    try:require_owner(uid)
+    except PermissionError:abort(403)
+    from nexus_owner_extras import load as load_extras,save_settings,public_settings
+    if request.method=='GET':return jsonify(public_settings(load_extras()))
+    verify_csrf(u)
+    try:return jsonify({'ok':True,**save_settings(request.get_json(silent=True))})
+    except ValueError as exc:abort(400,description=str(exc))
+
+@app.route('/api/owner-partners',methods=['GET','POST'])
+def owner_partners_api():
+    from nexus_owner_panel import require_owner
+    u=require_user();uid=int(u['profile']['id'])
+    try:require_owner(uid)
+    except PermissionError:abort(403)
+    from nexus_owner_extras import load as load_extras,partner_review,partner_chat
+    if request.method=='GET':return jsonify({'partners':list(load_extras().get('partners',{}).values())})
+    verify_csrf(u);p=request.get_json(silent=True) or {};pid=str(p.get('id',''))
+    try:
+        if p.get('action')=='review':
+            partner=partner_review(uid,pid,p.get('decision'),p.get('note',''))
+            delivery=None
+            if p.get('decision')=='approved' and partner.get('guild_id'):
+                try:delivery=bridge('owner_partner_approve',uid=uid,partner=partner)
+                except Exception as exc:delivery={'role_assigned':False,'dm_sent':False,'reason':type(exc).__name__}
+            return jsonify({'ok':True,'partner':partner,'discord_delivery':delivery})
+        if p.get('action')=='message':return jsonify(partner_chat(uid,owner=True,partner_id=pid,message=p.get('message')))
+        abort(400)
+    except (KeyError,ValueError) as exc:abort(400,description=str(exc))
+
+@app.route('/api/web-tickets',methods=['GET','POST'])
+def web_tickets_api():
+    u=require_user();uid=int(u['profile']['id']);from nexus_owner_extras import load as load_extras,create_ticket,ticket_message
+    if request.method=='GET':
+        rows=load_extras().get('tickets',{})
+        from nexus_owner_extras import is_support
+        owner=is_support(uid)
+        return jsonify({'tickets':list(rows.values()) if owner else [r for r in rows.values() if r.get('user_id')==str(uid)]})
+    verify_csrf(u);p=request.get_json(silent=True) or {}
+    try:return jsonify({'ok':True,'ticket':create_ticket(uid,u['profile'],p)})
+    except ValueError as exc:abort(400,description=str(exc))
+
+@app.route('/api/web-tickets/<ticket_id>/messages',methods=['GET','POST'])
+def web_ticket_messages_api(ticket_id):
+    u=require_user();uid=int(u['profile']['id']);from nexus_owner_extras import load as load_extras,ticket_message
+    from nexus_owner_extras import is_support
+    owner=is_support(uid)
+    row=load_extras().get('tickets',{}).get(ticket_id)
+    if not row or (not owner and row.get('user_id')!=str(uid)):abort(404)
+    if request.method=='GET':return jsonify(row)
+    verify_csrf(u);p=request.get_json(silent=True) or {}
+    try:return jsonify(ticket_message(uid,ticket_id,p.get('message',''),owner=owner))
+    except (KeyError,ValueError,PermissionError) as exc:abort(400,description=str(exc))
 
 @app.get('/dashboard/commerce')
 def commerce_admin():
@@ -884,17 +986,17 @@ def v142_guard(gid):
 
 @app.route('/api/v142/global',methods=['GET','POST'])
 def v142_global():
-    import config
     u=require_user();uid=int(u['profile']['id'])
-    if uid not in config.OWNER_IDS:abort(403)
+    from nexus_owner_extras import is_global_ban_operator
+    if not is_global_ban_operator(uid):abort(403)
     if request.method=='POST':verify_csrf(u)
     return jsonify(bridge('v142_global',uid=uid,payload=request.get_json(silent=True) if request.method=='POST' else {'action':'list'}))
 
 @app.get('/dashboard/global-bans')
 def v142_global_page():
-    import config
     u=require_user()
-    if int(u['profile']['id']) not in config.OWNER_IDS:abort(403)
+    from nexus_owner_extras import is_global_ban_operator
+    if not is_global_ban_operator(int(u['profile']['id'])):abort(403)
     return render_template('global_bans.html')
 
 if __name__=='__main__':

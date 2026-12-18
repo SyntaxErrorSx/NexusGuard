@@ -12,6 +12,24 @@ from nexus_audit_logs import CHANNEL_KEYS as LOG_CHANNELS, KEYS as LOG_KEYS, eff
 def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
     started=time.monotonic()
     async def handler(action,**kw):
+        if action=='owner_partner_approve':
+            import config, discord
+            if kw.get('uid') not in config.OWNER_IDS:raise PermissionError('Solo el propietario del bot.')
+            partner=kw.get('partner') or {};gid=partner.get('guild_id');target=partner.get('user_id')
+            if not gid or not target:return {'role_assigned':False,'dm_sent':False,'reason':'No se indicó servidor.'}
+            guild=bot.get_guild(int(gid))
+            if guild is None:return {'role_assigned':False,'dm_sent':False,'reason':'El bot no está en el servidor indicado.'}
+            try:
+                member=await guild.fetch_member(int(target))
+                role=discord.utils.get(guild.roles,name='Nexus Partner')
+                if role is None:role=await guild.create_role(name='Nexus Partner',colour=discord.Colour.from_rgb(226,190,92),reason='Partner aprobado desde NexusGuard Owner Studio')
+                await member.add_roles(role,reason='Partner aprobado por NexusGuard')
+                dm=True
+                try:await member.send(embed=discord.Embed(title='Solicitud Partner aprobada',description='Tu proyecto ha sido aceptado en Nexus Partner Network. Gracias por colaborar con NexusGuard.',colour=0xE2BE5C))
+                except discord.HTTPException:dm=False
+                return {'role_assigned':True,'dm_sent':dm,'role_id':str(role.id)}
+            except (discord.NotFound,discord.Forbidden,discord.HTTPException) as exc:
+                return {'role_assigned':False,'dm_sent':False,'reason':type(exc).__name__}
         if action=='save' and isinstance(kw.get('patch'),dict) and 'ai_provider' in kw['patch']:
             raise PermissionError('El proveedor solo se configura globalmente desde Owner Studio.')
         if not bot.is_ready() or not getattr(bot,'nexus_initialized',False): raise RuntimeError('Bot no listo')
@@ -57,7 +75,8 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             import config, asyncio, discord
             from nexus_v142_guard import global_action, global_rows, remember_global_user, apply_existing
             uid=kw['uid'];payload=kw.get('payload') or {}
-            if uid not in config.OWNER_IDS:raise PermissionError('Solo el propietario del bot.')
+            from nexus_owner_extras import global_ban_operators
+            if uid not in global_ban_operators():raise PermissionError('No tienes permiso para gestionar el ban global.')
             if not isinstance(payload,dict):raise ValueError('Solicitud inválida')
             op=payload.get('action')
             if op=='resolve':
@@ -72,7 +91,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 changed=remember_global_user(user)
                 result={'rows':list(global_rows().values()),'changed':[target] if changed else []}
             else:
-                result=global_action(uid,payload,config.OWNER_IDS,bot.user.id)
+                result=global_action(uid,payload,global_ban_operators(),bot.user.id)
                 if op in ('ban','ban_many'):
                     targets=result['changed']
                     for target in targets:
