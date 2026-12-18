@@ -243,7 +243,7 @@ def limit_request():
 @app.after_request
 def security(r):
     r.headers['X-Content-Type-Options']='nosniff'; r.headers['X-Frame-Options']='DENY'; r.headers['Referrer-Policy']='no-referrer'
-    r.headers['Content-Security-Policy']="default-src 'self'; img-src 'self' https://cdn.discordapp.com https://media.discordapp.net https://cdn.simpleicons.org https://cdn.jsdelivr.net data:; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    r.headers['Content-Security-Policy']="default-src 'self'; img-src 'self' https://cdn.discordapp.com https://media.discordapp.net https://cdn.simpleicons.org https://cdn.jsdelivr.net data:; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self'; connect-src 'self' https://www.youtube.com https://youtubei.googleapis.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https://*.googlevideo.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     if request.path in ('/activity','/activity/'):
         r.headers.pop('X-Frame-Options',None)
         r.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'none'; form-action 'none'"
