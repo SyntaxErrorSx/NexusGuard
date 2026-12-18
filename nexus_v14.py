@@ -172,6 +172,16 @@ def settings(g,a,k,p,r,previous=None):
     if k=='levels':
         previous=previous if isinstance(previous,dict) else {}
         mode=choice(p.get('message_mode','embed'),('embed','text'))
+        gif_enabled=p.get('rank_gif_enabled', previous.get('rank_gif_enabled', False))
+        if type(gif_enabled) is not bool: raise ValueError('La opción GIF experimental debe ser booleana.')
+        gif_url=p.get('rank_gif_url', previous.get('rank_gif_url',''))
+        if not isinstance(gif_url,str) or len(gif_url)>500: raise ValueError('URL GIF inválida.')
+        gif_url=gif_url.strip()
+        if gif_url:
+            from urllib.parse import urlsplit
+            u=urlsplit(gif_url)
+            if u.scheme!='https' or not u.hostname or u.username or u.password or not gif_url.lower().split('?',1)[0].endswith('.gif'): raise ValueError('Usa una URL HTTPS directa terminada en .gif.')
+        if gif_enabled and not gif_url: raise ValueError('Añade una URL GIF para activar el modo experimental.')
         rate=p.get('rate',1)
         if rate not in (.25,.5,.75,1,1.5,2,2.5,3):raise ValueError('Tasa inválida.')
         if r<3 and (rate!=1 or str(p.get('color','#D4AF37')).upper()!='#D4AF37'):raise PermissionError('Ascendant o Eternity.')
@@ -188,7 +198,7 @@ def settings(g,a,k,p,r,previous=None):
                     if im.width*im.height>4_000_000 or getattr(im,'n_frames',1)>180:raise ValueError()
                     im.verify()
             except Exception:raise ValueError('Banner inválido o demasiado grande') from None
-        return dict(message_mode=mode,rank_upload=upload,enabled=flag(p.get('enabled',False)),rate=rate,color=color(p.get('color','#D4AF37')),channel=channel(g,a,p.get('channel',''),optional=True,require_embed=mode=='embed'),voice=flag(p.get('voice',False)),reset=flag(p.get('reset',False)),rank_image=https(p.get('rank_image','')) if r>=3 else '',allow_channels=xp_filters(g,a,p.get('allow_channels',[]),previous.get('allow_channels',[]),'Canales con XP'),ignore_channels=xp_filters(g,a,p.get('ignore_channels',[]),previous.get('ignore_channels',[]),'Canales sin XP'),ignore_roles=list_ids(p.get('ignore_roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))),rewards=[dict(level=integer(x.get('level'),1,1000),role=role(g,a,x.get('role'))) for x in rewards],accumulate=flag(p.get('accumulate',True)))
+        return dict(message_mode=mode,rank_upload=upload,rank_gif_enabled=gif_enabled,rank_gif_url=gif_url,enabled=flag(p.get('enabled',False)),rate=rate,color=color(p.get('color','#D4AF37')),channel=channel(g,a,p.get('channel',''),optional=True,require_embed=mode=='embed'),voice=flag(p.get('voice',False)),reset=flag(p.get('reset',False)),rank_image=https(p.get('rank_image','')) if r>=3 else '',allow_channels=xp_filters(g,a,p.get('allow_channels',[]),previous.get('allow_channels',[]),'Canales con XP'),ignore_channels=xp_filters(g,a,p.get('ignore_channels',[]),previous.get('ignore_channels',[]),'Canales sin XP'),ignore_roles=list_ids(p.get('ignore_roles',[]),lambda x:str(g.get_role(identifier(x)).id) if g.get_role(identifier(x)) else (_ for _ in ()).throw(ValueError('Rol inválido'))),rewards=[dict(level=integer(x.get('level'),1,1000),role=role(g,a,x.get('role'))) for x in rewards],accumulate=flag(p.get('accumulate',True)))
     if k=='birthdays':return dict(enabled=flag(p.get('enabled',False)),channel=channel(g,a,p.get('channel',''),optional=not p.get('enabled')),role=role(g,a,p.get('role',''),True),hour=integer(p.get('hour',8),0,23),zone=zone(p.get('zone','America/Bogota')))
     if k=='automod':
         from nexus_audit_logs import staff_channel
@@ -414,6 +424,18 @@ async def send_rank_card(bot,dest,member,xp,lv,pos=None,old=None,lower=None,uppe
     progress,span,pct=progress_values(xp,lower,upper)
     plain=f'**{e.title}** · {e.description}\nNivel {lv} · Rank {f"#{pos}" if pos is not None else "—"} · {xp:,} XP total\n{progress:,} / {span:,} XP · {pct:.1%}'
     if reward is not None:plain+=f'\n+{reward:,} monedas'
+    mode=s.get('message_mode','embed');mentions=discord.AllowedMentions(everyone=False,roles=False,users=[member] if old is not None else False,replied_user=False)
+    mention_content=member.mention if old is not None else None
+    if mention_content:plain=mention_content+' · '+plain
+    if s.get('rank_gif_enabled') and s.get('rank_gif_url'):
+        gif=s['rank_gif_url']
+        if mode=='embed':
+            e.set_image(url=gif)
+            e.add_field(name='GIF experimental',value='EXPERIMENTAL · La tarjeta animada puede variar según Discord.',inline=False)
+            await dest.send(content=mention_content,embed=e,allowed_mentions=mentions)
+        else:
+            await dest.send(content=(plain+'\nEXPERIMENTAL · '+gif)[:2000],allowed_mentions=mentions)
+        return
     background=None
     if premium_rank>=3 and s.get('rank_upload'):
         from nexus_premium_features import image_bytes
@@ -422,9 +444,6 @@ async def send_rank_card(bot,dest,member,xp,lv,pos=None,old=None,lower=None,uppe
     if background is None and premium_rank>=3 and s.get('rank_image'):
         avatar,background=await asyncio.gather(avatar_bytes(member),background_bytes(s['rank_image']))
     else:avatar=await avatar_bytes(member)
-    mode=s.get('message_mode','embed');mentions=discord.AllowedMentions(everyone=False,roles=False,users=[member] if old is not None else False,replied_user=False)
-    mention_content=member.mention if old is not None else None
-    if mention_content:plain=mention_content+' · '+plain
     if old is not None and mode=='embed':
         from nexus_event_studio import decorate
         decorate(e,bot,g,'evento niveles')

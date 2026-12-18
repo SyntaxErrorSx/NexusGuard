@@ -67,9 +67,14 @@ def warning_embed():
     return e
 
 
-async def send_banner(destination, e, kind, **kwargs):
+async def send_banner(destination, e, kind, mode='embed', **kwargs):
     opts = banner(e, kind)
     try:
+        if mode == 'text':
+            image_url = getattr(getattr(e, 'image', None), 'url', None)
+            content = f'**{e.title or "CANAL TRAMPA"}**\n{e.description or "No escribas en este canal."}'
+            if image_url and not str(image_url).startswith('attachment://'): content += '\n' + str(image_url)
+            return await destination.send(content[:2000], allowed_mentions=discord.AllowedMentions.none(), **opts, **kwargs)
         return await destination.send(embed=e, allowed_mentions=discord.AllowedMentions.none(), **opts, **kwargs)
     finally:
         if 'file' in opts:
@@ -85,7 +90,7 @@ async def configure(bot, guild, actor, channel, cfg, all_cfg, filename, invalida
         message = None
         if channel is not None:
             check_channel(guild, channel, actor)
-            message = await send_banner(channel, warning_embed(), 'trap')
+            message = await send_banner(channel, warning_embed(), 'trap', mode=cfg.get('trap_mode', 'embed'))
             try:
                 await message.pin(reason='NexusGuard: advertencia de canal trampa')
             except discord.HTTPException:
@@ -154,7 +159,7 @@ async def handle_message(bot, message, cfg, owner_ids, audit=None):
             return False
         try:
             warning = await message.channel.fetch_message(int(notice))
-            if warning.author.id != bot.user.id or not warning.pinned or not warning.embeds or 'CANAL TRAMPA' not in (warning.embeds[0].title or ''):
+            if warning.author.id != bot.user.id or not warning.pinned or not (('CANAL TRAMPA' in (warning.embeds[0].title or '')) if warning.embeds else ('CANAL TRAMPA' in (warning.content or ''))):
                 return False
             # Do not punish members unable to read the warning.
             p = message.channel.permissions_for(member)

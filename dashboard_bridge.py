@@ -433,7 +433,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             vals.update(ai_shared_enabled=cfg.get('ai_shared_enabled') is True and str(cfg.get('ai_shared_owner',''))==str(guild.owner_id),ai_shared_scope=cfg.get('ai_shared_scope') or 'all',ai_shared_roles=cfg.get('ai_shared_roles') or [],ai_shared_daily=str(cfg.get('ai_shared_daily') or '10'))
             from nexus_commerce import shared_summary
             ai_community=shared_summary(bot,guild,cfg) if member.id==guild.owner_id else None
-            for key,default in {'welcome_title':'✦ ¡Bienvenido a la comunidad!','welcome_button_emoji':'','welcome_mode':'embed','goodbye_mode':'embed','votes_mode':'embed','games_akinator_engine':'online','memes_category':'mix','captcha_method':'code','captcha_length':'6','captcha_pending_role':'','captcha_verified_role':'','trap_dm_title':'','trap_dm_body':'','trap_dm_banner':''}.items():vals[key]=cfg.get(key) or default
+            for key,default in {'welcome_title':'✦ ¡Bienvenido a la comunidad!','welcome_button_emoji':'','welcome_mode':'embed','goodbye_mode':'embed','votes_mode':'embed','games_akinator_engine':'online','memes_category':'mix','captcha_method':'code','captcha_length':'6','captcha_pending_role':'','captcha_verified_role':'','trap_dm_title':'','trap_dm_body':'','trap_dm_banner':'','trap_mode':'embed','welcome_gif_enabled':False,'goodbye_gif_enabled':False}.items():vals[key]=cfg.get(key) or default
             for k in ('welcome_channel','goodbye_channel','ai_channel_id','bot_join_channel','trap_channel','captcha_channel','ai_review_channel','games_channel','games_count_channel','memes_channel',*WELCOME_LINK_CHANNELS,*LOG_CHANNELS):
                 if vals[k] is not None: vals[k]=str(vals[k])
             for k in {*COMMUNITY_DEFAULTS,*ACCESS_DEFAULTS}:
@@ -564,13 +564,20 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 if not verification_role(guild,r) or (member.id!=guild.owner_id and r>=member.top_role):raise ValueError("Rol de verificación inseguro o superior al administrador.")
         if (patch.get('captcha_pending_role',cfg.get('captcha_pending_role')) and patch.get('captcha_pending_role',cfg.get('captcha_pending_role'))==patch.get('captcha_verified_role',cfg.get('captcha_verified_role'))):raise ValueError('Los roles verificado y pendiente deben ser distintos.')
         if 'trap_channel' in patch:
-            if not set(patch)<= {'trap_channel','trap_dm_title','trap_dm_body','trap_dm_banner','trap_dm_upload'}: raise ValueError('Guarda el canal trampa por separado.')
+            if not set(patch)<= {'trap_channel','trap_mode','trap_dm_title','trap_dm_body','trap_dm_banner','trap_dm_upload'}: raise ValueError('Guarda el canal trampa por separado.')
             from nexus_trap import configure
+            old_trap_mode=cfg.get('trap_mode','embed')
+            cfg['trap_mode']=patch.get('trap_mode',old_trap_mode)
             try:
                 await configure(bot,guild,member,guild.get_channel(patch['trap_channel']) if patch['trap_channel'] else None,cfg,all_cfg,filename,invalidate)
             except discord.HTTPException:
+                cfg['trap_mode']=old_trap_mode
                 raise ValueError('Discord rechazó la advertencia del canal trampa. Revisa los permisos.') from None
+            except Exception:
+                cfg['trap_mode']=old_trap_mode
+                raise
             patch.pop('trap_channel')
+            patch.pop('trap_mode',None)
             if not patch:
                 result=snapshot(); result['saved']=True; result['cloud_pending']=bool(getattr(bot.storage,'enabled',False)); return result
         old=deepcopy(cfg); cfg.update(patch)

@@ -1424,7 +1424,13 @@ def canal_es_privado(channel) -> bool:
 admin_bot_db = set()
 
 def es_admin_bot(uid: int) -> bool:
-    return es_owner(uid) or uid in admin_bot_db
+    # Owner Studio may delegate Premium/subscription management to explicit Discord IDs.
+    try:
+        from nexus_owner_extras import load as load_owner_extras
+        delegated = str(uid) in load_owner_extras().get('premium_ids', [])
+    except Exception:
+        delegated = False
+    return es_owner(uid) or uid in admin_bot_db or delegated
 
 COMANDOS_ADMIN = {"mute", "silenciar", "unmute", "desmute", "purge", "clear", "limpiar", "say", "decir", "role", "rol"}
 
@@ -3264,12 +3270,12 @@ async def send_standard_welcome(member):
             from nexus_event_studio import decorate
             decorate(embed_welcome,bot,guild,'evento bienvenida')
             img_url = cfg_welcome.get("welcome_image_url")
-            if img_url:
+            if img_url and (not str(img_url).lower().split('?',1)[0].endswith('.gif') or cfg_welcome.get('welcome_gif_enabled', False)):
                 embed_welcome.set_image(url=img_url)
             from nexus_welcome_links import button_options
             link_opts=button_options(guild,cfg_welcome,"welcome")
             from nexus_member_cards import send_member_card
-            if await send_member_card(welcome_channel,member,cfg_welcome,"welcome",embed_welcome,welcome_msg,link_opts):return
+            if not (cfg_welcome.get('welcome_gif_enabled') and str(img_url or '').lower().split('?',1)[0].endswith('.gif')) and await send_member_card(welcome_channel,member,cfg_welcome,"welcome",embed_welcome,welcome_msg,link_opts):return
             from nexus_embed_studio import uploaded_banner
             opts=uploaded_banner(embed_welcome,cfg_welcome['welcome_upload']) if cfg_welcome.get('welcome_upload') and welcome_channel.permissions_for(guild.me).attach_files else auto_banner(embed_welcome,guild,kind='welcome',channel=welcome_channel)
             if cfg_welcome.get("welcome_mode")=="text":
@@ -3657,16 +3663,22 @@ async def on_member_remove(member: discord.Member):
             from nexus_welcome_links import button_options
             link_opts=button_options(guild,cfg_goodbye,"goodbye")
             from nexus_member_cards import send_member_card
-            if cfg_goodbye.get('goodbye_card_template','original')!='original':
+            if cfg_goodbye.get('goodbye_card_template','original')!='original' and not (cfg_goodbye.get('goodbye_gif_enabled') and str(cfg_goodbye.get('goodbye_image_url') or '').lower().split('?',1)[0].endswith('.gif')):
                 from nexus_embed_studio import event_style
                 from nexus_translation import translate_embed
                 event_style(embed_goodbye,bot,guild,'evento despedida')
                 await translate_embed(embed_goodbye,cfg_goodbye)
                 card_cfg=cfg_goodbye if departure_count is not None else dict(cfg_goodbye,goodbye_card_badge=False)
                 if await send_member_card(goodbye_channel,member,card_cfg,'goodbye',embed_goodbye,goodbye_msg,link_opts,returning=(departure_count or 0)>1):return
-            if cfg_goodbye.get("goodbye_mode")=="text":await goodbye_channel.send(goodbye_msg,**link_opts,allowed_mentions=discord.AllowedMentions.none())
+            goodbye_image = cfg_goodbye.get("goodbye_image_url")
+            if goodbye_image and (not str(goodbye_image).lower().split('?',1)[0].endswith('.gif') or cfg_goodbye.get('goodbye_gif_enabled', False)):
+                embed_goodbye.set_image(url=goodbye_image)
+            if cfg_goodbye.get("goodbye_mode")=="text":
+                content=goodbye_msg
+                image_url=getattr(embed_goodbye.image,'url',None)
+                if image_url and not str(image_url).startswith('attachment://'):content=(content+'\n'+str(image_url))[:1990]
+                await goodbye_channel.send(content,**link_opts,allowed_mentions=discord.AllowedMentions.none())
             else:
-                if cfg_goodbye.get("goodbye_image_url"):embed_goodbye.set_image(url=cfg_goodbye["goodbye_image_url"])
                 from nexus_embed_studio import uploaded_banner,event_style
                 event_style(embed_goodbye,bot,guild,'evento despedida')
                 from nexus_translation import translate_embed

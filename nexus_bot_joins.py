@@ -354,7 +354,38 @@ def save_channel(configs, get_cfg, filename, gid, channel_id, global_scope=False
 
 
 def install(bot, get_cfg, all_cfg, filename, invalidate, owner_ids):
-    group = app_commands.Group(name='bot', description='Configura avisos de llegada de bots', guild_only=True, default_permissions=discord.Permissions(administrator=True))
+    group = app_commands.Group(name='bot', description='Información y avisos de NexusGuard', guild_only=True, default_permissions=discord.Permissions(administrator=True))
+    import time
+    if not hasattr(bot, '_nexus_started_monotonic'):
+        bot._nexus_started_monotonic = time.monotonic()
+
+    @group.command(name='info', description='Muestra el estado, protección, uso, novedades y soporte de NexusGuard')
+    async def bot_info(i: discord.Interaction):
+        await i.response.defer(ephemeral=False, thinking=True)
+        guilds = list(getattr(bot, 'guilds', []))
+        members = sum(int(getattr(g, 'member_count', 0) or 0) for g in guilds)
+        latency = getattr(bot, 'latency', None)
+        latency_ms = round(latency * 1000) if isinstance(latency, (int, float)) and latency == latency and latency >= 0 else None
+        uptime = max(0, int(time.monotonic() - bot._nexus_started_monotonic))
+        days, rem = divmod(uptime, 86400)
+        hours, rem = divmod(rem, 3600)
+        mins, secs = divmod(rem, 60)
+        uptime_text = (f'{days}d ' if days else '') + f'{hours:02}h {mins:02}m {secs:02}s'
+        commands_count = len(bot.tree.get_commands())
+        shards = len(getattr(bot, 'shards', {}) or {}) or 1
+        protection = 'Activa' if bot.is_ready() else 'Conectando'
+        e = NexusEmbed(title='✦ NexusGuard · Centro de información', description='Protección, actividad y enlaces oficiales de NexusGuard.', color=0x168DE2)
+        e.add_field(name='🟢 Estado', value=f'**{protection}**\nLatencia: `{latency_ms if latency_ms is not None else "N/D"} ms`\nDisponibilidad: `{uptime_text}`', inline=True)
+        e.add_field(name='🛡️ Protección', value=f'**{len(guilds):,}** servidores protegidos\n**{members:,}** miembros aproximados\n**{shards}** shard(s)', inline=True)
+        e.add_field(name='📊 Uso', value=f'**{commands_count}** comandos registrados\n**{len(guilds):,}** comunidades conectadas', inline=True)
+        e.add_field(name='📰 Novedades', value='Consulta las últimas novedades y avisos desde la web oficial de NexusGuard.', inline=False)
+        e.add_field(name='🎫 Soporte', value='Abre un ticket web o contacta con el equipo de soporte.', inline=False)
+        e.set_footer(text='NexusGuard · Nexus Studios ©')
+        view = discord.ui.View(timeout=180)
+        view.add_item(discord.ui.Button(label='Soporte / Tickets', url='https://www.nexusforms.lat/pagos-soporte', emoji='🎫'))
+        view.add_item(discord.ui.Button(label='Web oficial', url='https://www.nexusforms.lat/', emoji='🌐'))
+        view.add_item(discord.ui.Button(label='Votar por Nexus', url='https://dishublist.com/bots/cmwy3e96w000162vxof6ycvny', emoji='⭐'))
+        await i.followup.send(embed=e, view=view, allowed_mentions=discord.AllowedMentions.none())
 
     async def configure(i, canal, global_scope, mode=None):
         if not can_configure(i.guild, i.user) or (global_scope and i.user.id not in owner_ids):
