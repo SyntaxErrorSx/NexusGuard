@@ -46,3 +46,6 @@
 .ngc-product .ngc-symbol{background:#071a31c9;border-color:#8acaff66;color:#bde7ff;backdrop-filter:blur(10px)}
 @media(max-width:760px){.ngc-product{min-height:450px;padding:18px}.ngc-product .ngc-bits-banner,.ngc-product-top .ngc-bits-banner{height:165px}}
 @media(max-width:380px){.ngc-product .ngc-actions{gap:7px}.ngc-product .ngc-actions>.btn{padding:0 13px;font-size:13px}}
+/* Product animation artwork: larger canvas while preserving the original ratio. */
+.ngc-product .ngc-bits-banner,.ngc-product-top .ngc-bits-banner{height:clamp(220px,25vw,290px);aspect-ratio:1.35;object-fit:contain;background:rgba(3,12,24,.48);}
+@media(max-width:760px){.ngc-product .ngc-bits-banner,.ngc-product-top .ngc-bits-banner{height:clamp(190px,54vw,245px)}}

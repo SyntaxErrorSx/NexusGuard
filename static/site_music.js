@@ -1,0 +1,12 @@
+(()=>{'use strict';
+const dock=document.getElementById('ng-site-music');if(!dock)return;
+const frame=dock.querySelector('#ngsm-frame'),toggle=dock.querySelector('#ngsm-toggle'),hide=dock.querySelector('#ngsm-hide'),track=dock.querySelector('#ngsm-track');
+const path=location.pathname,hiddenHere=path==='/dashboard'||path.startsWith('/dashboard/')||path.startsWith('/server/');
+let ids=[],index=0,muted=localStorage.getItem('ng-site-music-muted')==='1',hidden=localStorage.getItem('ng-site-music-hidden')==='1';
+const videoId=value=>{try{const u=new URL(value);if(u.hostname==='youtu.be'||u.hostname==='www.youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';if(u.pathname==='/watch')return u.searchParams.get('v')||'';const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?.[1]||'';}catch{return '';}};
+function render(){dock.hidden=hiddenHere||hidden||!ids.length;toggle.setAttribute('aria-pressed',String(muted));toggle.textContent=muted?'♪':'♫';toggle.title=muted?'Activar música':'Silenciar música';toggle.setAttribute('aria-label',toggle.title);if(!dock.hidden&&!muted&&!frame.querySelector('iframe'))play();}
+function play(){if(!ids.length||muted||hiddenHere||hidden)return;const id=ids[index%ids.length];frame.replaceChildren();const iframe=document.createElement('iframe');iframe.title='Reproductor de música de NexusGuard';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&controls=0&disablekb=1&loop=1&playlist=${encodeURIComponent(ids.join(','))}&playsinline=1&enablejsapi=1`;frame.append(iframe);track.textContent=`Pista ${index+1} · Nexus Music`;}
+toggle.addEventListener('click',()=>{muted=!muted;localStorage.setItem('ng-site-music-muted',muted?'1':'0');if(muted)frame.replaceChildren();else play();render();});hide.addEventListener('click',()=>{hidden=true;localStorage.setItem('ng-site-music-hidden','1');frame.replaceChildren();render();});
+fetch('/api/site-music',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{ids=(d.music_urls||[]).map(videoId).filter(Boolean);if(!ids.length){dock.hidden=true;return;}render();}).catch(()=>{dock.hidden=true;});
+window.addEventListener('storage',e=>{if(e.key==='ng-site-music-muted'){muted=e.newValue==='1';if(muted)frame.replaceChildren();else play();render();}});
+})();
