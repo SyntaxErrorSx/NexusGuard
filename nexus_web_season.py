@@ -8,7 +8,7 @@ from nexus_storage import atomic_json, read_json
 
 FILE = 'ng_web_season.json'
 COLOMBIA = timezone(timedelta(hours=-5))
-EFFECTS = ('off', 'auto', 'snow', 'pumpkins')
+EFFECTS = ('off', 'auto', 'snow', 'pumpkins', 'starfall')
 ICONS = ('auto', 'classic', 'christmas', 'halloween', 'custom')
 DEFAULT = {'effect': 'off', 'promo_icon': 'auto', 'image_url': ''}
 _LOCK = threading.RLock()
