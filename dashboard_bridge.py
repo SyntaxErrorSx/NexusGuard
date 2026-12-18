@@ -12,6 +12,14 @@ from nexus_audit_logs import CHANNEL_KEYS as LOG_CHANNELS, KEYS as LOG_KEYS, eff
 def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
     started=time.monotonic()
     async def handler(action,**kw):
+        if action=='owner_voice_channels':
+            import config
+            if kw.get('uid') not in config.OWNER_IDS: raise PermissionError('Solo el propietario del bot.')
+            from nexus_owner_voice import list_channels, create_channel
+            payload=kw.get('payload') or {}
+            if payload.get('action')=='list': return {'channels':list_channels()}
+            if payload.get('action')=='create': return {'channel':await create_channel(bot,kw['uid'],payload.get('guild_id'),payload.get('label'))}
+            raise ValueError('Acción de canal de voz inválida.')
         if action=='owner_partner_approve':
             import config, discord
             if kw.get('uid') not in config.OWNER_IDS:raise PermissionError('Solo el propietario del bot.')
@@ -164,7 +172,25 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             else: raise ValueError('Acción inválida')
             result['saved']=True; result['cloud_pending']=bool(getattr(bot.storage,'enabled',False)); return result
         if action=='public_overview': return overview(bot,all_cfg(),started)
-        if action=='status': return {'online':True,'servers':len(bot.guilds),'members':sum(g.member_count for g in bot.guilds if g.member_count is not None),'latency_ms':round(bot.latency*1000) if bot.latency==bot.latency else None}
+        if action=='status':
+            import datetime
+            online=bool(bot.is_ready())
+            latency=round(bot.latency*1000) if bot.latency==bot.latency and bot.latency>=0 else None
+            grouped={}
+            for guild in bot.guilds:
+                sid=getattr(guild,'shard_id',0) or 0
+                row=grouped.setdefault(sid,{'id':sid,'online':online,'latency_ms':latency,'servers':0,'members':0,'members_complete':True})
+                row['servers']+=1
+                if guild.member_count is None: row['members_complete']=False
+                else: row['members']+=guild.member_count
+            if not grouped: grouped[0]={'id':0,'online':online,'latency_ms':latency,'servers':0,'members':0,'members_complete':True}
+            storage=getattr(bot,'storage',None)
+            services=[{'name':'Discord Gateway','state':'online' if online else 'unavailable','latency_ms':latency},
+                      {'name':'Dashboard API','state':'online'},
+                      {'name':'Almacenamiento','state':'online' if getattr(storage,'ready',False) else 'local'}]
+            return {'online':online,'servers':len(bot.guilds),'members':sum(g.member_count or 0 for g in bot.guilds),'latency_ms':latency,
+                    'members_complete':all(g.member_count is not None for g in bot.guilds),'shards':list(grouped.values()),'services':services,
+                    'uptime_seconds':max(0,int(time.monotonic()-started)),'updated':datetime.datetime.now(datetime.timezone.utc).isoformat()}
         from discord import app_commands
         from nexus_routes import GLOBAL_ONLY
         def command_info(c):

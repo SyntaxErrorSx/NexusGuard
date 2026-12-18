@@ -2622,6 +2622,8 @@ async def status_loop():
         return
     try:
         await rotate_presence(bot, status_loop.current_loop, os.getenv("NEXUS_STREAM_URL", ""))
+        from nexus_owner_voice import refresh as refresh_owner_voice_channels
+        await refresh_owner_voice_channels(bot)
     except Exception as exc:
         # A rejected presence must not interrupt security or other workers.
         print(f"  ⚠️ Presencia NexusGuard: {type(exc).__name__}; se reintentará en el siguiente ciclo.")

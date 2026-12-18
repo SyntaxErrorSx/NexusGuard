@@ -12,12 +12,12 @@ from urllib.error import HTTPError
 
 log = logging.getLogger(__name__)
 TABLE_FILES = {
-    'ng_config': {'ng_community_plus.json','ng_ai_global.json','ng_native_automod.json','ng_owner_defense_logs.json','ng_embed_policy.json','ng_event_studio.json','ng_web_season.json','guild_configs.json','logs/log_channels.json','log_channels.json','admins.json','whitelist.json','bots_permitidos.json','mantenimiento_state.json','ticket_config.json','custom_embeds.json','vip_servers.json','ng_premium_accounts.json','ng_premium_features.json','ng_dashboard_access.json','anuncios_config.json','dominios_permitidos.json','idiomas.json'},
+    'ng_config': {'ng_owner_voice_channels.json','ng_community_plus.json','ng_ai_global.json','ng_native_automod.json','ng_owner_defense_logs.json','ng_embed_policy.json','ng_event_studio.json','ng_web_season.json','guild_configs.json','logs/log_channels.json','log_channels.json','admins.json','whitelist.json','bots_permitidos.json','mantenimiento_state.json','ticket_config.json','custom_embeds.json','vip_servers.json','ng_premium_accounts.json','ng_premium_features.json','ng_dashboard_access.json','anuncios_config.json','dominios_permitidos.json','idiomas.json'},
     'ng_moderation': {'ng_global_bans.json','global_blacklist.json','warns_data.json','warn_export.json','permisos_backup.json','reports_data.json','appeals_data.json','ng_moderation_runtime.json'},
     'ng_community': {'ng_freegames_seen.json','ng_member_card_history.json','ng_dashboard_news.json','faq_data.json','auto_messages.json','alianzas_data.json','perfiles_data.json','reputacion_data.json','trust_data.json','sugerencias_data.json','ng_community_runtime.json','ng_announcements.json','ng_games_count.json','ng_v14_runtime.json','ng_v14_personal.json','ng_v14_gifts.json'},
     'ng_economy': {'xp_data.json','economy_data.json','ng_commerce.json'},
     'ng_backups': {'ng_snapshots.json'},
-    'ng_activity': set(),
+    'ng_activity': {'ng_status_history.json'},
 }
 
 def table_for(name):

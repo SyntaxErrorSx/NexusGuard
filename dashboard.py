@@ -226,7 +226,11 @@ def context():
         except ValueError:pass
     g.owner_image_origins=' '.join(dict.fromkeys(x for x in origins if x))
     g.seasonal_image_origin=seasonal['image_origin']
-    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,owner_extras=owner_extras,commerce_campaign=campaign,is_bot_owner=bool(u and int(u['profile']['id']) in config.OWNER_IDS),can_global_ban=bool(u and __import__('nexus_owner_extras').is_global_ban_operator(int(u['profile']['id']))),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://www.nexusforms.lat')
+    uid=str(u['profile']['id']) if u else ''
+    partner_row=owner_extras.get('partners',{}).get(uid,{}) if uid else {}
+    is_partner=partner_row.get('status')=='approved'
+    is_support_user=bool(u and (int(uid) in config.OWNER_IDS or uid in owner_extras.get('support_ids',[])))
+    return dict(seasonal=seasonal,seasonal_settings=seasonal_settings,owner_extras=owner_extras,commerce_campaign=campaign,is_bot_owner=bool(u and int(uid) in config.OWNER_IDS),is_partner=is_partner,is_support_user=is_support_user,can_global_ban=bool(u and __import__('nexus_owner_extras').is_global_ban_operator(int(uid))),lang=lang,L=local_label,T=local_text,user=u['profile'] if u else None,csrf=u['csrf'] if u else '',invite_url=invite(),support_url='https://discord.gg/XmuCeFAKdy',integrations=INTEGRATIONS, integration_status={k:integration_enabled(k) for _,_,k,_ in INTEGRATIONS}, share_origin='https://www.nexusforms.lat')
 
 @app.before_request
 def limit_request():
@@ -774,10 +778,26 @@ def public_overview():
 
 @app.get('/api/status')
 def status():
-    try:return jsonify(bridge('status'))
+    try:data=bridge('status')
     except HTTPException as exc:
         if exc.code!=503:raise
-        return jsonify(online=False,servers=None,members=None,latency_ms=None,maintenance=True)
+        data=dict(online=False,servers=None,members=None,latency_ms=None,maintenance=True,shards=[],services=[{'name':'Discord Gateway','state':'unavailable'}],uptime_seconds=None,updated=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+    try:
+        from nexus_status_history import record
+        data['incidents']=record(data)
+    except Exception:
+        data['incidents']=[]
+    return jsonify(data)
+
+@app.route('/api/owner-voice-channels',methods=['GET','POST'])
+def owner_voice_channels_api():
+    from nexus_owner_panel import require_owner
+    u=require_user();uid=int(u['profile']['id'])
+    try:require_owner(uid)
+    except PermissionError:abort(403)
+    if request.method=='GET':return jsonify(bridge('owner_voice_channels',uid=uid,payload={'action':'list'}))
+    verify_csrf(u);payload=request.get_json(silent=True) or {};payload['action']='create'
+    return jsonify({'ok':True,**bridge('owner_voice_channels',uid=uid,payload=payload)})
 
 @app.get('/api/commands')
 def commands(): return jsonify(bridge('commands'))
