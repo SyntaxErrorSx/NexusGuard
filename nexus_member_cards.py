@@ -142,6 +142,25 @@ def render_member_card(name, guild, count, kind='welcome', returning=False, cfg=
             pill(bg,958,30,'¿DE NUEVO?' if returning else 'BYE',(244,192,120) if returning else (232,181,181))
     out=io.BytesIO();bg.convert('RGB').save(out,'PNG',compress_level=3);return out.getvalue()
 
+
+def render_animated_member_card(name,guild,count,kind,returning,cfg,avatar,gif_raw):
+    """Composite the same member card over each GIF frame and preserve animation."""
+    try:
+        with Image.open(io.BytesIO(gif_raw)) as src:
+            if getattr(src,'format','')!='GIF' or src.width*src.height>4_000_000:return None
+            frames=[];durations=[];total=0
+            for index in range(min(getattr(src,'n_frames',1),36)):
+                src.seek(index);duration=max(40,min(2000,int(src.info.get('duration',100) or 100)))
+                frame=src.convert('RGB');buf=io.BytesIO();frame.save(buf,'JPEG',quality=88)
+                rendered=render_member_card(name,guild,count,kind,returning,cfg,avatar,buf.getvalue())
+                with Image.open(io.BytesIO(rendered)) as card:frames.append(card.convert('RGB').convert('P',palette=Image.Palette.ADAPTIVE))
+                durations.append(duration);total+=duration
+                if total>=12000:break
+            if len(frames)<2:return None
+            out=io.BytesIO();frames[0].save(out,format='GIF',save_all=True,append_images=frames[1:],duration=durations,loop=0,disposal=2,optimize=False)
+            return out.getvalue()
+    except (OSError,ValueError,EOFError):return None
+
 _PREVIEW_MEDIA = OrderedDict()
 
 async def _preview_media(key, loader):
@@ -171,19 +190,23 @@ def preview_patch(payload):
     if kind not in ('welcome','goodbye','dmwelcome') or type(payload['returning']) is not bool:
         raise ValueError('Tipo de tarjeta inválido.')
     patch=payload['patch']
-    allowed={k for k in CARD_KEYS if k.startswith(kind+'_')} | {kind+'_upload',kind+'_image_url'}
-    if not isinstance(patch,dict) or not set(patch)<=allowed or patch.get(kind+'_card_template') not in TEMPLATES[1:]:
+    allowed={k for k in CARD_KEYS if k.startswith(kind+'_')} | {kind+'_upload',kind+'_image_url',kind+'_gif_enabled'}
+    if not isinstance(patch,dict) or not set(patch)<=allowed or (patch.get(kind+'_card_template') not in TEMPLATES[1:] and patch.get(kind+'_gif_enabled') is not True):
         raise ValueError('Selecciona una plantilla PNG válida.')
     return kind,payload['returning'],validate_patch(patch)
 
 async def make_member_card(member,cfg,kind,preview=False,returning=None):
-    if cfg.get(kind+'_card_template',DEFAULTS[kind+'_card_template']) not in TEMPLATES[1:]:return None
+    if cfg.get(kind+'_card_template',DEFAULTS[kind+'_card_template']) not in TEMPLATES[1:] and not (cfg.get(kind+'_gif_enabled') is True):return None
     try:
-        raw=cfg.get(kind+'_upload');background=None
+        if cfg.get(kind+'_gif_enabled') is True and cfg.get(kind+'_card_template','original')=='original':cfg=dict(cfg,**{kind+'_card_template':'glass'})
+        raw=cfg.get(kind+'_upload');background=None;gif_source=None
         if raw:
             from nexus_embed_studio import validate_upload
             try:background=await asyncio.to_thread(validate_upload,raw)
             except (ValueError,TypeError):LOG.warning('Invalid member card upload guild=%s',member.guild.id)
+        gif_enabled=cfg.get(kind+'_gif_enabled') is True
+        if gif_enabled and background and background.startswith(b'GIF'):
+            gif_source=background
         async def get_avatar():
             if preview:
                 return await _preview_media(('avatar',str(member.display_avatar.url)),lambda:avatar_bytes(member))
@@ -191,26 +214,33 @@ async def make_member_card(member,cfg,kind,preview=False,returning=None):
         async def get_background(url):
             if preview:return await _preview_media(('background',url),lambda:background_bytes(url))
             return await background_bytes(url)
-        if background is None and cfg.get(kind+'_image_url'):
-            avatar,background=await asyncio.gather(get_avatar(),get_background(cfg[kind+'_image_url']))
+        image_url=cfg.get(kind+'_image_url')
+        if gif_enabled and not gif_source and image_url and str(image_url).lower().split('?',1)[0].endswith('.gif'):
+            fetched=await get_background(image_url)
+            if fetched and fetched.startswith(b'GIF'):gif_source=fetched
+        if background is None and image_url:
+            avatar,background=await asyncio.gather(get_avatar(),get_background(image_url))
         else:avatar=await get_avatar()
         if returning is None:
             returning=False
             if kind!='goodbye' and not preview:
                 try:returning=await asyncio.to_thread(is_returning,member.guild.id,member.id)
                 except (OSError,ValueError):LOG.warning('Member history unavailable guild=%s',member.guild.id)
+        if gif_source:
+            animated=await asyncio.wait_for(asyncio.to_thread(render_animated_member_card,member.display_name,member.guild.name,member.guild.member_count,kind,returning,cfg,avatar,gif_source),timeout=15)
+            if animated:return animated
         return await asyncio.wait_for(asyncio.to_thread(render_member_card,member.display_name,member.guild.name,member.guild.member_count,kind,returning,cfg,avatar,background),timeout=10)
     except Exception:LOG.exception('Member card failed guild=%s',member.guild.id);return None
 
 async def send_member_card(channel,member,cfg,kind,embed,message,link_opts,preview=False,returning=None):
     """Return False to preserve the legacy send path when rendering/attachments fail."""
-    if cfg.get(kind+'_card_template',DEFAULTS[kind+'_card_template']) not in TEMPLATES[1:]:return False
+    if cfg.get(kind+'_card_template',DEFAULTS[kind+'_card_template']) not in TEMPLATES[1:] and not cfg.get(kind+'_gif_enabled'):return False
     import discord
     perms=channel.permissions_for(member.guild.me)
     if not perms.attach_files:return False
     raw=await make_member_card(member,cfg,kind,preview,returning=returning)
     if not raw:return False
-    filename='nexus-'+kind+'.png'
+    filename='nexus-'+kind+('.gif' if raw.startswith(b'GIF') else '.png')
     opts=dict(link_opts,allowed_mentions=discord.AllowedMentions.none())
     for use_embed in ([True,False] if cfg.get(kind+'_mode')!='text' and perms.embed_links else [False]):
         attachment=discord.File(io.BytesIO(raw),filename=filename)

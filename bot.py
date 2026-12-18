@@ -3233,6 +3233,10 @@ async def send_standard_welcome(member):
     guild=member.guild
     # ── BIENVENIDA PERSONALIZADA ──────────────────────────
     cfg_welcome = get_guild_cfg(guild.id)
+    try:
+        from nexus_v12 import rank as _nexus_rank
+        if _nexus_rank(bot,guild)<4:cfg_welcome=dict(cfg_welcome,welcome_gif_enabled=False)
+    except Exception:cfg_welcome=dict(cfg_welcome,welcome_gif_enabled=False)
     from nexus_embed_studio import policy,effective_style,apply_style
     from nexus_ui import set_command_style
     set_command_style(bot,guild,"evento bienvenida")
@@ -3277,7 +3281,7 @@ async def send_standard_welcome(member):
             from nexus_welcome_links import button_options
             link_opts=button_options(guild,cfg_welcome,"welcome")
             from nexus_member_cards import send_member_card
-            if not (cfg_welcome.get('welcome_gif_enabled') and str(img_url or '').lower().split('?',1)[0].endswith('.gif')) and await send_member_card(welcome_channel,member,cfg_welcome,"welcome",embed_welcome,welcome_msg,link_opts):return
+            if await send_member_card(welcome_channel,member,cfg_welcome,"welcome",embed_welcome,welcome_msg,link_opts):return
             from nexus_embed_studio import uploaded_banner
             opts=uploaded_banner(embed_welcome,cfg_welcome['welcome_upload']) if cfg_welcome.get('welcome_upload') and welcome_channel.permissions_for(guild.me).attach_files else auto_banner(embed_welcome,guild,kind='welcome',channel=welcome_channel)
             if cfg_welcome.get("welcome_mode")=="text":
@@ -3636,8 +3640,12 @@ async def on_member_remove(member: discord.Member):
     #  👋 MENSAJE DE DESPEDIDA ORIGINAL (INTACTO)
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     cfg_goodbye = get_guild_cfg(guild.id)
+    try:
+        from nexus_v12 import rank as _nexus_rank
+        if _nexus_rank(bot,guild)<4:cfg_goodbye=dict(cfg_goodbye,goodbye_gif_enabled=False)
+    except Exception:cfg_goodbye=dict(cfg_goodbye,goodbye_gif_enabled=False)
     from nexus_embed_studio import policy
-    if policy().get("evento despedida",{}).get("locked"):cfg_goodbye=dict(cfg_goodbye,goodbye_card_template="original")
+    if policy().get("evento despedida",{}).get("locked"):cfg_goodbye=dict(cfg_goodbye,goodbye_gif_enabled=False,goodbye_card_template="original")
     goodbye_channel_id = cfg_goodbye.get("goodbye_channel")
     
     if goodbye_channel_id:
@@ -3665,7 +3673,7 @@ async def on_member_remove(member: discord.Member):
             from nexus_welcome_links import button_options
             link_opts=button_options(guild,cfg_goodbye,"goodbye")
             from nexus_member_cards import send_member_card
-            if cfg_goodbye.get('goodbye_card_template','original')!='original' and not (cfg_goodbye.get('goodbye_gif_enabled') and str(cfg_goodbye.get('goodbye_image_url') or '').lower().split('?',1)[0].endswith('.gif')):
+            if cfg_goodbye.get('goodbye_card_template','original')!='original' or cfg_goodbye.get('goodbye_gif_enabled'):
                 from nexus_embed_studio import event_style
                 from nexus_translation import translate_embed
                 event_style(embed_goodbye,bot,guild,'evento despedida')

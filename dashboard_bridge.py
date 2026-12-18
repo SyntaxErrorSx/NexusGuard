@@ -245,7 +245,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 raise PermissionError('Personalización bloqueada por Nexus Studios.')
             raw=await preview_member_card(member,{**get_cfg(gid),**patch},kind,returning)
             if not raw:raise RuntimeError('No se pudo generar la vista previa.')
-            return {'image':base64.b64encode(raw).decode('ascii')}
+            return {'image':base64.b64encode(raw).decode('ascii'),'mime':'gif' if raw.startswith(b'GIF') else 'png'}
         showcase_allowed=can_publish_community(guild,member,access_level)
         if action=='control_center':
             from nexus_control_center import manage
@@ -556,6 +556,17 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
         from nexus_member_cards import CARD_KEYS
         from nexus_control_center import security_allowed
         if cfg.get('control_trust_only') and any(k.startswith(('anti_','captcha','trap_','audit_log_','link_','invite_','protectuser')) for k in patch) and not security_allowed(member,guild,cfg):raise PermissionError('Configuración reservada a la lista de confianza.')
+        if any(patch.get(k) is True for k in ('welcome_gif_enabled','goodbye_gif_enabled')):
+            from nexus_v12 import rank as nexus_rank
+            if nexus_rank(bot,guild)<4:raise PermissionError('Los GIF animados de bienvenida y despedida requieren Nexus Eternity (nivel 4), personal vinculado o de servidor.')
+            current=get_cfg(gid)
+            for kind in ('welcome','goodbye'):
+                if patch.get(kind+'_gif_enabled') is True:
+                    upload=patch.get(kind+'_upload',current.get(kind+'_upload',''))
+                    url=patch.get(kind+'_image_url',current.get(kind+'_image_url',''))
+                    is_upload_gif=isinstance(upload,str) and upload.startswith('R0lG')
+                    is_url_gif=isinstance(url,str) and url.lower().split('?',1)[0].endswith('.gif')
+                    if not (is_upload_gif or is_url_gif):raise ValueError(f'{kind.title()}: sube un GIF o configura una URL directa terminada en .gif.')
         if policy().get('evento bienvenida',{}).get('locked') and member.id not in __import__('config').OWNER_IDS and set(patch)&({'welcome_title','welcome_message','welcome_mode','welcome_image_url','welcome_upload','welcome_button_label','welcome_button_emoji','welcome_button_channel'} | {k for k in CARD_KEYS if k.startswith('welcome_')}):raise PermissionError('Personalización de bienvenida bloqueada por Nexus Studios.')
         if policy().get('evento despedida',{}).get('locked') and member.id not in __import__('config').OWNER_IDS and set(patch)&{k for k in CARD_KEYS if k.startswith('goodbye_')}:raise PermissionError('Personalización de despedida bloqueada por Nexus Studios.')
         if set(patch)&{'anti_alts_confirmed_ids','anti_alts_review_ids'} and member.id!=guild.owner_id and member.id not in __import__('config').OWNER_IDS:raise PermissionError('Solo el propietario puede confirmar cuentas para baneo.')

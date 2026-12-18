@@ -55,6 +55,8 @@ async def refresh(bot):
         return
     online = bool(bot.is_ready())
     latency = getattr(bot, 'latency', float('nan'))
+    ai = getattr(bot, 'nexus_ai', None)
+    ai_available = bool(ai and getattr(ai, 'enabled', False) and any(getattr(p, 'key', '') and getattr(p, 'model', '') for p in getattr(ai, 'providers', {}).values()))
     ping = round(latency * 1000) if latency == latency and latency >= 0 else None
     live_rows = []
     for row in rows:
@@ -73,7 +75,8 @@ async def refresh(bot):
                 prefix = '🟢'
             else:
                 suffix, prefix = 'Reconectando', '🟠'
-            name = f'{prefix}・{row.get("label", "NexusGuard")} · {suffix}'[:100]
+            ai_suffix = ' · IA disponible' if ai_available else ' · IA no disponible'
+            name = f'{prefix}・{row.get("label", "NexusGuard")} · {suffix}{ai_suffix}'[:100]
             if channel.name != name:
                 await channel.edit(name=name, reason='NexusGuard: actualizar indicador de estado')
         except Exception:

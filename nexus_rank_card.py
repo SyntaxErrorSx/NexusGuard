@@ -69,6 +69,24 @@ def render_card(name, guild, xp, level, lower, upper, pos=None, old=None, accent
     for i,(a,b,label) in enumerate(meta):textfit(d,label,((a+b)//2,313),b-a-16,20,accent if i==1 else (250,250,250),True,'mm')
     out=io.BytesIO();image.convert('RGB').save(out,format='PNG',optimize=True);return out.getvalue()
 
+
+def render_animated_rank_card(name,guild,xp,level,lower,upper,pos,old,accent,avatar,gif_raw,badge='',joined=None):
+    """Render the full rank card, including avatar and XP text, over animated GIF frames."""
+    try:
+        frames=[];durations=[];total=0
+        with Image.open(io.BytesIO(gif_raw)) as src:
+            if getattr(src,'format','')!='GIF' or src.width*src.height>4_000_000:return None
+            for i in range(min(getattr(src,'n_frames',1),36)):
+                src.seek(i);duration=max(40,min(2000,int(src.info.get('duration',100) or 100)))
+                b=io.BytesIO();src.convert('RGB').save(b,'JPEG',quality=88)
+                raw=render_card(name,guild,xp,level,lower,upper,pos,old,accent,avatar,b.getvalue(),badge,joined)
+                with Image.open(io.BytesIO(raw)) as im:frames.append(im.convert('RGB').convert('P',palette=Image.Palette.ADAPTIVE))
+                durations.append(duration);total+=duration
+                if total>=12000:break
+        if len(frames)<2:return None
+        out=io.BytesIO();frames[0].save(out,format='GIF',save_all=True,append_images=frames[1:],duration=durations,loop=0,disposal=2,optimize=False);return out.getvalue()
+    except (OSError,ValueError,EOFError):return None
+
 async def avatar_bytes(member):
     try:
         return await asyncio.wait_for(member.display_avatar.replace(size=256,format='png').read(),timeout=5)
