@@ -5,7 +5,7 @@ from nexus_storage import atomic_json, read_json
 
 FILE='ng_owner_extras.json'
 LOCK=threading.RLock()
-DEFAULT={'theme':'ocean','background_url':'','cards':{},'support_ids':[],'global_ban_ids':[],'premium_ids':[],'partners':{},'tickets':{}}
+DEFAULT={'theme':'ocean','background_url':'','cards':{},'support_ids':[],'global_ban_ids':[],'premium_ids':[],'music_urls':[],'partners':{},'tickets':{}}
 THEMES=('ocean','midnight','violet','emerald','rose','sunset')
 
 def _url(value, optional=True):
@@ -28,6 +28,20 @@ def _ids(value):
         if s not in out:out.append(s)
     return out
 
+def _music_urls(value):
+    if not isinstance(value,list) or len(value)>30: raise ValueError('Añade hasta 30 enlaces de YouTube.')
+    out=[]
+    for raw in value:
+        if not isinstance(raw,str) or len(raw)>2048: raise ValueError('Enlace de música inválido.')
+        raw=raw.strip()
+        if not raw: continue
+        p=urlsplit(raw)
+        host=(p.hostname or '').lower()
+        if p.scheme!='https' or host not in ('youtube.com','www.youtube.com','m.youtube.com','youtu.be','www.youtube-nocookie.com') or p.username or p.password:
+            raise ValueError('Usa enlaces HTTPS de YouTube o youtu.be.')
+        if raw not in out: out.append(raw)
+    return out
+
 def load():
     with LOCK:
         try:
@@ -38,6 +52,7 @@ def load():
             out['background_url']=_url(out.get('background_url',''))
             out['support_ids']=_ids(out.get('support_ids',[]));out['global_ban_ids']=_ids(out.get('global_ban_ids',[]));out['premium_ids']=_ids(out.get('premium_ids',[]))
             out['cards']=out.get('cards',{}) if isinstance(out.get('cards'),dict) else {}
+            out['music_urls']=_music_urls(out.get('music_urls',[]))
             out['partners']=out.get('partners',{}) if isinstance(out.get('partners'),dict) else {}
             out['tickets']=out.get('tickets',{}) if isinstance(out.get('tickets'),dict) else {}
             return out
@@ -54,6 +69,7 @@ def save_settings(payload):
     for k,v in cards.items():
         if not isinstance(k,str) or not re.fullmatch(r'[a-z0-9_-]{1,40}',k):raise ValueError('Clave de tarjeta inválida.')
         d['cards'][k]=_url(v)
+    d['music_urls']=_music_urls(payload.get('music_urls',d.get('music_urls',[])))
     for key in ('support_ids','global_ban_ids','premium_ids'):
         d[key]=_ids(payload.get(key,d[key]))
     with LOCK:atomic_json(FILE,d)
@@ -61,7 +77,7 @@ def save_settings(payload):
 
 def public_settings(d=None):
     d=d or load()
-    return {k:d[k] for k in ('theme','background_url','cards','support_ids','global_ban_ids','premium_ids')}
+    return {k:d[k] for k in ('theme','background_url','cards','support_ids','global_ban_ids','premium_ids','music_urls')}
 
 def _save(d):
     with LOCK:atomic_json(FILE,d)

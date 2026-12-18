@@ -391,6 +391,11 @@ def partners_chat_api():
     try:return jsonify(partner_chat(uid,message=payload.get('message')))
     except (KeyError,ValueError) as exc:abort(400,description=str(exc))
 
+@app.get('/api/site-music')
+def site_music_api():
+    from nexus_owner_extras import load as load_extras
+    return jsonify({'music_urls':load_extras().get('music_urls',[])})
+
 @app.route('/api/owner-extras',methods=['GET','POST'])
 def owner_extras_api():
     from nexus_owner_panel import require_owner
