@@ -1,0 +1,15 @@
+
+/* NexusGuard · product-card visual refinement */
+.ngc-grid{align-items:stretch;gap:1.15rem}
+.ngc-product{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(151,205,255,.26);border-radius:22px;background:linear-gradient(155deg,rgba(28,104,178,.34),rgba(7,28,58,.92) 68%);box-shadow:0 16px 42px rgba(0,8,24,.2);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.ngc-product:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(125,205,255,.9),rgba(255,255,255,.35),transparent);opacity:.8;pointer-events:none}
+.ngc-product:after{content:"";position:absolute;width:220px;height:220px;right:-130px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(65,174,255,.2),transparent 70%);z-index:-1;pointer-events:none}
+.ngc-product:hover{transform:translateY(-5px);border-color:rgba(126,205,255,.58);box-shadow:0 22px 52px rgba(0,8,24,.32),0 0 0 1px rgba(126,205,255,.1)}
+.ngc-product .ngc-bits-banner{border-radius:13px;border:1px solid rgba(180,210,238,.28);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.ngc-product h3{letter-spacing:-.025em}
+.ngc-product li{line-height:1.55}
+.ngc-product .ngc-price strong{letter-spacing:-.04em}
+.ngc-product .ngc-actions .btn{min-height:46px;border-radius:999px}
+.ngc-product.ngc-featured{border-color:rgba(93,190,255,.58);background:linear-gradient(150deg,rgba(21,110,201,.42),rgba(5,25,56,.96) 70%);box-shadow:0 18px 46px rgba(0,55,125,.2)}
+.ngc-product.ngc-featured .ngc-product-top .ngc-symbol{box-shadow:0 0 0 1px rgba(132,208,255,.24),0 0 26px rgba(52,164,255,.22)}
+@media(prefers-reduced-motion:reduce){.ngc-product{transition:none}.ngc-product:hover{transform:none}}
