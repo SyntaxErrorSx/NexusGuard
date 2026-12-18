@@ -15,9 +15,11 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
         if action=='owner_voice_channels':
             import config
             if kw.get('uid') not in config.OWNER_IDS: raise PermissionError('Solo el propietario del bot.')
-            from nexus_owner_voice import list_channels, create_channel
+            from nexus_owner_voice import list_channels, create_channel, refresh
             payload=kw.get('payload') or {}
-            if payload.get('action')=='list': return {'channels':list_channels()}
+            if payload.get('action')=='list':
+                await refresh(bot)
+                return {'channels':list_channels()}
             if payload.get('action')=='create': return {'channel':await create_channel(bot,kw['uid'],payload.get('guild_id'),payload.get('label'))}
             raise ValueError('Acción de canal de voz inválida.')
         if action=='owner_partner_approve':

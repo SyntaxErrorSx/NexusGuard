@@ -331,6 +331,11 @@ def payment_support():
     require_user()
     return render_template('pagos_soporte.html')
 
+@app.get('/tickets')
+def web_tickets_page():
+    require_user()
+    return render_template('tickets.html')
+
 @app.route('/api/payments',methods=['GET','POST'])
 def payments_api():
     u=require_user()
@@ -426,7 +431,8 @@ def web_tickets_api():
         rows=load_extras().get('tickets',{})
         from nexus_owner_extras import is_support
         owner=is_support(uid)
-        return jsonify({'tickets':list(rows.values()) if owner else [r for r in rows.values() if r.get('user_id')==str(uid)]})
+        visible=list(rows.values()) if owner else [r for r in rows.values() if r.get('user_id')==str(uid)]
+        return jsonify({'tickets':[r for r in visible if owner or r.get('status')!='deleted']})
     verify_csrf(u);p=request.get_json(silent=True) or {}
     try:return jsonify({'ok':True,'ticket':create_ticket(uid,u['profile'],p)})
     except ValueError as exc:abort(400,description=str(exc))
@@ -442,6 +448,18 @@ def web_ticket_messages_api(ticket_id):
     verify_csrf(u);p=request.get_json(silent=True) or {}
     try:return jsonify(ticket_message(uid,ticket_id,p.get('message',''),owner=owner))
     except (KeyError,ValueError,PermissionError) as exc:abort(400,description=str(exc))
+
+@app.route('/api/web-tickets/<ticket_id>',methods=['PATCH','DELETE'])
+def web_ticket_manage_api(ticket_id):
+    u=require_user();uid=int(u['profile']['id'])
+    from nexus_owner_extras import is_support,edit_ticket,delete_ticket
+    owner=is_support(uid);verify_csrf(u)
+    try:
+        if request.method=='PATCH': return jsonify({'ok':True,'ticket':edit_ticket(uid,ticket_id,request.get_json(silent=True) or {},owner=owner)})
+        return jsonify(delete_ticket(uid,ticket_id,owner=owner))
+    except KeyError: abort(404)
+    except PermissionError: abort(403)
+    except ValueError as exc: abort(400,description=str(exc))
 
 @app.get('/dashboard/commerce')
 def commerce_admin():

@@ -114,6 +114,30 @@ def ticket_message(uid,ticket_id,message,owner=False):
     row['messages'].append({'from':'owner' if owner else 'user','text':msg,'at':__import__('time').time()});row['messages']=row['messages'][-100:];_save(d);return row
 
 
+
+def edit_ticket(uid,ticket_id,payload,owner=False):
+    if not isinstance(payload,dict): raise ValueError('Edición inválida.')
+    d=load(); row=d['tickets'].get(str(ticket_id))
+    if not row: raise KeyError('Ticket no encontrado.')
+    if not owner and row.get('user_id')!=str(uid): raise PermissionError()
+    if row.get('status')=='deleted': raise ValueError('El ticket ya fue eliminado.')
+    subject=str(payload.get('subject',row.get('subject',''))).strip()[:100]
+    body=str(payload.get('body','')).strip()[:1500]
+    if len(subject)<4: raise ValueError('El asunto debe tener al menos 4 caracteres.')
+    if body:
+        msgs=row.setdefault('messages',[])
+        if not msgs or msgs[0].get('from')!='user': raise ValueError('No se puede editar el mensaje inicial.')
+        msgs[0]['text']=body; msgs[0]['edited']=True
+    row['subject']=subject; row['updated']=__import__('time').time(); _save(d); return row
+
+def delete_ticket(uid,ticket_id,owner=False):
+    d=load(); row=d['tickets'].get(str(ticket_id))
+    if not row: raise KeyError('Ticket no encontrado.')
+    if not owner and row.get('user_id')!=str(uid): raise PermissionError()
+    # Soft-delete preserves the audit trail for support staff.
+    row['status']='deleted'; row['deleted_at']=__import__('time').time(); row['deleted_by']=str(uid)
+    _save(d); return {'ok':True,'id':str(ticket_id)}
+
 def is_support(uid):
     import config
     return int(uid) in config.OWNER_IDS or str(uid) in load().get('support_ids',[])

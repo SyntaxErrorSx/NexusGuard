@@ -56,12 +56,18 @@ async def refresh(bot):
     online = bool(bot.is_ready())
     latency = getattr(bot, 'latency', float('nan'))
     ping = round(latency * 1000) if latency == latency and latency >= 0 else None
+    live_rows = []
     for row in rows:
         try:
             guild = bot.get_guild(int(row['guild_id']))
             channel = guild.get_channel(int(row['channel_id'])) if guild else None
             if channel is None:
+                # Keep entries only while the bot is temporarily disconnected from
+                # a guild; if the guild is cached, a missing channel means deleted.
+                if guild is None:
+                    live_rows.append(row)
                 continue
+            live_rows.append(row)
             if online:
                 suffix = f'Online · {ping}ms' if ping is not None else 'Online'
                 prefix = '🟢'
@@ -71,5 +77,8 @@ async def refresh(bot):
             if channel.name != name:
                 await channel.edit(name=name, reason='NexusGuard: actualizar indicador de estado')
         except Exception:
-            # A missing channel or transient Discord error must never stop bot workers.
+            # A transient Discord error must never stop bot workers.
+            live_rows.append(row)
             continue
+    if len(live_rows) != len(rows):
+        atomic_json(FILE, live_rows)
