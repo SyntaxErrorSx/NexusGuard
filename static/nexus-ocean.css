@@ -101,7 +101,7 @@ html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean :is(.ngp-or
 
 html:not([data-ng-theme=light]):not([data-ng-theme=black]) .ng-ocean .ngc-product,
 html[data-ng-theme=light] .ng-ocean .ngc-product,
-html[data-ng-theme=black] .ng-ocean .ngc-product{background-image:linear-gradient(145deg,#102d4ddd,#07172def),var(--ngc-card-bg,none)!important;background-position:center;background-size:cover;background-repeat:no-repeat}
+html[data-ng-theme=black] .ng-ocean .ngc-product{background-image:var(--ngc-card-bg,none)!important;background-position:center;background-size:cover;background-repeat:no-repeat}
 .ng-ocean .ngc-product-top{margin-bottom:0}
 .ng-ocean .ngc-product .ngc-bits-banner{position:static;inset:auto;z-index:auto;flex:0 1 110px;width:100%;height:44px;max-width:110px;aspect-ratio:auto;object-fit:contain;border:0;border-radius:8px;opacity:1;background:transparent;transition:none;transform:none}
 .ng-ocean .ngc-product:hover .ngc-bits-banner{opacity:1;transform:none}
