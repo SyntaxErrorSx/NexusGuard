@@ -25,14 +25,14 @@
 @media(prefers-reduced-motion:reduce){.ngc-product.ngc-tilt-card{transition:none;transform:none}}
 
 /* Owner Studio: la imagen elegida se aplica a toda la tarjeta; el GIF del producto queda visible en el encabezado. */
-.ngc-product{isolation:isolate;position:relative;overflow:hidden;min-height:490px;padding:24px;background:linear-gradient(145deg,#102d4ddd,#07172deF)!important;border-color:#79bfff50;box-shadow:0 18px 45px #00152c60,inset 0 1px #ffffff20}
-.ngc-product .ngc-card-background{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border:0;border-radius:0;opacity:.52;pointer-events:none}
-.ngc-product:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#06182b55 0%,#06182bbd 48%,#06182bf2 100%)}
-.ngc-product .ngc-bits-banner{position:relative;inset:auto;z-index:1;display:block;flex:0 0 auto;width:100%;height:clamp(155px,17vw,205px);max-width:none;aspect-ratio:1.45;object-fit:cover;object-position:center;border:1px solid #8acaff45;border-radius:13px;opacity:1;background:#07172d;box-shadow:0 8px 24px #0005;transition:transform .35s,filter .3s}
+.ngc-product{isolation:isolate;position:relative;overflow:hidden;min-height:490px;padding:24px;background:linear-gradient(145deg,#17191bcc,#090b0ed9)!important;border-color:#a99b7548;box-shadow:0 18px 45px #0008,inset 0 1px #ffffff20}
+.ngc-product .ngc-card-background{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border:0;border-radius:0;opacity:.88;pointer-events:none}
+.ngc-product:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#08090a30 0%,#08090a65 44%,#08090ad9 100%)}
+.ngc-product .ngc-bits-banner{position:relative;inset:auto;z-index:1;display:block;flex:0 0 auto;width:100%;height:clamp(190px,21vw,250px);max-width:none;aspect-ratio:1.45;object-fit:cover;object-position:center;border:1px solid #d6c69b55;border-radius:13px;opacity:1;background:#101113;box-shadow:0 8px 24px #0008;transition:transform .35s,filter .3s}
 .ngc-product:hover .ngc-bits-banner{transform:scale(1.015);filter:brightness(1.08)}
 .ngc-product>*:not(.ngc-card-background){position:relative;z-index:1}
 .ngc-product-top{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:9px;margin-bottom:4px}
-.ngc-product-top .ngc-bits-banner{grid-column:1/-1;grid-row:1;width:100%;height:clamp(155px,17vw,205px)}
+.ngc-product-top .ngc-bits-banner{grid-column:1/-1;grid-row:1;width:100%;height:clamp(190px,21vw,250px);max-height:250px;min-width:0}
 .ngc-product-top .ngc-symbol{grid-column:1;grid-row:2}
 .ngc-product-top .ngc-discount{grid-column:3;grid-row:2}
 .ngc-product h3{font-size:clamp(1.35rem,2.4vw,1.75rem);text-shadow:0 2px 15px #000}
@@ -49,3 +49,6 @@
 /* Product animation artwork: larger canvas while preserving the original ratio. */
 .ngc-product .ngc-bits-banner,.ngc-product-top .ngc-bits-banner{height:clamp(220px,25vw,290px);aspect-ratio:1.35;object-fit:contain;background:rgba(3,12,24,.48);}
 @media(max-width:760px){.ngc-product .ngc-bits-banner,.ngc-product-top .ngc-bits-banner{height:clamp(190px,54vw,245px)}}
+
+/* Nexus Commerce: larger product artwork and neutral card backgrounds. */
+.ngc-product{background-color:#101113!important}.ngc-product-top{min-width:0}.ngc-product .ngc-card-background{object-fit:cover}@media(max-width:760px){.ngc-product-top .ngc-bits-banner{height:clamp(175px,45vw,225px);max-height:225px}}

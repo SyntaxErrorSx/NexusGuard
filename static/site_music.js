@@ -57,7 +57,7 @@ function loadApi(){
  if(apiLoading)return;apiLoading=true;
  window.onYouTubeIframeAPIReady=()=>{apiReady=true;createPlayer();};
  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
- script.onerror=()=>{apiLoading=false;if(hint)hint.textContent='No se pudo cargar YouTube. Revisa bloqueadores o conexión.';};
+ script.onerror=()=>{apiLoading=false;if(hint)hint.textContent='El navegador bloqueó la API de YouTube. Revisa la política CSP (script-src) o bloqueadores.';};
  document.head.appendChild(script);
 }
 function playCurrent(){
