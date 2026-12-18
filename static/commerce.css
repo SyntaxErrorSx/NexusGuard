@@ -23,3 +23,7 @@
 .ngc-product.ngc-tilt-card{transition:border-color .2s;will-change:auto}
 .ngc-product.ngc-tilt-card:hover{transform:none}
 @media(prefers-reduced-motion:reduce){.ngc-product.ngc-tilt-card{transition:none;transform:none}}
+
+/* Owner Studio artwork is a true card background: copy and prices stay readable above GIFs. */
+.ngc-product{isolation:isolate;overflow:hidden;min-height:490px;padding:24px;background:linear-gradient(145deg,#102d4ddd,#07172deF)!important;border-color:#79bfff50;box-shadow:0 18px 45px #00152c60,inset 0 1px #ffffff20}.ngc-product:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06182b22 0%,#06182b99 42%,#06182bf2 100%)}.ngc-product .ngc-bits-banner{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;opacity:.78;background:#07172d;transition:transform .45s,opacity .3s}.ngc-product:hover .ngc-bits-banner{transform:scale(1.045);opacity:.9}.ngc-product>*:not(.ngc-bits-banner){position:relative;z-index:1}.ngc-product-top{margin-bottom:auto}.ngc-product h3{font-size:clamp(1.35rem,2.4vw,1.75rem);text-shadow:0 2px 15px #000}.ngc-product ul{line-height:1.65;text-shadow:0 1px 10px #000}.ngc-price{padding-top:10px}.ngc-product .ngc-actions{margin-top:12px}.ngc-product .ngc-actions>.btn{min-height:48px}.ngc-product .ngc-symbol{background:#071a31c9;border-color:#8acaff66;color:#bde7ff;backdrop-filter:blur(10px)}
+@media(max-width:760px){.ngc-product{min-height:450px;padding:18px}}
