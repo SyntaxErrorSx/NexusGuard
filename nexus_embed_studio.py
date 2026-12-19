@@ -17,8 +17,10 @@ def assets_for(bot,guild):
     for e in [*getattr(guild,'emojis',()),*getattr(bot,'brand_emojis',())]:
         if not usable_emoji(e): continue
         emojis[str(e.id)]={'id':str(e.id),'name':e.name,'animated':bool(e.animated),'markup':str(e),'url':str(e.url)}
+    # Show animated emojis first in the dashboard picker, matching bot defaults.
+    emoji_rows=sorted(emojis.values(),key=lambda row:(not row['animated'],row['name'].casefold()))
     stickers={str(s.id):{'id':str(s.id),'name':s.name,'url':str(s.url),'format':s.format.name} for s in getattr(guild,'stickers',()) if getattr(s,'available',True)}
-    return list(emojis.values()),list(stickers.values())
+    return emoji_rows,list(stickers.values())
 
 def validate_style(data,emojis,stickers):
     if not isinstance(data,dict) or set(data)-{'title','note','footer','color','emoji','sticker','banner','banner_url','banner_upload'}: raise ValueError('Estilo inválido.')
@@ -73,9 +75,17 @@ def apply_style(embed,bot,guild,path,style):
     except AttributeError:pass
     emojis,stickers=assets_for(bot,guild)
     marker=next((x['markup'] for x in emojis if x['id']==style.get('emoji')), '')
+    old=embed.title or ''
+    # A selected dashboard emoji replaces the automatic category emoji instead
+    # of stacking two icons at the start of every customized embed.
+    if marker:
+        if getattr(embed,'_nexus_auto_emoji_prefix',False):
+            old=re.sub(r'^\s*<a?:[A-Za-z0-9_]{2,32}:\d{17,22}>\s*', '', old)
+        else:
+            old=re.sub(r'^\s*(?:✅|❌|🛡️|🎵|⏳|⚠️|🎫|🎉|⚙️|✦|★|☆|⭐)\s*(?:·\s*)?', '', old)
     prefix=' · '.join(x for x in (marker,style.get('title','')) if x)
     if prefix:
-        old=embed.title or ''; new=(prefix+' · '+old if old else prefix)
+        new=(prefix+' · '+old if old else prefix)
         if len(new)<=256 and len(embed)+len(new)-len(old)<=6000: embed.title=new
     if isinstance(style.get('color'),str) and re.fullmatch(r'#[0-9a-fA-F]{6}',style['color']): embed.color=int(style['color'][1:],16)
     if style.get('note'):
@@ -120,6 +130,18 @@ def event_style(embed,bot,guild,path,studio_path=None):
     local=getattr(bot,'embed_config',lambda _:{})(guild.id).get('embed_styles',{}).get(path,{})
     style,source=effective_style(bot,guild,path,local)
     apply_style(embed,bot,source,path,style)
+    if embed.title:
+        # Gateway/event embeds use discord.Embed directly, so give them the same
+        # animated defaults as command embeds and retain manual studio overrides.
+        try:
+            from nexus_ui import set_style_context,format_embed_title,apply_default_branding
+            set_style_context(bot,source or guild)
+            if not style.get('emoji'):
+                key={'evento bienvenida':'community','evento bitácora':'staff','evento defensa global':'shield','evento defensa':'shield','evento llegada bot':'community','evento llegada nexus':'community','evento avisos':'alert','evento automod':'shield','evento despedida':'community','evento niveles':'star','evento votos':'star','evento social':'community','evento verificación':'success'}.get(path,'star')
+                embed.title=format_embed_title(embed.title,key)
+            apply_default_branding(embed)
+        except Exception:
+            pass
     if style.get('banner_url') and not embed.image.url:embed.set_image(url=style['banner_url'])
     elif style.get('banner') in BANNERS and not embed.image.url:embed.set_image(url='https://www.nexusforms.lat/studio/banner/'+style['banner'])
     if path not in {'evento votos','evento niveles'}:

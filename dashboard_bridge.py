@@ -414,9 +414,10 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
                 invalidate(gid)
                 return dict(studio_snapshot(),saved=True,cloud_pending=bool(getattr(bot.storage,'enabled',False)))
             # Publication is separate from command responses: actual stickers only on regular messages.
-            from nexus_ui import banner
+            from nexus_ui import banner,set_style_context,apply_default_branding
             from nexus_embed_studio import apply_style
             from nexus_ui import NexusEmbed
+            set_style_context(bot,guild)
             payload=kw.get('payload')
             if not isinstance(payload,dict) or set(payload)!={'channel','title','body','style'}: raise ValueError('Publicación inválida.')
             title,body=payload['title'],payload['body']
@@ -431,6 +432,7 @@ def make_handler(bot,get_cfg,all_cfg,filename,invalidate,persist,audit=None):
             # No dynamic command context here; preserve plain user-authored Markdown.
             e.title=title; e.description=body
             e.set_author(name='NEXUSGUARD / EMBED STUDIO')
+            apply_default_branding(e)
             apply_style(e,bot,guild,'custom',dict(style,sticker=''))
             options=banner(e,style['banner']) if style.get('banner') and not (style.get('banner_upload') or style.get('banner_url')) else {}
             if style.get('banner_upload'):

@@ -37,24 +37,109 @@ def command_style(embed,guild):
     return style
 ASSETS = Path(__file__).resolve().parent / 'assets'
 COLORS = {0x3498db:0x6574F7,0x2ecc71:0x20C997,0xe74c3c:0xEF5675,0xf39c12:0xF4B860,0x95a5a6:0x8293AE,0x8b0000:0x7856D9,0x5865f2:0x7270F5}
-EMOJIS = {'shield': ('nexus_shield','shield','guard','security'), 'success': ('nexus_success','success','check','verified'), 'error': ('nexus_error','error','cross'), 'music': ('nexus_music','music','equalizer'), 'loading': ('nexus_loading','loading','spinner'), 'star': ('nexus_star','star','sparkles'), 'staff': ('nexus_staff','staff','moderation'), 'ticket': ('nexus_ticket','ticket','support'), 'alert': ('nexus_alert','alert','warning'), 'community': ('nexus_community','community','gift'), 'system': ('nexus_system','system','settings'), 'ai': ('nexus_ai','ai','sparkles')}
-FALLBACK = {'shield':'🛡️','success':'✅','error':'❌','music':'🎵','loading':'⏳','star':'✦','staff':'🛡️','ticket':'🎫','alert':'⚠️','community':'🎉','system':'⚙️','ai':'✦'}
+EMOJIS = {
+    'shield': ('nexus_shield','shield','guard','security','protection','secure','antiraid','antinuke','defense'),
+    'success': ('nexus_success','success','check','verified','checkmark','approved','valid','done','correct'),
+    'error': ('nexus_error','error','cross','danger','failed','denied','wrong','blocked'),
+    'music': ('nexus_music','music','equalizer','audio','sound','wave','song'),
+    'loading': ('nexus_loading','loading','spinner','working','process','hourglass'),
+    'star': ('nexus_star','star','sparkles','shiny','sparkle','premium'),
+    'staff': ('nexus_staff','staff','moderation','admin','mod','owner','police'),
+    'ticket': ('nexus_ticket','ticket','support','helpdesk','report','appeal'),
+    'alert': ('nexus_alert','alert','warning','attention','notice','caution'),
+    'community': ('nexus_community','community','gift','event','welcome','users','people'),
+    'system': ('nexus_system','system','settings','config','gear','terminal','maintenance'),
+    'ai': ('nexus_ai','ai','artificial_intelligence','brain','robot','bot'),
+}
+# Unicode is only a last resort when neither server nor application emojis are available.
+FALLBACK = {'shield':'◈','success':'✧','error':'◆','music':'♫','loading':'◌','star':'✦','staff':'♛','ticket':'▣','alert':'⟡','community':'✿','system':'⌘','ai':'⌬'}
+
+
+def _emoji_items(bot, guild):
+    result=[]; seen=set()
+    for item in [*(getattr(guild,'emojis',()) or ()),*(getattr(bot,'brand_emojis',()) or ())]:
+        try:
+            if not usable_emoji(item) or str(item.id) in seen: continue
+            seen.add(str(item.id)); result.append(item)
+        except (AttributeError,TypeError):
+            continue
+    return result
+
+
+def _name_matches(item, aliases):
+    name=str(getattr(item,'name','')).casefold().replace('-', '_')
+    if name in aliases: return True
+    return any(len(alias)>=5 and (name.startswith(alias+'_') or name.endswith('_'+alias)) for alias in aliases)
+
 
 def set_style_context(bot, guild):
-    picked = {}
-    items = list(getattr(guild,'emojis',()) or ()) + list(getattr(bot,'brand_emojis',()) or ())
-    for key, names in EMOJIS.items():
-        configured = os.getenv('NEXUS_EMOJI_'+key.upper(),'').strip()
-        # Explicit Discord emoji syntax, or an ID/name resolved from the bot/server.
+    # Match semantic emoji names first, then use other available animated
+    # server/application emojis before falling back to decorative symbols.
+    picked={}; items=_emoji_items(bot,guild); used=set()
+    animated=[e for e in items if getattr(e,'animated',False)]
+    static=[e for e in items if not getattr(e,'animated',False)]
+    fallback_pool=animated or static
+    fallback_cursor=0
+    for key,names in EMOJIS.items():
+        configured=os.getenv('NEXUS_EMOJI_'+key.upper(),'').strip()
         if re.fullmatch(r'<a?:[A-Za-z0-9_]{2,32}:\d{17,22}>',configured):
             picked[key]=configured; continue
-        valid = [e for e in items if usable_emoji(e) and (str(e.id)==configured or e.name.lower() in ((configured.lower(),) if configured else names))]
-        valid.sort(key=lambda e: not e.animated)
-        if valid: picked[key]=str(valid[0])
+        if configured:
+            valid=[e for e in items if str(e.id)==configured] if configured.isdigit() else [e for e in items if str(getattr(e,'name','')).casefold()==configured.casefold()]
+        else:
+            valid=[e for e in items if _name_matches(e,set(names))]
+        valid.sort(key=lambda e:(not bool(getattr(e,'animated',False)),str(getattr(e,'name','')).casefold()))
+        chosen=valid[0] if valid else None
+        if chosen is None and fallback_pool:
+            remaining=[e for e in fallback_pool if str(e.id) not in used]
+            pool=remaining or fallback_pool
+            chosen=pool[fallback_cursor % len(pool)]
+            fallback_cursor+=1
+        if chosen is not None:
+            picked[key]=str(chosen); used.add(str(chosen.id))
     STYLE.set(picked)
+
 
 def emoji(key):
     return STYLE.get().get(key,FALLBACK.get(key,'✦'))
+
+
+_TITLE_EMOJI_KEYS={'maintenance':'system','support':'ticket','security':'shield','staff':'staff','community':'community','music':'music','welcome':'community','help':'star','ai':'ai','web':'star','coins':'star','premium':'star','enabled_v12':'success','disabled_v12':'alert','antilinks_v12':'shield','antiinvite_v12':'shield'}
+_LEGACY_MARKER_KEYS={'✅':'success','❌':'error','🛡️':'shield','🎵':'music','⏳':'loading','⚠️':'alert','🎫':'ticket','🎉':'community','⚙️':'system','✦':'star','★':'star','☆':'star','⭐':'star'}
+_LEGACY_MARKER_KEYS.update({value:key for key,value in FALLBACK.items()})
+_LEGACY_TITLE_MARKERS=tuple(_LEGACY_MARKER_KEYS)
+
+
+def format_embed_title(title, key=None):
+    if not isinstance(title,str) or not title.strip(): return title
+    value=title.strip()
+    if re.match(r'^<a?:[A-Za-z0-9_]{2,32}:\d{17,22}>',value): return value[:256]
+    marker_key=key
+    for symbol in sorted(_LEGACY_TITLE_MARKERS,key=len,reverse=True):
+        if value.startswith(symbol):
+            value=value[len(symbol):].lstrip(' ·:—-')
+            if marker_key is None and symbol!='✦':
+                marker_key=_LEGACY_MARKER_KEYS[symbol]
+            break
+    if not value: value='NexusGuard'
+    if marker_key is None:
+        marker_key=_TITLE_EMOJI_KEYS.get(title_kind(value),'star')
+    marker=emoji(marker_key)
+    return (marker+' '+value)[:256] if marker else value[:256]
+
+def apply_default_branding(embed):
+    # Apply animated brand emoji conversion to any Discord embed instance.
+    if not isinstance(embed,discord.Embed): return embed
+    if isinstance(getattr(embed,'title',None),str) and embed.title:
+        embed.title=format_embed_title(embed.title)
+    if isinstance(getattr(embed,'description',None),str):
+        embed.description=style_text(embed.description)
+    for index,field in enumerate(getattr(embed,'fields',())):
+        name=style_text(field.name); value=style_text(field.value)
+        if name!=field.name or value!=field.value:
+            embed.set_field_at(index,name=name,value=value,inline=field.inline)
+    return embed
+
 
 def style_text(text):
     if not isinstance(text,str): return text
@@ -93,7 +178,7 @@ def title_kind(title):
     if 'anti-invite' in t or 'antiinvite' in t or 'invitación bloqueada' in t:return 'antiinvite_v12'
     if re.search(r'\b(?:desactivad[oa]s?|inactiv[oa]s?|disabled|off)\b',t): return 'disabled_v12'
     if re.search(r'\b(?:activad[oa]s?|activ[oa]s?|enabled|on)\b',t): return 'enabled_v12'
-    for kind, words in [('maintenance',('mantenimiento','diagnóstico','backup','snapshot')),('support',('ticket','apelación','reporte','soporte')),('security',('raid','nuke','scam','captcha','protección','blacklist','whitelist','verificación')),('staff',('bane','expul','sanción','warn','advertencia','moderación','timeout','silenci','staff')),('community',('anuncio','sorteo','votación','sugerencia','alianza','faq','preguntas frecuentes','nivel','perfil','reputación')),('music',('nexus music','reproduciendo','canción','cola musical','reproductor','volumen')),('welcome',('bienvenido','bienvenida')),('help',('comandos','ayuda'))]:
+    for kind, words in [('maintenance',('mantenimiento','diagnóstico','backup','snapshot')),('support',('ticket','apelación','reporte','soporte')),('security',('raid','nuke','scam','captcha','protección','blacklist','whitelist','verificación','acceso restringido','permiso')),('staff',('bane','expul','sanción','warn','advertencia','moderación','timeout','silenci','staff')),('community',('anuncio','sorteo','votación','sugerencia','alianza','faq','preguntas frecuentes','nivel','perfil','reputación')),('music',('nexus music','reproduciendo','canción','cola musical','reproductor','volumen')),('welcome',('bienvenido','bienvenida')),('help',('comandos','ayuda'))]:
         if any(word in t for word in words): return kind
     for kind, words in [('ai',('nexus ai','ia no disponible','estado de nexus ai','motor de ia','contexto limpiado')),('web',('webs oficiales','enlaces del proyecto','portal web','sitios oficiales'))]:
         if any(word in t for word in words): return kind
@@ -109,9 +194,12 @@ class NexusEmbed(discord.Embed):
             kwargs.pop('colour',None); kwargs['color']=COLORS.get(color,color)
         elif color is None: kwargs['color']=0xD4AF60
         kwargs.setdefault('timestamp',datetime.now(timezone.utc))
-        if isinstance(kwargs.get('title'),str): kwargs['title']=kwargs['title'].replace('**','').strip()[:256]
+        if isinstance(kwargs.get('title'),str):
+            clean_title=kwargs['title'].replace('**','').strip()
+            kwargs['title']=format_embed_title(clean_title)
         if 'description' in kwargs and isinstance(kwargs['description'],str): kwargs['description']=style_text(kwargs['description'])[:4096]
         super().__init__(**kwargs)
+        self._nexus_auto_emoji_prefix=isinstance(kwargs.get('title'),str) and bool(kwargs['title'])
         self.set_footer(text='NEXUSGUARD  /  Nexus Studios')
         self.set_author(name='NEXUSGUARD  /  '+CATEGORY_NAMES.get(title_kind(self.title),'SYSTEM'))
     def to_dict(self):
@@ -218,6 +306,10 @@ async def send_access_denied(interaction,description='No tienes permiso para eje
 async def themed_interaction_send(interaction, *args, followup=False, **kwargs):
     """Opt-in styling for direct slash responses. Never change visibility or payload semantics."""
     e=kwargs.get('embed')
+    if interaction.guild:
+        set_style_context(interaction.client,interaction.guild)
+        if e is not None:apply_default_branding(e)
+        for item in kwargs.get('embeds') or ():apply_default_branding(item)
     if isinstance(e,NexusEmbed) and interaction.guild:
         set_command_style(interaction.client,interaction.guild,getattr(interaction.command,'qualified_name',''))
         style=command_style(e,interaction.guild)
@@ -228,6 +320,8 @@ async def themed_interaction_send(interaction, *args, followup=False, **kwargs):
         cfg=getattr(interaction.client,'v12_get_cfg',lambda _:{})(interaction.guild.id)
         if e is not None:await translate_embed(e,cfg)
         for item in kwargs.get('embeds') or ():await translate_embed(item,cfg)
+        if e is not None:apply_default_branding(e)
+        for item in kwargs.get('embeds') or ():apply_default_branding(item)
         lang=cfg.get('control_lang','es');mode=cfg.get('control_translation','normal')
         if lang!='es':
             if args and isinstance(args[0],str):args=(lookup(lang,args[0],mode),*args[1:])
@@ -244,6 +338,8 @@ class NexusContext(commands.Context):
             cfg=getattr(self.bot,'v12_get_cfg',lambda _:{})(self.guild.id)
             if e is not None:await translate_embed(e,cfg)
             for item in kwargs.get('embeds') or ():await translate_embed(item,cfg)
+            if e is not None:apply_default_branding(e)
+            for item in kwargs.get('embeds') or ():apply_default_branding(item)
             if cfg.get('control_lang','es')!='es':
                 if args and isinstance(args[0],str):args=(lookup(cfg['control_lang'],args[0],cfg.get('control_translation','normal')), *args[1:])
                 elif isinstance(kwargs.get('content'),str):kwargs['content']=lookup(cfg['control_lang'],kwargs['content'],cfg.get('control_translation','normal'))
@@ -534,7 +630,7 @@ class EmbedModal(discord.ui.Modal,title='Nexus Studio · Crear embed'):
             return await i.response.send_message('No tienes permiso.',ephemeral=True)
         try: color=int((self.tint.value or '#7270F5').lstrip('#'),16); assert 0<=color<=0xFFFFFF
         except (ValueError,AssertionError): return await i.response.send_message('Color inválido.',ephemeral=True)
-        e=discord.Embed(title=self.heading.value,description=self.body.value,color=color,timestamp=datetime.now(timezone.utc)); e.set_footer(text='NEXUSGUARD • Studio')
+        e=NexusEmbed(title=self.heading.value,description=self.body.value,color=color,timestamp=datetime.now(timezone.utc)); e.set_footer(text='NEXUSGUARD • Studio')
         if self.image_url.value:
             if not self.image_url.value.startswith('https://'): return await i.response.send_message('La imagen necesita una URL HTTPS.',ephemeral=True)
             e.set_image(url=self.image_url.value)
