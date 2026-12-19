@@ -4,12 +4,19 @@ from types import SimpleNamespace as O
 from unittest.mock import AsyncMock, patch
 import discord
 from nexus_privacy import staff_allowed, private_info, public_command, global_data
-from nexus_ui import NexusEmbed, NexusTree, set_command_style, auto_banner
+from nexus_ui import NexusEmbed, NexusTree, set_command_style, set_style_context, emoji, auto_banner
 from nexus_embed_studio import validate_style, apply_style, assets_for
 from dashboard_bridge import make_handler
 
 GID=123456789012345678
 UID=223456789012345678
+
+class FakeEmoji:
+    def __init__(self,id,name='gold',animated=True):
+        self.id=id;self.name=name;self.animated=animated;self.available=True
+        self.url=f'https://cdn.discordapp.com/emojis/{id}.gif' if animated else f'https://cdn.discordapp.com/emojis/{id}.png'
+    def is_usable(self):return True
+    def __str__(self):return f'<{"a" if self.animated else ""}:{self.name}:{self.id}>'
 
 def member(uid=UID,admin=False,manage=False):
     return O(id=uid,guild_permissions=O(administrator=admin,manage_guild=manage))
@@ -18,7 +25,7 @@ def fixture(admin=True):
     user=member(admin=admin,manage=True)
     perms=O(view_channel=True,send_messages=True,embed_links=True,attach_files=True)
     channel=O(id=323456789012345678,name='general',permissions_for=lambda _:perms,send=AsyncMock(return_value=O(jump_url='https://discord.com/channels/123/456/789')))
-    e=O(id=423456789012345678,name='gold',animated=True,available=True,url='https://cdn.discordapp.com/emojis/423456789012345678.gif',is_usable=lambda:True)
+    e=FakeEmoji(423456789012345678)
     st=O(id=523456789012345678,name='shield',available=True,format=O(name='png'),url='https://media.discordapp.net/stickers/523456789012345678.png')
     guild=O(id=GID,owner_id=99,emojis=[e],stickers=[st],fetch_member=AsyncMock(return_value=user),me=O(),text_channels=[channel],name='Test',member_count=7,icon=None)
     return guild,user,channel
@@ -49,9 +56,10 @@ class PrivacyTests(unittest.IsolatedAsyncioTestCase):
     def test_style_preserves_fields_and_image(self):
         g,_,_=fixture();bot=O(brand_emojis=[]);em,st=assets_for(bot,g)
         style=validate_style({'title':'Mi comunidad','note':'Texto','color':'#aa8833','sticker':st[0]['id'],'banner':'help'},em,st)
+        set_style_context(bot,g)
         e=NexusEmbed(title='Estado real',description='Datos reales');e.add_field(name='A',value='B');e.set_image(url='https://example.com/original.png')
         apply_style(e,bot,g,'estado',style);apply_style(e,bot,g,'estado',style)
-        self.assertEqual(e.title,'Mi comunidad · Estado real');self.assertIn('Datos reales',e.description);self.assertEqual(e.fields[0].value,'B');self.assertEqual(e.image.url,'https://example.com/original.png');self.assertEqual(e.thumbnail.url,st[0]['url']);self.assertEqual(e.color.value,0xaa8833)
+        self.assertTrue(e.title.startswith('Mi comunidad · '));self.assertIn('Estado real',e.title);self.assertEqual(e.title.count(str(g.emojis[0])),1);self.assertIn('Datos reales',e.description);self.assertEqual(e.fields[0].value,'B');self.assertEqual(e.image.url,'https://example.com/original.png');self.assertEqual(e.thumbnail.url,st[0]['url']);self.assertEqual(e.color.value,0xaa8833)
         with self.assertRaises(ValueError):validate_style({'emoji':'otro-servidor'},em,st)
         with self.assertRaises(ValueError):validate_style({'banner':'../../.env'},em,st)
     def test_custom_banner_real_file(self):
@@ -69,7 +77,7 @@ class PrivacyTests(unittest.IsolatedAsyncioTestCase):
             data=await h('embed_studio',gid=GID,uid=UID);self.assertIn('estado',data['paths'])
             saved=await h('embed_save',gid=GID,uid=UID,path='estado',style={'title':'Control','color':'#d4af60'});self.assertTrue(saved['cloud_pending']);self.assertTrue(filename.exists());self.assertEqual(cfg[999],{'keep':True})
             await h('embed_publish',gid=GID,uid=UID,payload={'channel':str(c.id),'title':'Hola','body':'**Texto**','style':{'sticker':str(g.stickers[0].id)}})
-            self.assertEqual(c.send.call_args.kwargs['stickers'],g.stickers);self.assertEqual(c.send.call_args.kwargs['embed'].description,'**Texto**')
+            self.assertEqual(c.send.call_args.kwargs['stickers'],g.stickers);self.assertEqual(c.send.call_args.kwargs['embed'].description,'**Texto**');self.assertTrue(c.send.call_args.kwargs['embed'].title.startswith('<a:'))
             await h('embed_save',gid=GID,uid=UID,path='estado',style={});self.assertNotIn('estado',cfg[GID]['embed_styles'])
             g.fetch_member.return_value=member(admin=False,manage=True)
             with self.assertRaises(PermissionError):await h('embed_studio',gid=GID,uid=UID)
@@ -86,3 +94,18 @@ class PrivacyTests(unittest.IsolatedAsyncioTestCase):
         from nexus_embed_studio import usable_emoji
         e=O(available=True,is_application_owned=lambda:True,is_usable=lambda:False)
         self.assertTrue(usable_emoji(e))
+
+    def test_animated_server_emoji_is_used_as_default_even_with_custom_name(self):
+        g,_,_=fixture();bot=O(brand_emojis=[])
+        set_style_context(bot,g)
+        self.assertTrue(emoji('shield').startswith('<a:'))
+        e=NexusEmbed(title='Centro de seguridad')
+        self.assertTrue(e.title.startswith('<a:'))
+
+    def test_manual_emoji_replaces_automatic_prefix(self):
+        g,_,_=fixture();bot=O(brand_emojis=[]);set_style_context(bot,g)
+        emojis,stickers=assets_for(bot,g)
+        style=validate_style({'emoji':emojis[0]['id']},emojis,stickers)
+        e=NexusEmbed(title='Centro de seguridad')
+        apply_style(e,bot,g,'estado',style)
+        self.assertEqual(e.title.count(str(g.emojis[0])),1)
